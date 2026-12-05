@@ -32,14 +32,14 @@ copyright = """
   </div>
 </div>
 """
-colorScheme = "blowfish"
-defaultAppearance = "light" # valid options: light or dark
+colorScheme = "burufugu"
+defaultAppearance = "dark"
 autoSwitchAppearance = true
 
 enableA11y = false
 enableSearch = true
-enableCodeCopy = false
-enableStructuredBreadcrumbs = false
+enableCodeCopy = true
+enableStructuredBreadcrumbs = true
 # enableStyledScrollbar = true # disable to use native scrollbar style (defaults to true)
 
 replyByEmail = false
@@ -52,8 +52,8 @@ disableImageOptimizationMD = false
 disableTextInHeader = false
 # backgroundImageWidth = 1200
 
-# defaultBackgroundImage = "IMAGE.jpg" # used as default for background images
-# backgroundCanvas = false # render defaultBackgroundImage as a fixed backdrop on every page
+defaultBackgroundImage = "images/v3/site-background.svg"
+backgroundCanvas = true
 # defaultFeaturedImage = "IMAGE.jpg" # used as default for featured images in all articles
 # defaultSocialImage = "/android-chrome-512x512.png" # used as default for social media sharing (Open Graph and Twitter)
 hotlinkFeatureImage = false
@@ -86,6 +86,7 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showTitle = true
   showThemeSwitcher = true
   showLanguageSwitcher = true
+  mobileMenuStyle = "dropdown"
 [search]
   enable = true                # Activates site search indexing
   showInHeader = true          # Places the search button ("Ctrl K") on the far right
@@ -98,18 +99,18 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showScrollToTop = true
 
 [homepage]
-  layout = "profile" # valid options: page, profile, hero, card, background, landing, custom
-  # layoutSwitcher = false # opt-in interactive preview of the built-in layouts
+  layout = "landing"
+  layoutSwitcher = true
   #homepageImage = "IMAGE.jpg" # used in: hero, and card
   #showRecent = false
-  showMoreLink = false
+  showMoreLink = true
   showMoreLinkDest = "/posts/"
   #cardView = false
   cardViewScreenWidth = false
   #layoutBackgroundBlur = false # only used when layout equals background
   disableHeroImageFilter = false # only used when layout equals hero
   showRecent = true
-  showRecentItems = 5
+  showRecentItems = 12
   cardView = true
   layoutBackgroundBlur = true
 
