@@ -36,3 +36,8 @@
   pre = "linkedin"
   url = "https://linkedin.com/in/adarshps"
   weight = 70
+
+[[main]]
+  name = "TechLab©"
+  url = "/techlab/"
+  weight = 45
