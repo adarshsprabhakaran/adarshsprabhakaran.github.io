@@ -57,7 +57,6 @@ nav a[aria-current="page"] {
 .rf-embed-shell { width: 100%; }
 .rf-embed-frame { width: 100%; min-height: 1120px; border: 0; background: transparent; display: block; }
 
-
 /* Focus Mode button next to dark/light switcher */
 .pf-focus-btn {
   display: inline-flex;
@@ -82,36 +81,55 @@ nav a[aria-current="page"] {
   color: rgb(var(--color-primary-400));
 }
 
-/* Focus Mode: strip dynamic backgrounds & animations, enforce pure white / pure dark */
-html.focus-mode,
-html.focus-mode body {
+/* Site-wide Focus Mode: override Blowfish burufugu neutral tokens to pure White / pure Dark */
+html.focus-mode {
+  --color-neutral: 255, 255, 255 !important;
+  --color-neutral-50: 255, 255, 255 !important;
+  --color-neutral-100: 245, 245, 245 !important;
+  --color-neutral-200: 229, 229, 229 !important;
+  --color-neutral-300: 212, 212, 212 !important;
+  --color-neutral-700: 38, 38, 38 !important;
+  --color-neutral-800: 23, 23, 23 !important;
+  --color-neutral-900: 10, 10, 10 !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+html.focus-mode.dark {
+  --color-neutral: 10, 10, 10 !important;
+  --color-neutral-50: 245, 245, 245 !important;
+  --color-neutral-100: 229, 229, 229 !important;
+  --color-neutral-700: 38, 38, 38 !important;
+  --color-neutral-800: 10, 10, 10 !important;
+  --color-neutral-900: 10, 10, 10 !important;
+  background: #0a0a0a !important;
+  color: #f5f5f5 !important;
+}
+html.focus-mode body,
+html.focus-mode main {
   background: #ffffff !important;
   background-image: none !important;
   color: #111111 !important;
 }
-html.focus-mode.dark,
-html.focus-mode.dark body {
+html.focus-mode.dark body,
+html.focus-mode.dark main {
   background: #0a0a0a !important;
   background-image: none !important;
   color: #f5f5f5 !important;
 }
 
-/* Hide Blowfish background canvas, background SVGs, hero background layers (keep RF/Audio tool canvases) */
-html.focus-mode body > canvas,
-html.focus-mode canvas[id*="background"],
-html.focus-mode canvas[class*="background"],
+/* Hide ALL background canvases, background SVGs/PNGs, and hero overlays site-wide (keep RF & Audio canvases) */
+html.focus-mode canvas:not(#rf-app canvas):not(.aa-fig canvas),
+html.focus-mode img[src*="background"],
+html.focus-mode [id*="background"],
+html.focus-mode [class*="hero_background"],
 html.focus-mode .fixed.inset-0.-z-10,
 html.focus-mode .fixed.inset-x-0.top-0.-z-10,
-html.focus-mode #background-blur,
-html.focus-mode .single_hero_background,
-html.focus-mode img[src*="site-background"],
-html.focus-mode img[src*="animated-background"],
 html.focus-mode [class*="bg-gradient"] {
   display: none !important;
   background-image: none !important;
 }
 
-/* Disable decorative animations & glass blur in Focus Mode */
+/* Stop decorative animations and glass blur site-wide */
 html.focus-mode *,
 html.focus-mode *::before,
 html.focus-mode *::after {
@@ -120,32 +138,14 @@ html.focus-mode *::after {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Clean flat header & card surfaces in Focus Mode */
+/* Clean flat navbar and cards */
 html.focus-mode header,
 html.focus-mode .main-menu {
-  background-color: #ffffff !important;
+  background: #ffffff !important;
   border-color: #e5e5e5 !important;
 }
 html.focus-mode.dark header,
 html.focus-mode.dark .main-menu {
-  background-color: #0a0a0a !important;
+  background: #0a0a0a !important;
   border-color: #262626 !important;
-}
-html.focus-mode .prose,
-html.focus-mode .prose p,
-html.focus-mode .prose li,
-html.focus-mode .prose h1,
-html.focus-mode .prose h2,
-html.focus-mode .prose h3,
-html.focus-mode .prose h4 {
-  color: #111111 !important;
-}
-html.focus-mode.dark .prose,
-html.focus-mode.dark .prose p,
-html.focus-mode.dark .prose li,
-html.focus-mode.dark .prose h1,
-html.focus-mode.dark .prose h2,
-html.focus-mode.dark .prose h3,
-html.focus-mode.dark .prose h4 {
-  color: #f5f5f5 !important;
 }
