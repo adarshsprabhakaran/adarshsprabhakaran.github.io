@@ -7,7 +7,7 @@ menu:
     weight: 45
 cascade:
   type: "docs"
-  _build:
+  build:
     list: "local"
 ---
 Welcome to the TechLab. Select a topic from the sidebar.
