@@ -56,3 +56,96 @@ nav a[aria-current="page"] {
 }
 .rf-embed-shell { width: 100%; }
 .rf-embed-frame { width: 100%; min-height: 1120px; border: 0; background: transparent; display: block; }
+
+
+/* Focus Mode button next to dark/light switcher */
+.pf-focus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  margin-left: 0.35rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+.pf-focus-btn:hover,
+.pf-focus-btn.pf-focus-active {
+  color: rgb(var(--color-primary-500));
+  opacity: 1;
+}
+.dark .pf-focus-btn:hover,
+.dark .pf-focus-btn.pf-focus-active {
+  color: rgb(var(--color-primary-400));
+}
+
+/* Focus Mode: strip dynamic backgrounds & animations, enforce pure white / pure dark */
+html.focus-mode,
+html.focus-mode body {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111111 !important;
+}
+html.focus-mode.dark,
+html.focus-mode.dark body {
+  background: #0a0a0a !important;
+  background-image: none !important;
+  color: #f5f5f5 !important;
+}
+
+/* Hide Blowfish background canvas, background SVGs, hero background layers (keep RF/Audio tool canvases) */
+html.focus-mode body > canvas,
+html.focus-mode canvas[id*="background"],
+html.focus-mode canvas[class*="background"],
+html.focus-mode .fixed.inset-0.-z-10,
+html.focus-mode .fixed.inset-x-0.top-0.-z-10,
+html.focus-mode #background-blur,
+html.focus-mode .single_hero_background,
+html.focus-mode img[src*="site-background"],
+html.focus-mode img[src*="animated-background"],
+html.focus-mode [class*="bg-gradient"] {
+  display: none !important;
+  background-image: none !important;
+}
+
+/* Disable decorative animations & glass blur in Focus Mode */
+html.focus-mode *,
+html.focus-mode *::before,
+html.focus-mode *::after {
+  animation: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Clean flat header & card surfaces in Focus Mode */
+html.focus-mode header,
+html.focus-mode .main-menu {
+  background-color: #ffffff !important;
+  border-color: #e5e5e5 !important;
+}
+html.focus-mode.dark header,
+html.focus-mode.dark .main-menu {
+  background-color: #0a0a0a !important;
+  border-color: #262626 !important;
+}
+html.focus-mode .prose,
+html.focus-mode .prose p,
+html.focus-mode .prose li,
+html.focus-mode .prose h1,
+html.focus-mode .prose h2,
+html.focus-mode .prose h3,
+html.focus-mode .prose h4 {
+  color: #111111 !important;
+}
+html.focus-mode.dark .prose,
+html.focus-mode.dark .prose p,
+html.focus-mode.dark .prose li,
+html.focus-mode.dark .prose h1,
+html.focus-mode.dark .prose h2,
+html.focus-mode.dark .prose h3,
+html.focus-mode.dark .prose h4 {
+  color: #f5f5f5 !important;
+}

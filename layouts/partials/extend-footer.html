@@ -1,0 +1,38 @@
+<script>
+(() => {
+  const ICON = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="5" r="2.4"></circle>
+    <path d="M2 19c2.5-1.5 6.5-1.5 10 0 3.5-1.5 7.5-1.5 10 0v-8.5c-2.5-1.5-6.5-1.5-10 0-3.5-1.5-7.5-1.5-10 0V19z"></path>
+    <line x1="12" y1="10.5" x2="12" y2="19"></line>
+  </svg>`;
+
+  function setFocus(on) {
+    document.documentElement.classList.toggle('focus-mode', on);
+    try { localStorage.setItem('pathfinder_focus_mode', on ? '1' : '0'); } catch (_) {}
+    document.querySelectorAll('.pf-focus-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('pf-focus-active', on);
+    });
+  }
+
+  function mount() {
+    const switchers = document.querySelectorAll('#appearance-switcher, #appearance-switcher-mobile');
+    const isOn = document.documentElement.classList.contains('focus-mode');
+    switchers.forEach((sw) => {
+      if (sw.parentElement && sw.parentElement.querySelector('.pf-focus-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pf-focus-btn' + (isOn ? ' pf-focus-active' : '');
+      btn.title = 'Toggle Focus Mode (disable background & animations)';
+      btn.setAttribute('aria-label', 'Toggle Focus Mode');
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.innerHTML = ICON;
+      btn.addEventListener('click', () => setFocus(!document.documentElement.classList.contains('focus-mode')));
+      sw.insertAdjacentElement('afterend', btn);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
