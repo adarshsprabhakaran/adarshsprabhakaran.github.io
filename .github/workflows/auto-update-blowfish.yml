@@ -1,0 +1,71 @@
+name: Auto-Update Blowfish & Hugo
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # Daily at 02:30 UTC (08:00 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Check for latest Blowfish v3 tag and supported Hugo version
+        id: check
+        run: |
+          CURRENT_TAG=$(git -C themes/blowfish describe --tags --exact-match 2>/dev/null || echo "")
+          git -C themes/blowfish fetch --tags --force
+          LATEST_TAG=$(git -C themes/blowfish tag -l 'v3.*' --sort=-v:refname | head -n 1)
+
+          if [ -z "$LATEST_TAG" ] || [ "$CURRENT_TAG" = "$LATEST_TAG" ]; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "Already on latest Blowfish v3 tag ($CURRENT_TAG)."
+            exit 0
+          fi
+
+          git -C themes/blowfish checkout "$LATEST_TAG"
+
+          CURRENT_HUGO=$(tr -d '[:space:]' < .hugo-version)
+          NEW_HUGO=$(grep -Eo 'max\s*=\s*"[0-9]+\.[0-9]+\.[0-9]+"' themes/blowfish/config/_default/module.toml themes/blowfish/theme.toml 2>/dev/null | head -n 1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          if [ -z "$NEW_HUGO" ]; then
+            NEW_HUGO="$CURRENT_HUGO"
+          fi
+          echo "$NEW_HUGO" > .hugo-version
+
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$LATEST_TAG" >> "$GITHUB_OUTPUT"
+          echo "hugo=$NEW_HUGO" >> "$GITHUB_OUTPUT"
+
+      - name: Setup candidate Hugo version for build test
+        if: steps.check.outputs.updated == 'true'
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ steps.check.outputs.hugo }}
+          extended: true
+
+      - name: Test build before committing
+        if: steps.check.outputs.updated == 'true'
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify
+
+      - name: Commit, push, and trigger deploy
+        if: steps.check.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add themes/blowfish .hugo-version
+          git commit -m "Auto-update Blowfish to ${{ steps.check.outputs.tag }} (Hugo ${{ steps.check.outputs.hugo }})"
+          git push origin main
+          gh workflow run deploy.yml
