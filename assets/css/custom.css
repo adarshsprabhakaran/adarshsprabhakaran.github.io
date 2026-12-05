@@ -1,3 +1,58 @@
 nav a[aria-current="page"] {
   border-bottom-color: #22c55e !important;
 }
+/* TechLab RF Design tile + glowing icon + New label */
+.techlab-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(var(--color-neutral-200));
+  background: rgb(var(--color-neutral-50));
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.dark .techlab-tile {
+  border-color: rgb(var(--color-neutral-700));
+  background: rgb(var(--color-neutral-800));
+}
+.techlab-tile:hover {
+  border-color: rgb(var(--color-primary-500));
+}
+.techlab-glow-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgb(var(--color-primary-600));
+  background: rgba(var(--color-primary-500), 0.12);
+  border: 1px solid rgba(var(--color-primary-500), 0.45);
+  animation: techlabIconGlow 2.6s ease-in-out infinite;
+}
+.dark .techlab-glow-icon {
+  color: rgb(var(--color-primary-400));
+}
+@keyframes techlabIconGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(var(--color-primary-500), 0.35); }
+  50% { box-shadow: 0 0 20px rgba(var(--color-primary-400), 0.8); }
+}
+.techlab-tile-body { display: flex; flex-direction: column; gap: 0.15rem; }
+.techlab-tile-title { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1rem; }
+.techlab-tile-desc { font-size: 0.85rem; opacity: 0.75; }
+.techlab-new-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  background: rgb(var(--color-primary-500));
+  color: #ffffff;
+}
+.rf-embed-shell { width: 100%; }
+.rf-embed-frame { width: 100%; min-height: 1120px; border: 0; background: transparent; display: block; }
