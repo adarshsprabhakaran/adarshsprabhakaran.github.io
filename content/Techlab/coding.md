@@ -37,3 +37,11 @@ Interactive Python programming resource for beginners.
 {{< button href="https://pybegin.pages.dev/" target="_blank" >}}
 Open PyBegin
 {{< /button >}}
+
+## Codédex
+
+Gamified, interactive coding courses for Python, HTML/CSS, JavaScript, and more.
+
+{{< button href="https://www.codedex.io/" target="_blank" >}}
+Open Codédex
+{{< /button >}}
