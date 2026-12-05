@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -6,6 +6,7 @@
   <title>RF Design</title>
   <style>
     :root {
+      color-scheme: light;
       /* Default Hugo Blowfish light tokens (overridden automatically from parent Blowfish document when embedded) */
       --bg: #ffffff;
       --bg-subtle: #f8fafc;
@@ -23,6 +24,7 @@
     }
 
     html.dark {
+      color-scheme: dark;
       /* Default Hugo Blowfish dark (burufugu/slate) tokens */
       --bg: #0f172a;
       --bg-subtle: #1e293b;
@@ -54,7 +56,7 @@
     }
 
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .doc { max-width: 980px; margin: 0 auto; }
+    .doc { max-width: 100%; margin: 0 auto; }
 
     h2 {
       font-size: 1.05rem;
@@ -67,7 +69,7 @@
     h2:first-of-type { margin-top: 12px; }
     p.note { font-size: 0.85rem; color: var(--muted); margin: 4px 0 12px 0; }
 
-    /* Plain inline toolbar — no dashboard cards */
+    /* Plain inline toolbar â€” no dashboard cards */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -308,15 +310,15 @@
           <td style="font-family:var(--font-sans);color:var(--baseline);font-weight:600">Baseline (.s1p)</td>
           <td id="bS11">-5.5 dB</td>
           <td id="bVswr">3.27:1</td>
-          <td id="bZ">40.4 + j55.6 Ω</td>
+          <td id="bZ">40.4 + j55.6 Î©</td>
           <td id="bEff">72%</td>
-          <td id="bBw">—</td>
+          <td id="bBw">â€”</td>
         </tr>
         <tr>
           <td style="font-family:var(--font-sans);color:var(--primary);font-weight:600">Matched (<span id="topoLbl">L-Network</span>)</td>
           <td id="mS11" style="color:var(--ok);font-weight:700">-51.0 dB</td>
           <td id="mVswr">1.01:1</td>
-          <td id="mZ">50.0 - j0.3 Ω</td>
+          <td id="mZ">50.0 - j0.3 Î©</td>
           <td id="mEff">100% (+1.44 dB)</td>
           <td id="mBw">185 MHz (7.6%)</td>
         </tr>
@@ -328,7 +330,7 @@
     <div class="plots">
       <div>
         <div class="plot-bar">
-          <span>Smith Chart (Z₀ = 50 Ω)</span>
+          <span>Smith Chart (Zâ‚€ = 50 Î©)</span>
           <span>
             <label style="margin-right:8px;"><input id="toggleYGrid" type="checkbox" /> Y-Grid</label>
             <label><input id="toggleArc" type="checkbox" checked /> Match Arc</label>
@@ -348,7 +350,7 @@
 
       <div>
         <div class="plot-bar">
-          <span id="datasetMeta">BLE 2.4 GHz Chip Antenna · 161 pts</span>
+          <span id="datasetMeta">BLE 2.4 GHz Chip Antenna Â· 161 pts</span>
           <span class="btn-group">
             <button id="modeS11Btn" type="button" class="active">S11 (dB)</button>
             <button id="modeVswrBtn" type="button">VSWR</button>
@@ -362,7 +364,7 @@
         <div class="param-grid">
           <div>
             <div class="param-head">
-              <span>Target Frequency (f₀)</span>
+              <span>Target Frequency (fâ‚€)</span>
               <strong id="targetFreqLbl" class="mono">2440 MHz</strong>
             </div>
             <input id="targetFreqSlider" type="range" min="2000" max="2800" step="5" value="2440" />
@@ -416,7 +418,7 @@
         </div>
         <div class="manual-col">
           <label for="mSerT">Series Element</label>
-          <select id="mSerT"><option value="none">0 Ω Short</option><option value="L">Inductor (nH)</option><option value="C">Capacitor (pF)</option></select>
+          <select id="mSerT"><option value="none">0 Î© Short</option><option value="L">Inductor (nH)</option><option value="C">Capacitor (pF)</option></select>
           <input id="mSerV" type="number" step="0.1" min="0.1" max="500" value="3.3" class="mono" />
           <input id="mSerR" type="range" min="0.1" max="50" step="0.1" value="3.3" />
         </div>
@@ -437,7 +439,7 @@
       </div>
       <div>
         <table style="margin-top:0;">
-          <thead><tr><th>Ref</th><th>Position</th><th>Value</th><th>X at f₀</th></tr></thead>
+          <thead><tr><th>Ref</th><th>Position</th><th>Value</th><th>X at fâ‚€</th></tr></thead>
           <tbody id="bomBody" class="mono"></tbody>
         </table>
       </div>
@@ -597,7 +599,7 @@
           [1, -1].forEach((s) => {
             const ser = xToEl(s * Q * R - X, fMHz), s2 = bToEl(s * (Q / Z0), fMHz);
             const lp = ser.type === 'L' && s2.type === 'C';
-            sols.push({ id: `L1_${s}`, title: lp ? 'Low-Pass L (Series L · Shunt C)' : `L-Match (Series ${ser.type} · Source ${s2.type})`, net: { shunt1: { type: 'none', val: 0 }, series: ser, shunt2: s2 } });
+            sols.push({ id: `L1_${s}`, title: lp ? 'Low-Pass L (Series L Â· Shunt C)' : `L-Match (Series ${ser.type} Â· Source ${s2.type})`, net: { shunt1: { type: 'none', val: 0 }, series: ser, shunt2: s2 } });
           });
         }
         const yL = C.inv({ r: R, i: X }), Rp = 1 / Math.max(yL.r, 1e-6);
@@ -606,7 +608,7 @@
           [1, -1].forEach((s) => {
             const s1 = bToEl(s * (Q / Rp) - yL.i, fMHz), ser = xToEl(s * Q * Z0, fMHz);
             const lp = ser.type === 'L' && s1.type === 'C';
-            sols.push({ id: `L2_${s}`, title: lp ? 'Low-Pass L (Shunt C · Series L)' : `L-Match (Load ${s1.type} · Series ${ser.type})`, net: { shunt1: s1, series: ser, shunt2: { type: 'none', val: 0 } } });
+            sols.push({ id: `L2_${s}`, title: lp ? 'Low-Pass L (Shunt C Â· Series L)' : `L-Match (Load ${s1.type} Â· Series ${ser.type})`, net: { shunt1: s1, series: ser, shunt2: { type: 'none', val: 0 } } });
           });
         }
         return sols;
@@ -637,7 +639,7 @@
       const $ = (id) => document.getElementById(id);
       const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
       const fmtEl = (el) => (!el || el.type === 'none' || !el.val) ? 'DNP' : (el.type === 'L' ? `${el.val.toFixed(2)} nH` : `${el.val.toFixed(2)} pF`);
-      const fmtZ = (z) => `${z.r.toFixed(1)} ${z.i >= 0 ? '+' : '-'} j${Math.abs(z.i).toFixed(1)} Ω`;
+      const fmtZ = (z) => `${z.r.toFixed(1)} ${z.i >= 0 ? '+' : '-'} j${Math.abs(z.i).toFixed(1)} Î©`;
       const effNet = () => {
         const c = (e) => ({ type: e.type, val: e.type === 'none' ? 0 : (st.snap ? snapE12(e.val) : e.val) });
         return { shunt1: c(st.net.shunt1), series: c(st.net.series), shunt2: c(st.net.shunt2) };
@@ -703,7 +705,7 @@
 
         ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = cssVar('--border'); ctx.lineWidth = 1.2; ctx.stroke();
         ctx.fillStyle = cssVar('--muted'); ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
-        ctx.fillText('0 Ω', cx - R - 13, cy + 3); ctx.fillText('∞', cx + R + 10, cy + 3);
+        ctx.fillText('0 Î©', cx - R - 13, cy + 3); ctx.fillText('âˆž', cx + R + 10, cy + 3);
         ctx.fillText('+j50', cx, cy - R - 6); ctx.fillText('-j50', cx, cy + R + 13);
       }
 
@@ -781,13 +783,13 @@
           let s = '';
           if (el.type === 'L') s = `<line x1="148" y1="50" x2="194" y2="50" stroke="${colOff}" stroke-width="1.8"/><path d="M 194 50 C 194 37,210 37,210 50 C 210 37,226 37,226 50 C 226 37,242 37,242 50 C 242 37,258 37,258 50" fill="none" stroke="${c}" stroke-width="2"/><line x1="258" y1="50" x2="312" y2="50" stroke="${colOff}" stroke-width="1.8"/>`;
           else if (el.type === 'C') s = `<line x1="148" y1="50" x2="222" y2="50" stroke="${colOff}" stroke-width="1.8"/><line x1="222" y1="38" x2="222" y2="62" stroke="${c}" stroke-width="2.2"/><line x1="234" y1="38" x2="234" y2="62" stroke="${c}" stroke-width="2.2"/><line x1="234" y1="50" x2="312" y2="50" stroke="${colOff}" stroke-width="1.8"/>`;
-          else s = `<line x1="148" y1="50" x2="312" y2="50" stroke="${colOff}" stroke-width="1.8"/><text x="230" y="40" text-anchor="middle" fill="${colOff}" font-size="10" font-family="monospace">0 Ω</text>`;
-          return `${s}<text x="230" y="24" text-anchor="middle" fill="${on ? colTxt : colOff}" font-size="11" font-family="monospace">${on ? fmtEl(el) : '0 Ω Jumper'}</text>`;
+          else s = `<line x1="148" y1="50" x2="312" y2="50" stroke="${colOff}" stroke-width="1.8"/><text x="230" y="40" text-anchor="middle" fill="${colOff}" font-size="10" font-family="monospace">0 Î©</text>`;
+          return `${s}<text x="230" y="24" text-anchor="middle" fill="${on ? colTxt : colOff}" font-size="11" font-family="monospace">${on ? fmtEl(el) : '0 Î© Jumper'}</text>`;
         };
         $('schemSvg').innerHTML = `
           <rect x="14" y="33" width="72" height="34" rx="4" fill="none" stroke="${colOn}" stroke-width="1.3"/>
           <text x="50" y="48" text-anchor="middle" fill="${colOn}" font-size="11" font-weight="600">RF Port</text>
-          <text x="50" y="61" text-anchor="middle" fill="${colOff}" font-size="10" font-family="monospace">50 Ω</text>
+          <text x="50" y="61" text-anchor="middle" fill="${colOff}" font-size="10" font-family="monospace">50 Î©</text>
           <line x1="86" y1="50" x2="148" y2="50" stroke="${colOff}" stroke-width="1.8"/>
           ${shunt(148, net.shunt2, 'Shunt 2')}${ser(net.series)}${shunt(312, net.shunt1, 'Shunt 1')}
           <line x1="312" y1="50" x2="372" y2="50" stroke="${colOff}" stroke-width="1.8"/>
@@ -802,7 +804,7 @@
         ];
         $('bomBody').innerHTML = rows.map((x) => {
           const z = elZ(x.e, f, st.qInd);
-          return `<tr><td style="color:var(--primary);font-weight:600">${x.r}</td><td style="font-family:var(--font-sans);color:var(--muted)">${x.s}</td><td>${x.e.type === 'none' ? (x.s === 'Series' ? '0 Ω' : 'DNP') : fmtEl(x.e)}</td><td>${z ? `${z.i >= 0 ? '+' : '-'}j${Math.abs(z.i).toFixed(1)} Ω` : '—'}</td></tr>`;
+          return `<tr><td style="color:var(--primary);font-weight:600">${x.r}</td><td style="font-family:var(--font-sans);color:var(--muted)">${x.s}</td><td>${x.e.type === 'none' ? (x.s === 'Series' ? '0 Î©' : 'DNP') : fmtEl(x.e)}</td><td>${z ? `${z.i >= 0 ? '+' : '-'}j${Math.abs(z.i).toFixed(1)} Î©` : 'â€”'}</td></tr>`;
         }).join('');
       }
 
@@ -810,7 +812,7 @@
         const { pt } = closest(st.ds.points, st.f0);
         const lSols = solveL(pt.z, pt.fMHz);
         $('lGrid').innerHTML = lSols.map((s) => {
-          const txt = [s.net.shunt2.type !== 'none' ? `S2: ${fmtEl(s.net.shunt2)}` : null, s.net.series.type !== 'none' ? `Ser: ${fmtEl(s.net.series)}` : null, s.net.shunt1.type !== 'none' ? `S1: ${fmtEl(s.net.shunt1)}` : null].filter(Boolean).join(' · ');
+          const txt = [s.net.shunt2.type !== 'none' ? `S2: ${fmtEl(s.net.shunt2)}` : null, s.net.series.type !== 'none' ? `Ser: ${fmtEl(s.net.series)}` : null, s.net.shunt1.type !== 'none' ? `S1: ${fmtEl(s.net.shunt1)}` : null].filter(Boolean).join(' Â· ');
           return `<button type="button" class="sol-item ${st.solId === s.id ? 'active' : ''}" data-sid="${s.id}" data-sk="L"><strong>${s.title}</strong><span class="sol-sub mono">${txt}</span></button>`;
         }).join('');
 
@@ -818,7 +820,7 @@
         $('piQLbl').textContent = `Q = ${pi.Q.toFixed(1)}`;
         $('piQHint').textContent = `Minimum Q at ${pt.fMHz.toFixed(0)} MHz is ${pi.qMin.toFixed(1)}. Lower Q widens -10 dB bandwidth.`;
         $('piGrid').innerHTML = pi.sols.map((s) => {
-          const txt = `S2: ${fmtEl(s.net.shunt2)} · Ser: ${fmtEl(s.net.series)} · S1: ${fmtEl(s.net.shunt1)}`;
+          const txt = `S2: ${fmtEl(s.net.shunt2)} Â· Ser: ${fmtEl(s.net.series)} Â· S1: ${fmtEl(s.net.shunt1)}`;
           return `<button type="button" class="sol-item ${st.solId === s.id ? 'active' : ''}" data-sid="${s.id}" data-sk="Pi"><strong>${s.title}</strong><span class="sol-sub mono">${txt}</span></button>`;
         }).join('');
 
@@ -840,7 +842,7 @@
       }
 
       function calcBw(arr, idx) {
-        if (s11Db(arr[idx].gamma) > -10) return '—';
+        if (s11Db(arr[idx].gamma) > -10) return 'â€”';
         let lo = idx, hi = idx;
         while (lo > 0 && s11Db(arr[lo - 1].gamma) <= -10) lo--;
         while (hi < arr.length - 1 && s11Db(arr[hi + 1].gamma) <= -10) hi++;
@@ -881,7 +883,7 @@
         $('targetFreqSlider').step = Math.max(1, Math.round((fMax - fMin) / 160));
         $('targetFreqSlider').value = st.f0;
         $('targetFreqLbl').textContent = `${st.f0.toFixed(0)} MHz`;
-        $('datasetMeta').textContent = `${ds.name} · ${ds.points.length} pts`;
+        $('datasetMeta').textContent = `${ds.name} Â· ${ds.points.length} pts`;
         const { pt } = closest(ds.points, st.f0), ls = solveL(pt.z, pt.fMHz);
         if (ls.length) { st.solId = ls[0].id; st.net = JSON.parse(JSON.stringify(ls[0].net)); st.badge = 'L-Network'; }
         syncManual(); renderAll();
@@ -893,7 +895,7 @@
         let hit = null, bd = 18;
         st.matched.forEach((p) => { const d = Math.hypot(mx - (cx + p.gamma.r * R), my - (cy - p.gamma.i * R)); if (d < bd) { bd = d; hit = { p, k: 'Matched' }; } });
         if (!hit) st.ds.points.forEach((p) => { const d = Math.hypot(mx - (cx + p.gamma.r * R), my - (cy - p.gamma.i * R)); if (d < bd) { bd = d; hit = { p, k: 'Baseline' }; } });
-        if (hit) { $('smithTooltip').classList.remove('hidden'); $('smithTooltip').innerHTML = `<strong>${hit.k} · ${hit.p.fMHz.toFixed(1)} MHz</strong><br>S11: ${s11Db(hit.p.gamma).toFixed(2)} dB · VSWR ${vswr(hit.p.gamma).toFixed(2)}:1<br>Z: ${fmtZ(hit.p.z)}`; }
+        if (hit) { $('smithTooltip').classList.remove('hidden'); $('smithTooltip').innerHTML = `<strong>${hit.k} Â· ${hit.p.fMHz.toFixed(1)} MHz</strong><br>S11: ${s11Db(hit.p.gamma).toFixed(2)} dB Â· VSWR ${vswr(hit.p.gamma).toFixed(2)}:1<br>Z: ${fmtZ(hit.p.z)}`; }
         else $('smithTooltip').classList.add('hidden');
       });
       $('smithCanvas').addEventListener('mouseleave', () => $('smithTooltip').classList.add('hidden'));
@@ -925,7 +927,7 @@
       });
       $('exportBtn').addEventListener('click', () => {
         const net = effNet();
-        const lines = [`! RF Design Export · ${st.ds.name}`, `! f0=${st.f0.toFixed(0)}MHz S2=${fmtEl(net.shunt2)} Ser=${fmtEl(net.series)} S1=${fmtEl(net.shunt1)}`, `# MHz S RI R 50`, ...st.matched.map((p) => `${p.fMHz.toFixed(3)} ${p.gamma.r.toFixed(6)} ${p.gamma.i.toFixed(6)}`)];
+        const lines = [`! RF Design Export Â· ${st.ds.name}`, `! f0=${st.f0.toFixed(0)}MHz S2=${fmtEl(net.shunt2)} Ser=${fmtEl(net.series)} S1=${fmtEl(net.shunt1)}`, `# MHz S RI R 50`, ...st.matched.map((p) => `${p.fMHz.toFixed(3)} ${p.gamma.r.toFixed(6)} ${p.gamma.i.toFixed(6)}`)];
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = `tuned_${Math.round(st.f0)}MHz.s1p`; a.click(); toast('Exported tuned .s1p');
       });
 
@@ -939,7 +941,7 @@
         }
         renderAll();
       });
-      $('qSlider').addEventListener('input', (e) => { st.qInd = Number(e.target.value); $('qLbl').textContent = st.qInd >= 200 ? 'Ideal (∞)' : `Q = ${st.qInd}`; renderAll(); });
+      $('qSlider').addEventListener('input', (e) => { st.qInd = Number(e.target.value); $('qLbl').textContent = st.qInd >= 200 ? 'Ideal (âˆž)' : `Q = ${st.qInd}`; renderAll(); });
       $('piQSlider').addEventListener('input', (e) => {
         st.piQ = Number(e.target.value);
         if (st.solId && st.solId.startsWith('Pi')) {

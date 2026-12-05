@@ -8,12 +8,12 @@ showTableOfContents: false
 showZenMode: true
 ---
 
-<div class="rf-embed-shell">
+<div class="not-prose" style="width: min(1080px, calc(100vw - 3rem)); max-width: none;">
   <iframe
     src="/tools/rf-design.html"
     title="RF Design — S11 & Matching Network Workbench"
-    class="rf-embed-frame"
+    allowtransparency="true"
+    style="width: 100%; height: 1220px; border: 0; background: transparent; color-scheme: dark light; display: block;"
     loading="lazy"
   ></iframe>
 </div>
-
