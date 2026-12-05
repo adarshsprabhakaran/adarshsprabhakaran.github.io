@@ -113,6 +113,8 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showRecentItems = 12
   cardView = true
   layoutBackgroundBlur = true
+  animatedBackground = true
+  animatedBackgroundImage = "images/v3/animated-background.png"
 
 [article]
   showDate = true
