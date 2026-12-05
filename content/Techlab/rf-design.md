@@ -10,9 +10,10 @@ showZenMode: true
 
 <div class="rf-embed-shell">
   <iframe
-    src="/techlab/rf-design/index.html"
+    src="/tools/rf-design.html"
     title="RF Design — S11 & Matching Network Workbench"
     class="rf-embed-frame"
     loading="lazy"
   ></iframe>
 </div>
+
