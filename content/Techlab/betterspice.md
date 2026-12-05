@@ -19,8 +19,6 @@ showTableOfContents: true
 Open BetterSPICE Web App
 {{< /button >}}
 
-*(Once GitHub Pages is enabled on your fork, update the button URL above to `https://adarshsprabhakaran.github.io/BetterSPICE/` to serve your own build directly under your domain.)*
-
 ## Key Capabilities
 
 - **Live simulation**: Wire voltages and current dots animate as you edit schematics.
