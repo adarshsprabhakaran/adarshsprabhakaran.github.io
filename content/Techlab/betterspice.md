@@ -11,7 +11,7 @@ showTableOfContents: true
 
 ## Repository
 
-{{< github repo="adarshsprabhakaran/BetterSPICE" showThumbnail=true >}}
+{{< github repo="adarshsprabhakaran/BetterSPICE" showThumbnail=false >}}
 
 ## Launch in Browser
 
