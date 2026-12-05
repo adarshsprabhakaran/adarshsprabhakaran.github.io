@@ -1,4 +1,4 @@
-# --- Navigation Tabs ---
+﻿# --- Navigation Tabs ---
 [[main]]
   name = "Home"
   pageRef = "/"
@@ -38,6 +38,6 @@
   weight = 70
 
 [[main]]
-  name = "TechLab©"
-  url = "/techlab/"
+  name = "TechLabÂ©"
+  pageRef = "Techlab"
   weight = 45
