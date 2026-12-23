@@ -2,14 +2,21 @@
 title: "Buck DC-DC Converter (12 V â†’ 5 V, 1 A)"
 description: "Step-down buck converter at 100 kHz: volt-second balance, inductor/capacitor sizing, LTspice netlist, Python switching simulation, applications, and 5 GATE EE problems."
 weight: 3
-showDate: false
+showDate: true
 showReadingTime: true
 showTableOfContents: true
+date: 2026-12-24
+tags: ["Power Electronics", "Buck Converter", "LTspice", "TechLab"]
 ---
 
 {{< katex >}}
 
-**BetterSPICE Reference:** `Switching converters â†’ Buck converter, 12 V to 5 V, 1 A` ([Run Tutorial](https://bspicesim.com/tutorials))
+
+## Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+</div>
 
 ## Theory & Key Equations
 

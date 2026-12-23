@@ -2,14 +2,21 @@
 title: "RC Low-Pass Filter & Transient Response"
 description: "First-order RC low-pass filter (1.59 kHz): theory, LTspice netlist, Python transient & Bode simulation, real-world applications, and 5 GATE/VLSI problems."
 weight: 1
-showDate: false
+showDate: true
 showReadingTime: true
 showTableOfContents: true
+date: 2026-12-24
+tags: ["Electronics", "RC Filter", "LTspice", "TechLab"]
 ---
 
 {{< katex >}}
 
-**BetterSPICE Reference:** `Basics â†’ RC charge and discharge` & `Filters â†’ RC low-pass, 1.6 kHz` ([Run in BetterSPICE](https://bspicesim.com/try))
+
+## Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+</div>
 
 ## Theory & Key Equations
 
@@ -25,7 +32,6 @@ At $t = \tau$, $v_C$ reaches **63.2%** of its final change; at $t = 5\tau$, it r
 
 ## LTspice Netlist (`rc_lowpass.cir`)
 
-Save as `rc_lowpass.cir` and open directly in LTspice (or import into BetterSPICE via `Ctrl+I`):
 
 ```spice
 * First-Order RC Low-Pass Filter (fc = 1.59 kHz, tau = 100 us)
@@ -90,7 +96,6 @@ plt.tight_layout(); plt.show()
    *Answer:* When $T \gg RC$ ($f \ll f_c$), the output tracks the square wave faithfully. When $T \ll RC$ ($f \gg f_c$), the filter operates in its $-20\text{ dB/dec}$ region and acts as an **integrator**, outputting an attenuated triangle wave.
 3. **Thevenin Time Constant (GATE ECE Pattern):** A resistor $R_1 = 2\text{ k}\Omega$ connects a step source to node $X$; from node $X$ to ground is $R_3 = 2\text{ k}\Omega$ in parallel with a series branch of $R_2 = 1\text{ k}\Omega$ and $C = 1\ \mu\text{F}$. Find the charging time constant $\tau$.  
    *Answer:* Deactivating the voltage source gives $R_{th} = (R_1 \parallel R_3) + R_2 = 1\text{ k}\Omega + 1\text{ k}\Omega = 2\text{ k}\Omega$, so $\tau = R_{th} C = \mathbf{2\text{ ms}}$.
-4. **Two-Tone Attenuation (BetterSPICE Demo):** An RC low-pass filter has $f_c = 1.6\text{ kHz}$. Calculate the gain magnitude in dB for a $200\text{ Hz}$ passband tone and a $20\text{ kHz}$ stopband tone.  
    *Answer:* At $200\text{ Hz}$: $-0.07\text{ dB}$ (passes nearly unchanged). At $20\text{ kHz}$: $-20\log_{10}\sqrt{1 + (20/1.6)^2} = \mathbf{-21.97\text{ dB}}$ (attenuated by $>12\times$).
 5. **Capacitor Charge Sharing (Analog Interview):** A $10\ \mu\text{F}$ capacitor charged to $10\text{ V}$ is connected through a switch and a resistor $R$ to an uncharged $10\ \mu\text{F}$ capacitor. Find the final voltage and the total energy dissipated in $R$.  
    *Answer:* By charge conservation, $V_f = \frac{10\ \mu\text{F}\cdot 10\text{ V}}{20\ \mu\text{F}} = \mathbf{5\text{ V}}$. Initial energy $E_i = \frac{1}{2}CV^2 = 500\ \mu\text{J}$; final energy $E_f = 250\ \mu\text{J}$; energy lost in $R = \mathbf{250\ \mu\text{J}}$ (independent of $R$).

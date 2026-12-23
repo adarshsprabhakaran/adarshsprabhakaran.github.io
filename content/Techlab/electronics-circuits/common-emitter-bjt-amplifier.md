@@ -2,14 +2,21 @@
 title: "Common-Emitter BJT Amplifier (Voltage-Divider Bias)"
 description: "2N3904 common-emitter amplifier: Q-point & DC load line, small-signal gain, LTspice netlist, Python script, practical applications, and 5 analog problems."
 weight: 4
-showDate: false
+showDate: true
 showReadingTime: true
 showTableOfContents: true
+date: 2026-12-24
+tags: ["Analog", "BJT", "Amplifier", "TechLab"]
 ---
 
 {{< katex >}}
 
-**BetterSPICE Reference:** `Transistor amplifiers â†’ Common-emitter amplifier` ([Run in BetterSPICE](https://bspicesim.com/try))
+
+## Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+</div>
 
 ## Theory & Key Equations
 

@@ -2,14 +2,21 @@
 title: "Inverting Op-Amp Amplifier (Gain âˆ’10)"
 description: "Inverting operational amplifier with virtual ground: theory, finite-GBW bandwidth, LTspice netlist, Python script, applications, and 5 GATE/interview problems."
 weight: 2
-showDate: false
+showDate: true
 showReadingTime: true
 showTableOfContents: true
+date: 2026-12-24
+tags: ["Electronics", "Op-Amp", "Analog", "TechLab"]
 ---
 
 {{< katex >}}
 
-**BetterSPICE Reference:** `Op-amp circuits â†’ Inverting amplifier, gain âˆ’10` ([Run Tutorial](https://bspicesim.com/tutorials))
+
+## Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+</div>
 
 ## Theory & Key Equations
 
