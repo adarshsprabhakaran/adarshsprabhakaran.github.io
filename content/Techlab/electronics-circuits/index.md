@@ -12,33 +12,36 @@ showZenMode: true
 
 Interactive circuit workbench and first-principles engineering reference. Every circuit below includes an embedded **live interactive schematic & oscilloscope**, a runnable **LTspice `.cir` netlist**, a **Python simulation script**, **practical industry applications**, and **5 curated GATE / interview problems**.
 
-## Interactive Circuit Workbench
-
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Electronics Circuit Workbench" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;"></iframe>
-</div>
-
 ## 1. RC Low-Pass Filter & Transient Response
-
-![Fig. 1: First-Order RC Low-Pass Filter — Schematic, Step Response, and Bode Magnitude](rc_lab.png)
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-A series resistor $R$ and shunt capacitor $C$ form a first-order low-pass network with time constant $\tau = RC$ and $-3\text{ dB}$ corner frequency:
+A series resistor R and shunt capacitor C form a first-order low-pass network with time constant τ = RC and −3 dB corner frequency:
 
-$$f_c = \frac{1}{2\pi R C}, \qquad H(j\omega) = \frac{1}{1 + j\omega R C}, \qquad \angle H(j\omega) = -\tan^{-1}(\omega R C)$$
+$$
+\begin{aligned}
+f_c = \frac{1}{2\pi R C} \\
+H(j\omega) = \frac{1}{1 + j\omega R C} \\
+\angle H(j\omega) = -\tan^{-1}(\omega R C)
+\end{aligned}
+$$
 
-For a step input from $V_0$ to $V_f$, the capacitor voltage cannot jump instantaneously (energy continuity):
+For a step input from V<sub>0</sub> to V<sub>f</sub>, the capacitor voltage cannot jump instantaneously (energy continuity):
 
-$$v_C(t) = V_f + (V_0 - V_f)\,e^{-t/\tau}, \qquad i_C(t) = \frac{V_f - V_0}{R}\,e^{-t/\tau}$$
+$$
+\begin{aligned}
+v_C(t) = V_f + (V_0 - V_f)\,e^{-t/\tau} \\
+i_C(t) = \frac{V_f - V_0}{R}\,e^{-t/\tau}
+\end{aligned}
+$$
 
-At $t = \tau$, $v_C$ reaches **63.2%** of its final change; at $t = 5\tau$, it reaches **99.3%**. Above $f_c$, gain rolls off at **$-20\text{ dB/decade}$**.
+At t = τ, v<sub>C</sub> reaches **63.2%** of its final change; at t = 5τ, it reaches **99.3%**. Above f<sub>c</sub>, gain rolls off at **−20 dB/decade**.
 
 ### LTspice Netlist (`rc_lowpass.cir`)
 
@@ -100,35 +103,38 @@ plt.tight_layout(); plt.show()
 
 ### Practice Problems (GATE & Analog Interview)
 
-1. **First-Order Charging Time (GATE Foundation):** An uncharged $10\ \mu\text{F}$ capacitor is connected through a $10\text{ k}\Omega$ resistor to a $12\text{ V}$ DC source at $t = 0$. Find $v_C(t)$ at $t = 0.1\text{ s}$ and the time required to reach $9\text{ V}$.  
-   *Answer:* $\tau = 0.1\text{ s} \Rightarrow v_C(0.1) = 12(1 - e^{-1}) = \mathbf{7.58\text{ V}}$; $t = -\tau \ln(1 - 9/12) = 0.1 \ln 4 = \mathbf{0.1386\text{ s}}$.
-2. **Square-Wave Integration Condition (Analog VLSI Interview):** A $1\text{ kHz}$ square wave drives an RC low-pass filter. What happens to the output waveform when $T \gg RC$ versus $T \ll RC$?  
-   *Answer:* When $T \gg RC$ ($f \ll f_c$), the output tracks the square wave faithfully. When $T \ll RC$ ($f \gg f_c$), the filter operates in its $-20\text{ dB/dec}$ region and acts as an **integrator**, outputting an attenuated triangle wave.
-3. **Thevenin Time Constant (GATE ECE Pattern):** A resistor $R_1 = 2\text{ k}\Omega$ connects a step source to node $X$; from node $X$ to ground is $R_3 = 2\text{ k}\Omega$ in parallel with a series branch of $R_2 = 1\text{ k}\Omega$ and $C = 1\ \mu\text{F}$. Find the charging time constant $\tau$.  
-   *Answer:* Deactivating the voltage source gives $R_{th} = (R_1 \parallel R_3) + R_2 = 1\text{ k}\Omega + 1\text{ k}\Omega = 2\text{ k}\Omega$, so $\tau = R_{th} C = \mathbf{2\text{ ms}}$.
-   *Answer:* At $200\text{ Hz}$: $-0.07\text{ dB}$ (passes nearly unchanged). At $20\text{ kHz}$: $-20\log_{10}\sqrt{1 + (20/1.6)^2} = \mathbf{-21.97\text{ dB}}$ (attenuated by $>12\times$).
-5. **Capacitor Charge Sharing (Analog Interview):** A $10\ \mu\text{F}$ capacitor charged to $10\text{ V}$ is connected through a switch and a resistor $R$ to an uncharged $10\ \mu\text{F}$ capacitor. Find the final voltage and the total energy dissipated in $R$.  
-   *Answer:* By charge conservation, $V_f = \frac{10\ \mu\text{F}\cdot 10\text{ V}}{20\ \mu\text{F}} = \mathbf{5\text{ V}}$. Initial energy $E_i = \frac{1}{2}CV^2 = 500\ \mu\text{J}$; final energy $E_f = 250\ \mu\text{J}$; energy lost in $R = \mathbf{250\ \mu\text{J}}$ (independent of $R$).
+1. **First-Order Charging Time (GATE Foundation):** An uncharged 10 µF capacitor is connected through a 10 kΩ resistor to a 12 V DC source at t = 0. Find v<sub>C</sub>(t) at t = 0.1 s and the time required to reach 9 V.  
+   *Answer:* τ = 0.1 s ⇒ v<sub>C</sub>(0.1) = 12(1 - e<sup>-1</sup>) = <strong>7.58 V</strong>; t = -τ ln(1 - 9/12) = 0.1 ln 4 = <strong>0.1386 s</strong>.
+2. **Square-Wave Integration Condition (Analog VLSI Interview):** A 1 kHz square wave drives an RC low-pass filter. What happens to the output waveform when T \gg RC versus T \ll RC?  
+   *Answer:* When T \gg RC (f \ll f<sub>c</sub>), the output tracks the square wave faithfully. When T \ll RC (f \gg f<sub>c</sub>), the filter operates in its −20 dB/dec region and acts as an **integrator**, outputting an attenuated triangle wave.
+3. **Thevenin Time Constant (GATE ECE Pattern):** A resistor R<sub>1</sub> = 2 kΩ connects a step source to node X; from node X to ground is R<sub>3</sub> = 2 kΩ in parallel with a series branch of R<sub>2</sub> = 1 kΩ and C = 1 µF. Find the charging time constant τ.  
+   *Answer:* Deactivating the voltage source gives R<sub>th</sub> = (R<sub>1</sub> ∥ R<sub>3</sub>) + R<sub>2</sub> = 1 kΩ + 1 kΩ = 2 kΩ, so τ = R<sub>th</sub> C = <strong>2 ms</strong>.
+   *Answer:* At 200 Hz: −0.07 dB (passes nearly unchanged). At 20 kHz: −20log<sub>10</sub>√(1 + (20/1.6)<sup>2</sup>) = <strong>-21.97 dB</strong> (attenuated by >12×).
+5. **Capacitor Charge Sharing (Analog Interview):** A 10 µF capacitor charged to 10 V is connected through a switch and a resistor R to an uncharged 10 µF capacitor. Find the final voltage and the total energy dissipated in R.  
+   *Answer:* By charge conservation, V<sub>f</sub> = (10 µF· 10 V)/(20 µF) = <strong>5 V</strong>. Initial energy E<sub>i</sub> = (1)/(2)CV<sup>2</sup> = 500 µJ; final energy E<sub>f</sub> = 250 µJ; energy lost in R = <strong>250 µJ</strong> (independent of R).
 
 ---
 
 ## 2. Inverting Op-Amp Amplifier (Gain −10)
 
-![Fig. 2: Inverting Op-Amp Amplifier — Schematic, Transient Clipping, and Closed-Loop Bode](opamp_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-With negative feedback and the non-inverting terminal grounded, the inverting node sits at **virtual ground** ($v_- \approx 0\text{ V}$). Since negligible current enters the op-amp input:
+With negative feedback and the non-inverting terminal grounded, the inverting node sits at **virtual ground** (v_- ≈ 0 V). Since negligible current enters the op-amp input:
 
-$$A_v = \frac{V_{out}}{V_{in}} = -\frac{R_f}{R_{in}}, \qquad Z_{in} \approx R_{in}$$
+$$
+\begin{aligned}
+A_v = \frac{V_{out}}{V_{in}} = -\frac{R_f}{R_{in}} \\
+Z_{in} \approx R_{in}
+\end{aligned}
+$$
 
-For a real op-amp with finite Gain-Bandwidth Product ($\text{GBW}$), the closed-loop $-3\text{ dB}$ bandwidth depends on the **noise gain** $(1 + R_f/R_{in})$, not $|A_v|$:
+For a real op-amp with finite Gain-Bandwidth Product (GBW), the closed-loop −3 dB bandwidth depends on the **noise gain** (1 + R<sub>f</sub>/R<sub>in</sub>), not |A<sub>v</sub>|:
 
 $$f_{-3\text{dB}} = \frac{\text{GBW}}{1 + \frac{R_f}{R_{in}}}$$
 
@@ -195,43 +201,47 @@ plt.tight_layout(); plt.show()
 ### Practical Industry Applications
 
 - **Audio Summing Mixers:** Multiple input channels meet at the virtual ground without loading each other, enabling clean multi-channel automotive and studio audio mixing.
-- **Photodiode Transimpedance Amplifiers (TIA):** Removing $R_{in}$ turns the stage into a current-to-voltage converter for optical sensors and LiDAR receivers.
-- **Sensor Scaling & Attenuation:** Unlike non-inverting amplifiers ($|A_v| \ge 1$), inverting topologies support gains less than 1 to scale high-voltage sensors down to ADC input ranges.
-- **Active Integrators & Filters:** Replacing $R_f$ with a capacitor or parallel $R_f \parallel C_f$ forms precision integrators and single-pole active low-pass filters.
+- **Photodiode Transimpedance Amplifiers (TIA):** Removing R<sub>in</sub> turns the stage into a current-to-voltage converter for optical sensors and LiDAR receivers.
+- **Sensor Scaling & Attenuation:** Unlike non-inverting amplifiers (|A<sub>v</sub>| ≥ 1), inverting topologies support gains less than 1 to scale high-voltage sensors down to ADC input ranges.
+- **Active Integrators & Filters:** Replacing R<sub>f</sub> with a capacitor or parallel R<sub>f</sub> ∥ C<sub>f</sub> forms precision integrators and single-pole active low-pass filters.
 
 ### Practice Problems (GATE & Analog Interview)
 
-1. **Basic Gain & Output (GATE Practice):** An ideal inverting op-amp has $R_{in} = 10\text{ k}\Omega$, $R_f = 100\text{ k}\Omega$, and $V_{in} = 0.2\text{ V}$. Find $V_{out}$ and the input current $I_{in}$.  
-   *Answer:* $A_v = -10 \Rightarrow V_{out} = \mathbf{-2\text{ V}}$; $I_{in} = 0.2\text{ V}/10\text{ k}\Omega = \mathbf{20\ \mu\text{A}}$.
-2. **Closed-Loop Bandwidth vs. Noise Gain (TI Analog Interview):** An op-amp with $\text{GBW} = 11\text{ MHz}$ is configured as an inverting amplifier with $R_{in} = 1\text{ k}\Omega$ and $R_f = 10\text{ k}\Omega$. What is its $-3\text{ dB}$ bandwidth?  
-   *Answer:* Noise gain is $1 + R_f/R_{in} = 11$, so $f_{-3\text{dB}} = 11\text{ MHz}/11 = \mathbf{1\text{ MHz}}$ (not $1.1\text{ MHz}$).
-3. **Finite Open-Loop Gain Error (GATE ECE Pattern):** If the op-amp in Problem 1 has a finite DC open-loop gain $A_{OL} = 1000$, calculate the actual closed-loop gain.  
-   *Answer:* $A_{CL} = \frac{-R_f/R_{in}}{1 + (1 + R_f/R_{in})/A_{OL}} = \frac{-10}{1 + 11/1000} = \mathbf{-9.891}$ (1.09% gain error).
-4. **Input Bias Current Offset Cancellation:** An inverting amplifier uses $R_{in} = 10\text{ k}\Omega$ and $R_f = 90\text{ k}\Omega$. What compensation resistor $R_c$ should be placed between the non-inverting pin and ground to minimize bias-current offset?  
-   *Answer:* $R_c = R_{in} \parallel R_f = \frac{10\text{k}\times 90\text{k}}{100\text{k}} = \mathbf{9\text{ k}\Omega}$.
-5. **Slew-Rate Limiting:** An op-amp with slew rate $SR = 0.5\text{ V}/\mu\text{s}$ outputs a $5\text{ V}_{\text{peak}}$ sine wave. What is the maximum distortion-free full-power bandwidth $f_{\max}$?  
-   *Answer:* $f_{\max} = \frac{SR}{2\pi V_{\text{peak}}} = \frac{0.5\times 10^6}{2\pi \times 5} = \mathbf{15.92\text{ kHz}}$.
+1. **Basic Gain & Output (GATE Practice):** An ideal inverting op-amp has R<sub>in</sub> = 10 kΩ, R<sub>f</sub> = 100 kΩ, and V<sub>in</sub> = 0.2 V. Find V<sub>out</sub> and the input current I<sub>in</sub>.  
+   *Answer:* A<sub>v</sub> = −10 ⇒ V<sub>out</sub> = <strong>-2 V</strong>; I<sub>in</sub> = 0.2 V/10 kΩ = <strong>20 µA</strong>.
+2. **Closed-Loop Bandwidth vs. Noise Gain (TI Analog Interview):** An op-amp with GBW = 11 MHz is configured as an inverting amplifier with R<sub>in</sub> = 1 kΩ and R<sub>f</sub> = 10 kΩ. What is its −3 dB bandwidth?  
+   *Answer:* Noise gain is 1 + R<sub>f</sub>/R<sub>in</sub> = 11, so f<sub>-3dB</sub> = 11 MHz/11 = <strong>1 MHz</strong> (not 1.1 MHz).
+3. **Finite Open-Loop Gain Error (GATE ECE Pattern):** If the op-amp in Problem 1 has a finite DC open-loop gain A<sub>OL</sub> = 1000, calculate the actual closed-loop gain.  
+   *Answer:* A<sub>CL</sub> = \frac-R<sub>f</sub>/R<sub>in</sub>1 + (1 + R<sub>f</sub>/R<sub>in</sub>)/A<sub>OL</sub> = (−10)/(1 + 11/1000) = <strong>-9.891</strong> (1.09% gain error).
+4. **Input Bias Current Offset Cancellation:** An inverting amplifier uses R<sub>in</sub> = 10 kΩ and R<sub>f</sub> = 90 kΩ. What compensation resistor R<sub>c</sub> should be placed between the non-inverting pin and ground to minimize bias-current offset?  
+   *Answer:* R<sub>c</sub> = R<sub>in</sub> ∥ R<sub>f</sub> = (10k× 90k)/(100k) = <strong>9 kΩ</strong>.
+5. **Slew-Rate Limiting:** An op-amp with slew rate SR = 0.5 V/µs outputs a 5 V<sub>peak</sub> sine wave. What is the maximum distortion-free full-power bandwidth f<sub>max</sub>?  
+   *Answer:* f<sub>max</sub> = (SR)/(2π V<sub>peak)</sub> = (0.5× 10<sup>6</sup>)/(2π × 5) = <strong>15.92 kHz</strong>.
 
 ---
 
 ## 3. Buck DC-DC Converter (12 V → 5 V, 1 A)
 
-![Fig. 3: Buck DC-DC Converter — Schematic, Inductor Current, and Output Ripple](buck_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-In Continuous Conduction Mode (CCM), inductor volt-second balance over one switching period $T_s = 1/f_{sw}$ gives:
+In Continuous Conduction Mode (CCM), inductor volt-second balance over one switching period T<sub>s</sub> = 1/f<sub>sw</sub> gives:
 
-$$V_{out} = D\,V_{in}, \qquad \Delta I_L = \frac{V_{out}(1 - D)}{L\,f_{sw}}, \qquad \Delta V_{out} = \frac{\Delta I_L}{8\,C\,f_{sw}}$$
+$$
+\begin{aligned}
+V_{out} = D\,V_{in} \\
+\Delta I_L = \frac{V_{out}(1 - D)}{L\,f_{sw}} \\
+\Delta V_{out} = \frac{\Delta I_L}{8\,C\,f_{sw}}
+\end{aligned}
+$$
 
-- **CCM/DCM Boundary:** The converter enters Discontinuous Conduction Mode (DCM) when load current drops below $I_{out,\text{crit}} = \frac{\Delta I_L}{2}$.
-- **First-Pass Sizing ($12\text{ V} \to 5\text{ V}, 1\text{ A}, 100\text{ kHz}, 30\%\text{ ripple}$):** $D = 0.417$, $\Delta I_L = 0.3\text{ A}$, $L_{\min} = \frac{5(12-5)}{0.3 \times 10^5 \times 12} = 97.2\ \mu\text{H} \to \mathbf{100\ \mu\text{H}}$.
+- **CCM/DCM Boundary:** The converter enters Discontinuous Conduction Mode (DCM) when load current drops below I<sub>out,crit</sub> = (Δ I<sub>L</sub>)/(2).
+- **First-Pass Sizing (12 V → 5 V, 1 A, 100 kHz, 30% ripple):** D = 0.417, Δ I<sub>L</sub> = 0.3 A, L<sub>min</sub> = (5(12-5))/(0.3 × 10<sup>5</sup> × 12) = 97.2 µH → <strong>100 µH</strong>.
 
 ### LTspice Netlist (`buck_12v_5v.cir`)
 
@@ -301,42 +311,53 @@ plt.tight_layout(); plt.show()
 
 - **Data Center Power Delivery (Microsoft / Google):** 48 V → 12 V and 12 V → 0.8–1.8 V multi-phase synchronous buck Voltage Regulator Modules (VRMs) powering server CPUs, GPUs, and AI accelerators.
 - **Automotive ECU & IVI Power Trees:** Wide-input buck regulators stepping 12 V / 24 V battery rails down to 5 V, 3.3 V, and 1.1 V SoC/display rails (surviving load-dump and cold-crank transients).
-- **Consumer Electronics & USB-PD:** High-frequency (500 kHz – 2.2 MHz) synchronous buck converters inside laptops, smartphones, and fast chargers for $>94\%$ efficiency.
+- **Consumer Electronics & USB-PD:** High-frequency (500 kHz – 2.2 MHz) synchronous buck converters inside laptops, smartphones, and fast chargers for >94% efficiency.
 
 ### Practice Problems (GATE EE & TI SLVA477C)
 
-1. **Inductor Volt-Second Balance (GATE EE 2016 Shift 1):** In a steady-state ideal buck converter, the inductor voltage is $+30\text{ V}$ during $T_{\text{on}}$ and $-20\text{ V}$ during $T_{\text{off}}$. Find the duty cycle $D$ and input voltage $V_g$.  
-   *Answer:* $V_{L,\text{off}} = -V_o = -20\text{ V} \Rightarrow V_o = 20\text{ V}$; $V_g - V_o = 30\text{ V} \Rightarrow V_g = \mathbf{50\text{ V}}$; $D = 20/50 = \mathbf{0.4}$.
-2. **Parallel Interleaved Buck Switch Current (GATE EE 2018 Q.50):** Two identical CCM buck converters in parallel share a $100\text{ V}$ input and $1\ \Omega$ load equally with $D = 0.5$ at $1\text{ kHz}$. Find the average current through switch $S_1$.  
-   *Answer:* $V_o = 50\text{ V}$, $I_o = 50\text{ A}$, each inductor carries $I_L = 25\text{ A}$. Switch $S_1$ conducts only during $D$, so $I_{S1,\text{avg}} = D\,I_L = 0.5 \times 25 = \mathbf{12.5\text{ A}}$.
-3. **Inductor Ripple & CCM Boundary:** A $12\text{ V} \to 5\text{ V}$ buck converter operates at $f_{sw} = 100\text{ kHz}$ with $L = 100\ \mu\text{H}$. Find $\Delta I_L$ and the minimum load current to remain in CCM.  
-   *Answer:* $D = 5/12 = 0.4167 \Rightarrow \Delta I_L = \frac{5(1 - 0.4167)}{100\times 10^{-6}\times 10^5} = \mathbf{0.292\text{ A}}$; $I_{out,\text{crit}} = \Delta I_L/2 = \mathbf{0.146\text{ A}}$.
-4. **Output Capacitor Sizing (TI SLVA477C):** For the converter in Problem 3, find the minimum ideal capacitance $C$ to keep peak-to-peak output voltage ripple $\Delta V_{out} \le 10\text{ mV}$.  
-   *Answer:* $C = \frac{\Delta I_L}{8 f_{sw} \Delta V_{out}} = \frac{0.292}{8 \times 10^5 \times 0.01} = \mathbf{36.5\ \mu\text{F}}$ (neglecting ESR).
-5. **Diode vs. Synchronous MOSFET Conduction Loss:** At $I_{out} = 2\text{ A}$, $D = 0.417$, compare freewheeling conduction loss between a Schottky diode ($V_F = 0.45\text{ V}$) and a synchronous MOSFET ($R_{DS,\text{on}} = 20\text{ m}\Omega$).  
-   *Answer:* Diode: $P_D = (1-D) V_F I_{out} = 0.583 \times 0.45 \times 2 = \mathbf{0.525\text{ W}}$. Sync MOSFET: $P_M = (1-D) I_{out}^2 R_{DS,\text{on}} = 0.583 \times 4 \times 0.02 = \mathbf{0.047\text{ W}}$ ($>11\times$ lower loss).
+1. **Inductor Volt-Second Balance (GATE EE 2016 Shift 1):** In a steady-state ideal buck converter, the inductor voltage is +30 V during T<sub>on</sub> and −20 V during T<sub>off</sub>. Find the duty cycle D and input voltage V<sub>g</sub>.  
+   *Answer:* V<sub>L,off</sub> = -V<sub>o</sub> = −20 V ⇒ V<sub>o</sub> = 20 V; V<sub>g</sub> - V<sub>o</sub> = 30 V ⇒ V<sub>g</sub> = <strong>50 V</strong>; D = 20/50 = <strong>0.4</strong>.
+2. **Parallel Interleaved Buck Switch Current (GATE EE 2018 Q.50):** Two identical CCM buck converters in parallel share a 100 V input and 1 Ω load equally with D = 0.5 at 1 kHz. Find the average current through switch S<sub>1</sub>.  
+   *Answer:* V<sub>o</sub> = 50 V, I<sub>o</sub> = 50 A, each inductor carries I<sub>L</sub> = 25 A. Switch S<sub>1</sub> conducts only during D, so I<sub>S1,avg</sub> = D I<sub>L</sub> = 0.5 × 25 = <strong>12.5 A</strong>.
+3. **Inductor Ripple & CCM Boundary:** A 12 V → 5 V buck converter operates at f<sub>sw</sub> = 100 kHz with L = 100 µH. Find Δ I<sub>L</sub> and the minimum load current to remain in CCM.  
+   *Answer:* D = 5/12 = 0.4167 ⇒ Δ I<sub>L</sub> = (5(1 - 0.4167))/(100× 10<sup>-6)× 10<sup>5</sup></sup> = <strong>0.292 A</strong>; I<sub>out,crit</sub> = Δ I<sub>L</sub>/2 = <strong>0.146 A</strong>.
+4. **Output Capacitor Sizing (TI SLVA477C):** For the converter in Problem 3, find the minimum ideal capacitance C to keep peak-to-peak output voltage ripple Δ V<sub>out</sub> ≤ 10 mV.  
+   *Answer:* C = (Δ I<sub>L</sub>)/(8 f<sub>sw) Δ V_out</sub> = (0.292)/(8 × 10<sup>5</sup> × 0.01) = <strong>36.5 µF</strong> (neglecting ESR).
+5. **Diode vs. Synchronous MOSFET Conduction Loss:** At I<sub>out</sub> = 2 A, D = 0.417, compare freewheeling conduction loss between a Schottky diode (V<sub>F</sub> = 0.45 V) and a synchronous MOSFET (R<sub>DS,on</sub> = 20 mΩ).  
+   *Answer:* Diode: P<sub>D</sub> = (1-D) V<sub>F</sub> I<sub>out</sub> = 0.583 × 0.45 × 2 = <strong>0.525 W</strong>. Sync MOSFET: P<sub>M</sub> = (1-D) I<sub>out</sub><sup>2</sup> R<sub>DS,on</sub> = 0.583 × 4 × 0.02 = <strong>0.047 W</strong> (>11× lower loss).
 
 ---
 
 ## 4. Common-Emitter BJT Amplifier (2N3904)
 
-![Fig. 4: Common-Emitter BJT Amplifier — Schematic, DC Load Line, and AC Inversion](bjt_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-Using Thévenin's equivalent for the base voltage divider ($R_1, R_2$):
+Using Thévenin's equivalent for the base voltage divider (R<sub>1</sub>, R<sub>2</sub>):
 
-$$V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2}, \qquad R_{TH} = R_1 \parallel R_2, \qquad I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}$$
+$$
+\begin{aligned}
+V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2} \\
+R_{TH} = R_1 \parallel R_2 \\
+I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}
+\end{aligned}
+$$
 
-With $I_C = \beta I_B$ and $V_{CE} = V_{CC} - I_C R_C - I_E R_E$, the small-signal midband voltage gain (with AC load $R_L$ and thermal resistance $r_e = V_T / I_E \approx 26\text{ mV}/I_E$) is:
+With I<sub>C</sub> = β I<sub>B</sub> and V<sub>CE</sub> = V<sub>CC</sub> - I<sub>C</sub> R<sub>C</sub> - I<sub>E</sub> R<sub>E</sub>, the small-signal midband voltage gain (with AC load R<sub>L</sub> and thermal resistance r<sub>e</sub> = V<sub>T</sub> / I<sub>E</sub> ≈ 26 mV/I<sub>E</sub>) is:
 
-$$A_v \approx -\frac{R_C \parallel R_L}{R_E + r_e} \quad (\text{unbypassed } R_E), \qquad A_v \approx -\frac{R_C \parallel R_L}{r_e} \quad (\text{bypassed } R_E)$$
+$$
+\begin{aligned}
+A_v \approx -\frac{R_C \parallel R_L}{R_E + r_e} \\
+(\text{unbypassed } R_E) \\
+A_v \approx -\frac{R_C \parallel R_L}{r_e} \\
+(\text{bypassed } R_E)
+\end{aligned}
+$$
 
 ### LTspice Netlist (`ce_bjt_amp.cir`)
 
@@ -406,41 +427,46 @@ plt.tight_layout(); plt.show()
 ### Practical Industry Applications
 
 - **Discrete Audio & Microphone Preamplifiers:** Low-noise voltage gain stages ahead of tone controls and power amplifiers.
-- **RF & IF Tuned Amplifiers:** Replacing $R_C$ with an LC tank (e.g., 10.7 MHz FM IF stage) creates narrowband high-gain RF stages.
+- **RF & IF Tuned Amplifiers:** Replacing R<sub>C</sub> with an LC tank (e.g., 10.7 MHz FM IF stage) creates narrowband high-gain RF stages.
 - **Sensor & Actuator Front Ends:** Amplifies millivolt transducer outputs or converts logic-level signals into higher-voltage drive swings.
 
 ### Practice Problems (Analog Design & GATE)
 
-1. **Q-Point Calculation:** For $V_{CC} = 9\text{ V}, R_1 = 47\text{ k}\Omega, R_2 = 10\text{ k}\Omega, R_C = 3.3\text{ k}\Omega, R_E = 1\text{ k}\Omega, \beta = 100, V_{BE} = 0.7\text{ V}$, compute $I_C$ and $V_{CE}$.  
-   *Answer:* $V_{TH} = 1.58\text{ V}, R_{TH} = 8.25\text{ k}\Omega \Rightarrow I_B = 8.05\ \mu\text{A}, I_C = \mathbf{0.805\text{ mA}}, V_{CE} = \mathbf{5.53\text{ V}}$ (forward-active).
-2. **Effect of Emitter Bypass Capacitor:** In Problem 1 with $R_L = 10\text{ k}\Omega$, compare the midband voltage gain $A_v$ without and with a large bypass capacitor across $R_E$.  
-   *Answer:* $r_e = 32\ \Omega, R_C \parallel R_L = 2.48\text{ k}\Omega$. Unbypassed: $A_v = -2480/(1000+32) = \mathbf{-2.40\text{ V/V}}$. Bypassed: $A_v = -2480/32 = \mathbf{-77.5\text{ V/V}}$ (higher gain, lower linearity/input impedance).
-3. **Bias Stability Rule:** Why is $R_{TH} \ll (\beta + 1)R_E$ required in voltage-divider biasing?  
-   *Answer:* It makes $I_C \approx (V_{TH} - V_{BE})/R_E$, rendering the Q-point nearly independent of device-to-device $\beta$ variation and temperature drift.
-4. **DC Load-Line Limits:** For Problem 1, find the cutoff voltage $V_{CE,\text{cutoff}}$ and ideal saturation current $I_{C,\text{sat}}$.  
-   *Answer:* $V_{CE,\text{cutoff}} = V_{CC} = \mathbf{9\text{ V}}$; $I_{C,\text{sat}} \approx V_{CC}/(R_C + R_E) = 9/4.3\text{k} = \mathbf{2.09\text{ mA}}$.
-5. **Low-Frequency Input Corner:** If $C_{in} = 1\ \mu\text{F}$ feeds the base with $R_{in,\text{total}} = R_s + (R_{TH} \parallel (\beta+1)(R_E+r_e)) \approx 12.3\text{ k}\Omega$, calculate the lower $-3\text{ dB}$ cutoff frequency $f_L$.  
-   *Answer:* $f_L = \frac{1}{2\pi R_{in,\text{total}} C_{in}} = \frac{1}{2\pi \times 12.3\times 10^3 \times 10^{-6}} \approx \mathbf{12.9\text{ Hz}}$.
+1. **Q-Point Calculation:** For V<sub>CC</sub> = 9 V, R<sub>1</sub> = 47 kΩ, R<sub>2</sub> = 10 kΩ, R<sub>C</sub> = 3.3 kΩ, R<sub>E</sub> = 1 kΩ, β = 100, V<sub>BE</sub> = 0.7 V, compute I<sub>C</sub> and V<sub>CE</sub>.  
+   *Answer:* V<sub>TH</sub> = 1.58 V, R<sub>TH</sub> = 8.25 kΩ ⇒ I<sub>B</sub> = 8.05 µA, I<sub>C</sub> = <strong>0.805 mA</strong>, V<sub>CE</sub> = <strong>5.53 V</strong> (forward-active).
+2. **Effect of Emitter Bypass Capacitor:** In Problem 1 with R<sub>L</sub> = 10 kΩ, compare the midband voltage gain A<sub>v</sub> without and with a large bypass capacitor across R<sub>E</sub>.  
+   *Answer:* r<sub>e</sub> = 32 Ω, R<sub>C</sub> ∥ R<sub>L</sub> = 2.48 kΩ. Unbypassed: A<sub>v</sub> = −2480/(1000+32) = <strong>-2.40 V/V</strong>. Bypassed: A<sub>v</sub> = −2480/32 = <strong>-77.5 V/V</strong> (higher gain, lower linearity/input impedance).
+3. **Bias Stability Rule:** Why is R<sub>TH</sub> \ll (β + 1)R<sub>E</sub> required in voltage-divider biasing?  
+   *Answer:* It makes I<sub>C</sub> ≈ (V<sub>TH</sub> - V<sub>BE</sub>)/R<sub>E</sub>, rendering the Q-point nearly independent of device-to-device β variation and temperature drift.
+4. **DC Load-Line Limits:** For Problem 1, find the cutoff voltage V<sub>CE,cutoff</sub> and ideal saturation current I<sub>C,sat</sub>.  
+   *Answer:* V<sub>CE,cutoff</sub> = V<sub>CC</sub> = <strong>9 V</strong>; I<sub>C,sat</sub> ≈ V<sub>CC</sub>/(R<sub>C</sub> + R<sub>E</sub>) = 9/4.3k = <strong>2.09 mA</strong>.
+5. **Low-Frequency Input Corner:** If C<sub>in</sub> = 1 µF feeds the base with R<sub>in,total</sub> = R<sub>s</sub> + (R<sub>TH</sub> ∥ (β+1)(R<sub>E</sub>+r<sub>e</sub>)) ≈ 12.3 kΩ, calculate the lower −3 dB cutoff frequency f<sub>L</sub>.  
+   *Answer:* f<sub>L</sub> = (1)/(2π R<sub>in,total) C_in</sub> = (1)/(2π × 12.3× 10<sup>3</sup> × 10<sup>-6)</sup> ≈ <strong>12.9 Hz</strong>.
 
 ---
 
 ## 5. Class-AB Push-Pull Audio Output Stage
 
-![Fig. 5: Class-AB Diode-Biased Push-Pull Stage — Schematic, Crossover Comparison, and Thermal Power](classab_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-In a pure Class-B push-pull stage, neither transistor conducts while $|v_{in}| < V_{BE} \approx 0.7\text{ V}$, creating severe **crossover distortion**. Adding two forward-biased diodes ($D_1, D_2$) between the NPN and PNP bases pre-biases both transistors slightly above cutoff ($\approx 2 V_{BE}$ drop), eliminating the dead zone while retaining near-Class-B efficiency:
+In a pure Class-B push-pull stage, neither transistor conducts while |v<sub>in</sub>| < V<sub>BE</sub> ≈ 0.7 V, creating severe **crossover distortion**. Adding two forward-biased diodes (D<sub>1</sub>, D<sub>2</sub>) between the NPN and PNP bases pre-biases both transistors slightly above cutoff (≈ 2 V<sub>BE</sub> drop), eliminating the dead zone while retaining near-Class-B efficiency:
 
-$$P_{L,\max} = \frac{V_p^2}{2 R_L}, \qquad \eta_{\text{Class B, max}} = \frac{\pi}{4} \approx 78.5\%, \qquad P_{D,\text{max per BJT}} = \frac{V_{CC}^2}{\pi^2 R_L}$$
+$$
+\begin{aligned}
+P_{L,\max} = \frac{V_p^2}{2 R_L} \\
+\eta_{\text{Class B \\
+max}} = \frac{\pi}{4} \approx 78.5\% \\
+P_{D,\text{max per BJT}} = \frac{V_{CC}^2}{\pi^2 R_L}
+\end{aligned}
+$$
 
-Worst-case transistor power dissipation occurs not at full swing, but at $V_p = \frac{2}{\pi} V_{CC} \approx 0.637\,V_{CC}$. Small emitter ballast resistors ($R_e = 0.22\text{--}0.47\ \Omega$) provide local negative feedback to prevent **thermal runaway**.
+Worst-case transistor power dissipation occurs not at full swing, but at V<sub>p</sub> = (2)/(π) V<sub>CC</sub> ≈ 0.637 V<sub>CC</sub>. Small emitter ballast resistors (R<sub>e</sub> = 0.22--0.47 Ω) provide local negative feedback to prevent **thermal runaway**.
 
 ### LTspice Netlist (`class_ab_output.cir`)
 
@@ -511,43 +537,47 @@ plt.tight_layout(); plt.show()
 ### Practical Industry Applications
 
 - **Automotive Head-Unit & External Amplifiers:** Legacy and mid-power automotive speaker drivers (e.g., TDA7850 / TDA7388 quad-bridge Class-AB ICs) prized for zero EMI and low THD without output LC filters.
-- **Hi-Fi Studio Monitors & Headphone Amplifiers:** Linear output stages where ultra-low Total Harmonic Distortion (THD $< 0.01\%$) and flat phase response matter more than battery life.
+- **Hi-Fi Studio Monitors & Headphone Amplifiers:** Linear output stages where ultra-low Total Harmonic Distortion (THD < 0.01%) and flat phase response matter more than battery life.
 - **Op-Amp Output Stages:** Almost every general-purpose and precision operational amplifier internally uses a Class-AB output stage to sink and source load current cleanly.
 
 ### Practice Problems (GATE & Audio Engineering)
 
 1. **Purpose of Class-AB Biasing (Standard EC Exam):** Why are two series diodes placed between the bases of a complementary push-pull output stage?  
-   *Answer:* To bias both transistors slightly above cutoff ($\approx 2 V_{BE}$), eliminating **crossover distortion** around zero crossings while maintaining higher efficiency than Class A.
-2. **Maximum Load Power & Efficiency:** A Class-AB amplifier operates on $\pm 12\text{ V}$ rails driving an $8\ \Omega$ speaker with a maximum undistorted peak swing of $10\text{ V}$. Find $P_{L,\max}$ and ideal efficiency $\eta$ at that swing.  
-   *Answer:* $P_{L,\max} = \frac{10^2}{2 \times 8} = \mathbf{6.25\text{ W}}$; $\eta = \frac{\pi}{4}\frac{V_p}{V_{CC}} = 78.54\% \times \frac{10}{12} = \mathbf{65.45\%}$.
-3. **Worst-Case Heatsink Sizing:** For the $\pm 12\text{ V}$, $8\ \Omega$ stage in Problem 2, calculate the maximum power dissipated in **each** output transistor and the peak output voltage where it occurs.  
-   *Answer:* Occurs at $V_p = \frac{2}{\pi} V_{CC} = \mathbf{7.64\text{ V}}$, with $P_{D,\text{each}} = \frac{V_{CC}^2}{\pi^2 R_L} = \frac{144}{9.87 \times 8} = \mathbf{1.82\text{ W}}$ per transistor.
-4. **Thermal Tracking:** Why are the bias diodes ($D_1, D_2$) or a $V_{BE}$ multiplier thermally coupled to the output transistors' heatsink?  
-   *Answer:* Because $V_{BE}$ has a negative temperature coefficient ($\approx -2\text{ mV}/^\circ\text{C}$). As output BJTs heat up, thermally coupled diodes drop their forward voltage at the same rate, keeping quiescent bias current stable and preventing **thermal runaway**.
-5. **Conduction Angle Comparison:** State the conduction angle $\theta$ of each transistor for Class A, Class AB, Class B, and Class C amplifiers.  
-   *Answer:* Class A: $360^\circ$; Class AB: $180^\circ < \theta < 360^\circ$; Class B: $180^\circ$; Class C: $< 180^\circ$.
+   *Answer:* To bias both transistors slightly above cutoff (≈ 2 V<sub>BE</sub>), eliminating **crossover distortion** around zero crossings while maintaining higher efficiency than Class A.
+2. **Maximum Load Power & Efficiency:** A Class-AB amplifier operates on ± 12 V rails driving an 8 Ω speaker with a maximum undistorted peak swing of 10 V. Find P<sub>L,max</sub> and ideal efficiency η at that swing.  
+   *Answer:* P<sub>L,max</sub> = (10<sup>2</sup>)/(2 × 8) = <strong>6.25 W</strong>; η = (π)/(4)(V<sub>p</sub>)/(V<sub>CC)</sub> = 78.54% × (10)/(12) = <strong>65.45%</strong>.
+3. **Worst-Case Heatsink Sizing:** For the ± 12 V, 8 Ω stage in Problem 2, calculate the maximum power dissipated in **each** output transistor and the peak output voltage where it occurs.  
+   *Answer:* Occurs at V<sub>p</sub> = (2)/(π) V<sub>CC</sub> = <strong>7.64 V</strong>, with P<sub>D,each</sub> = \fracV<sub>CC</sub><sup>2</sup>π<sup>2</sup> R<sub>L</sub> = (144)/(9.87 × 8) = <strong>1.82 W</strong> per transistor.
+4. **Thermal Tracking:** Why are the bias diodes (D<sub>1</sub>, D<sub>2</sub>) or a V<sub>BE</sub> multiplier thermally coupled to the output transistors' heatsink?  
+   *Answer:* Because V<sub>BE</sub> has a negative temperature coefficient (≈ −2 mV/^°C). As output BJTs heat up, thermally coupled diodes drop their forward voltage at the same rate, keeping quiescent bias current stable and preventing **thermal runaway**.
+5. **Conduction Angle Comparison:** State the conduction angle θ of each transistor for Class A, Class AB, Class B, and Class C amplifiers.  
+   *Answer:* Class A: 360^°; Class AB: 180^° < θ < 360^°; Class B: 180^°; Class C: < 180^°.
 
 ---
 
 ## 6. Class-D Audio Amplifier (PWM + LC Filter)
 
-![Fig. 6: Class-D PWM Amplifier — Schematic, 100 kHz Switching Carrier, and Butterworth LC Output](classd_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-A Class-D amplifier compares the analog audio signal $v_{\text{audio}}(t)$ against a high-frequency triangle carrier ($f_{sw} = 100\text{--}500\text{ kHz}$) to generate a **Pulse-Width Modulated (PWM)** signal driving a MOSFET half-bridge (or Bridge-Tied Load, BTL). Because the output MOSFETs operate strictly as switches (fully ON or fully OFF), theoretical efficiency approaches **100%** (practically **85–94%**).
+A Class-D amplifier compares the analog audio signal v<sub>audio</sub>(t) against a high-frequency triangle carrier (f<sub>sw</sub> = 100--500 kHz) to generate a **Pulse-Width Modulated (PWM)** signal driving a MOSFET half-bridge (or Bridge-Tied Load, BTL). Because the output MOSFETs operate strictly as switches (fully ON or fully OFF), theoretical efficiency approaches **100%** (practically **85–94%**).
 
-A 2nd-order **Butterworth** ($\zeta = 1/\sqrt{2}$) LC low-pass filter recovers the baseband audio while attenuating the switching carrier at **$-40\text{ dB/decade}$**:
+A 2nd-order **Butterworth** (\zeta = 1/√(2)) LC low-pass filter recovers the baseband audio while attenuating the switching carrier at **−40 dB/decade**:
 
-$$L = \frac{\sqrt{2}\,R_L}{2\pi f_c}, \qquad C = \frac{1}{2\pi f_c \sqrt{2}\,R_L}, \qquad H(s) = \frac{\omega_c^2}{s^2 + \sqrt{2}\omega_c s + \omega_c^2}$$
+$$
+\begin{aligned}
+L = \frac{\sqrt{2}\,R_L}{2\pi f_c} \\
+C = \frac{1}{2\pi f_c \sqrt{2}\,R_L} \\
+H(s) = \frac{\omega_c^2}{s^2 + \sqrt{2}\omega_c s + \omega_c^2}
+\end{aligned}
+$$
 
-For $R_L = 8\ \Omega$ and $f_c = 30\text{ kHz}$: $L = \mathbf{60.0\ \mu\text{H}}$ (use $56\text{--}68\ \mu\text{H}$) and $C = \mathbf{470\text{ nF}}$.
+For R<sub>L</sub> = 8 Ω and f<sub>c</sub> = 30 kHz: L = <strong>60.0 µH</strong> (use 56--68 µH) and C = <strong>470 nF</strong>.
 
 ### LTspice Netlist (`class_d_amp.cir`)
 
@@ -612,42 +642,52 @@ plt.tight_layout(); plt.show()
 
 - **Modern Automotive IVI & External Amplifiers (AAOS / Arkamys / Bose / Harman):** Standard architecture in modern cockpit and EV audio systems (e.g., TI TAS6424-Q1, ST FDA901) because >90% efficiency eliminates bulky heatsinks and saves EV battery power.
 - **Smartphones, Smart Speakers & Portable Bluetooth Audio:** Filterless BTL Class-D stages (e.g., MAX98357A) rely on the speaker voice-coil inductance to save PCB area.
-- **High-Power Subwoofers & PA Systems:** Delivers hundreds of watts into $2\text{--}4\ \Omega$ loads with compact thermal footprints.
+- **High-Power Subwoofers & PA Systems:** Delivers hundreds of watts into 2--4 Ω loads with compact thermal footprints.
 
 ### Practice Problems (ADI / TI Class-D Design & Interview)
 
-1. **Butterworth LC Filter Sizing (Analog Devices):** Design a 2nd-order Butterworth LC demodulation filter for a single-ended Class-D amplifier driving an $8\ \Omega$ speaker with $f_c = 30\text{ kHz}$.  
-   *Answer:* $L = \frac{\sqrt{2}\times 8}{2\pi \times 30\times 10^3} = \mathbf{60.0\ \mu\text{H}}$; $C = \frac{1}{2\pi \times 30\times 10^3 \times \sqrt{2}\times 8} = \mathbf{469.6\text{ nF}}$.
-2. **Carrier Attenuation:** If the filter in Problem 1 ($f_c = 30\text{ kHz}$) demodulates a $300\text{ kHz}$ PWM carrier, how much attenuation (in dB) does the 2nd-order LC filter provide at the carrier frequency?  
-   *Answer:* $f_{sw}/f_c = 10$ (1 decade above $f_c$). At $-40\text{ dB/decade}$, attenuation is approximately **$-40\text{ dB}$** ($100\times$ voltage reduction).
-3. **Inductor Saturation Current (ADI MAX4295 Note):** A Class-D amplifier delivers $1.2\text{ W}$ RMS into an $8\ \Omega$ speaker. Calculate the minimum peak audio current the output inductor must handle without saturating (ignoring ripple).  
-   *Answer:* $I_{\text{rms}} = \sqrt{P/R_L} = \sqrt{1.2/8} = 0.387\text{ A}_{\text{rms}} \Rightarrow I_{\text{peak}} = \sqrt{2}\times 0.387 = \mathbf{0.548\text{ A}}$ (select inductor rated $\ge 0.72\text{ A}$).
+1. **Butterworth LC Filter Sizing (Analog Devices):** Design a 2nd-order Butterworth LC demodulation filter for a single-ended Class-D amplifier driving an 8 Ω speaker with f<sub>c</sub> = 30 kHz.  
+   *Answer:* L = (√(2)× 8)/(2π × 30× 10<sup>3</sup>) = <strong>60.0 µH</strong>; C = (1)/(2π × 30× 10<sup>3</sup> × √(2)× 8) = <strong>469.6 nF</strong>.
+2. **Carrier Attenuation:** If the filter in Problem 1 (f<sub>c</sub> = 30 kHz) demodulates a 300 kHz PWM carrier, how much attenuation (in dB) does the 2nd-order LC filter provide at the carrier frequency?  
+   *Answer:* f<sub>sw</sub>/f<sub>c</sub> = 10 (1 decade above f<sub>c</sub>). At −40 dB/decade, attenuation is approximately **−40 dB** (100× voltage reduction).
+3. **Inductor Saturation Current (ADI MAX4295 Note):** A Class-D amplifier delivers 1.2 W RMS into an 8 Ω speaker. Calculate the minimum peak audio current the output inductor must handle without saturating (ignoring ripple).  
+   *Answer:* I<sub>rms</sub> = √(P/R<sub>L</sub>) = √(1.2/8) = 0.387 A<sub>rms</sub> ⇒ I<sub>peak</sub> = √(2)× 0.387 = <strong>0.548 A</strong> (select inductor rated ≥ 0.72 A).
 4. **Dead-Time Distortion:** What happens if dead time in a Class-D half-bridge is too short vs. too long?  
-   *Answer:* Too short causes **shoot-through** current spikes between $V_{CC}$ and GND (high heat/destruction); too long causes pulse-width error around zero current, raising **THD** at low audio levels.
-5. **Single-Ended vs. BTL Power:** On a single $12\text{ V}$ automotive rail driving a $4\ \Omega$ speaker, compare maximum theoretical RMS output power for a single-ended (half-bridge) vs. Bridge-Tied Load (full-bridge) Class-D stage.  
-   *Answer:* Half-bridge peak swing $= 6\text{ V} \Rightarrow P = \frac{6^2}{2\times 4} = \mathbf{4.5\text{ W}}$. BTL peak swing $= 12\text{ V} \Rightarrow P = \frac{12^2}{2\times 4} = \mathbf{18\text{ W}}$ ($4\times$ higher power).
+   *Answer:* Too short causes **shoot-through** current spikes between V<sub>CC</sub> and GND (high heat/destruction); too long causes pulse-width error around zero current, raising **THD** at low audio levels.
+5. **Single-Ended vs. BTL Power:** On a single 12 V automotive rail driving a 4 Ω speaker, compare maximum theoretical RMS output power for a single-ended (half-bridge) vs. Bridge-Tied Load (full-bridge) Class-D stage.  
+   *Answer:* Half-bridge peak swing = 6 V ⇒ P = (6<sup>2</sup>)/(2× 4) = <strong>4.5 W</strong>. BTL peak swing = 12 V ⇒ P = (12<sup>2</sup>)/(2× 4) = <strong>18 W</strong> (4× higher power).
 
 ---
 
 ## 7. L-Network Impedance Match (50 Ω → 200 Ω at 10 MHz)
 
-![Fig. 7: RF Low-Pass L-Network — Schematic, S11 Return Loss, and S21 Transmission](lmatch_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-To match a lower resistance $R_S$ to a higher resistance $R_L$ ($R_L > R_S$), place the **shunt** reactance across the larger resistance ($R_L$) and the **series** reactance adjacent to the smaller resistance ($R_S$). The required quality factor $Q$ and reactances are:
+To match a lower resistance R<sub>S</sub> to a higher resistance R<sub>L</sub> (R<sub>L</sub> > R<sub>S</sub>), place the **shunt** reactance across the larger resistance (R<sub>L</sub>) and the **series** reactance adjacent to the smaller resistance (R<sub>S</sub>). The required quality factor Q and reactances are:
 
-$$Q = \sqrt{\frac{R_L}{R_S} - 1}, \qquad X_S = Q\,R_S, \qquad X_P = \frac{R_L}{Q}$$
+$$
+\begin{aligned}
+Q = \sqrt{\frac{R_L}{R_S} - 1} \\
+X_S = Q\,R_S \\
+X_P = \frac{R_L}{Q}
+\end{aligned}
+$$
 
-For the low-pass L-section (series inductor $L$, shunt capacitor $C$) matching $50\ \Omega \to 200\ \Omega$ at $f_0 = 10\text{ MHz}$:
+For the low-pass L-section (series inductor L, shunt capacitor C) matching 50 Ω → 200 Ω at f<sub>0</sub> = 10 MHz:
 
-$$Q = \sqrt{\frac{200}{50} - 1} = \sqrt{3} = 1.732, \qquad L = \frac{Q\,R_S}{2\pi f_0} = \mathbf{1.38\ \mu\text{H}}, \qquad C = \frac{1}{2\pi f_0 (R_L / Q)} = \mathbf{138\text{ pF}}$$
+$$
+\begin{aligned}
+Q = \sqrt{\frac{200}{50} - 1} = \sqrt{3} = 1.732 \\
+L = \frac{Q\,R_S}{2\pi f_0} = \mathbf{1.38\ \mu\text{H}} \\
+C = \frac{1}{2\pi f_0 (R_L / Q)} = \mathbf{138\text{ pF}}
+\end{aligned}
+$$
 
 ### LTspice Netlist (`rf_l_match_10mhz.cir`)
 
@@ -665,7 +705,7 @@ Rload out  0   200
 .end
 ```
 
-### Python Simulation (Input Impedance, Return Loss $S_{11}$ & Insertion Loss)
+### Python Simulation (Input Impedance, Return Loss S₁₁ & Insertion Loss)
 
 ```python
 import numpy as np
@@ -704,45 +744,53 @@ plt.tight_layout(); plt.show()
 
 ### Practical Industry Applications
 
-- **RF Power Amplifier & LNA Front Ends:** Matches low-impedance PA outputs ($5\text{--}15\ \Omega$) to $50\ \Omega$ antennas while suppressing harmonics via the low-pass L-topology.
-- **Automotive GNSS, Cellular & Key-Fob (433/868 MHz) Antennas:** Tunes PCB trace/chip antennas to $50\ \Omega$ to maximize radiated power and minimize VSWR reflections.
+- **RF Power Amplifier & LNA Front Ends:** Matches low-impedance PA outputs (5--15 Ω) to 50 Ω antennas while suppressing harmonics via the low-pass L-topology.
+- **Automotive GNSS, Cellular & Key-Fob (433/868 MHz) Antennas:** Tunes PCB trace/chip antennas to 50 Ω to maximize radiated power and minimize VSWR reflections.
 - **13.56 MHz NFC / RFID & ISM Transceivers:** Classic low-pass L/Pi matching between transceiver differential pins and loop antennas.
 
 ### Practice Problems (RF Design & GATE)
 
-1. **50 Ω to 250 Ω Match at 50 MHz:** Design a low-pass L-network (DC-passing) to match $R_S = 50\ \Omega$ to $R_L = 250\ \Omega$ at $f_0 = 50\text{ MHz}$.  
-   *Answer:* $Q = \sqrt{250/50 - 1} = \mathbf{2}$; $X_S = 100\ \Omega \Rightarrow L = \mathbf{318.3\text{ nH}}$; $X_P = 250/2 = 125\ \Omega \Rightarrow C = \mathbf{25.46\text{ pF}}$.
-2. **Low-Pass vs. High-Pass L-Network Choice:** When should you choose a series-$C$ / shunt-$L$ (high-pass) L-network instead of series-$L$ / shunt-$C$ (low-pass)?  
+1. **50 Ω to 250 Ω Match at 50 MHz:** Design a low-pass L-network (DC-passing) to match R<sub>S</sub> = 50 Ω to R<sub>L</sub> = 250 Ω at f<sub>0</sub> = 50 MHz.  
+   *Answer:* Q = √(250/50 - 1) = <strong>2</strong>; X<sub>S</sub> = 100 Ω ⇒ L = <strong>318.3 nH</strong>; X<sub>P</sub> = 250/2 = 125 Ω ⇒ C = <strong>25.46 pF</strong>.
+2. **Low-Pass vs. High-Pass L-Network Choice:** When should you choose a series-C / shunt-L (high-pass) L-network instead of series-L / shunt-C (low-pass)?  
    *Answer:* Choose **low-pass** to attenuate RF harmonics and pass DC bias; choose **high-pass** when you need DC blocking between stages or want to shunt low-frequency ESD/hum to ground.
-3. **Why Shunt Goes on the Larger Resistance:** Why must the shunt element always connect across the higher resistance ($R_L > R_S$) in a 2-element L-network?  
-   *Answer:* Adding a shunt reactance to $R_L$ transforms its equivalent series resistance *downward* by $R_L/(1 + Q^2) = R_S$; putting the shunt on $R_S$ would lower it even further, moving away from $R_L$.
-4. **Bandwidth & Loaded $Q$:** Estimate the approximate $-3\text{ dB}$ fractional bandwidth of the $50\ \Omega \to 200\ \Omega$ L-network at $10\text{ MHz}$ ($Q = 1.732$).  
-   *Answer:* For a matched L-section, loaded $Q_L = Q/2 = 0.866$, giving $\text{BW} \approx f_0 / Q_L \approx \mathbf{11.5\text{ MHz}}$ (broadband match).
-5. **Independent $Q$ Control:** Why can't a 2-element L-network set both impedance ratio and bandwidth independently, and what topology solves this?  
-   *Answer:* In an L-network, $Q = \sqrt{R_L/R_S - 1}$ is fixed strictly by the resistance ratio. Using a 3-element **Pi** or **T** network introduces a virtual intermediate resistance, allowing independent choice of higher $Q$ (narrower bandwidth / stronger harmonic rejection).
+3. **Why Shunt Goes on the Larger Resistance:** Why must the shunt element always connect across the higher resistance (R<sub>L</sub> > R<sub>S</sub>) in a 2-element L-network?  
+   *Answer:* Adding a shunt reactance to R<sub>L</sub> transforms its equivalent series resistance *downward* by R<sub>L</sub>/(1 + Q<sup>2</sup>) = R<sub>S</sub>; putting the shunt on R<sub>S</sub> would lower it even further, moving away from R<sub>L</sub>.
+4. **Bandwidth & Loaded Q:** Estimate the approximate −3 dB fractional bandwidth of the 50 Ω → 200 Ω L-network at 10 MHz (Q = 1.732).  
+   *Answer:* For a matched L-section, loaded Q<sub>L</sub> = Q/2 = 0.866, giving BW ≈ f<sub>0</sub> / Q<sub>L</sub> ≈ <strong>11.5 MHz</strong> (broadband match).
+5. **Independent Q Control:** Why can't a 2-element L-network set both impedance ratio and bandwidth independently, and what topology solves this?  
+   *Answer:* In an L-network, Q = √(R<sub>L</sub>/R<sub>S</sub> - 1) is fixed strictly by the resistance ratio. Using a 3-element **Pi** or **T** network introduces a virtual intermediate resistance, allowing independent choice of higher Q (narrower bandwidth / stronger harmonic rejection).
 
 ---
 
 ## 8. 10 MHz Colpitts LC Oscillator (BJT)
 
-![Fig. 8: 10.2 MHz Colpitts LC Oscillator — Schematic and Pi-Tank Barkhausen Response](colpitts_lab.png)
-
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius: 4px;overflow:hidden;border: 1px solid #d4d4d8;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts" title="Interactive Circuit Simulator" style="width:100%;height: 540px;border: 1px solid #d4d4d8;display:block;" loading="lazy"></iframe>
+<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-A **Colpitts oscillator** uses a capacitive voltage divider ($C_1, C_2$) in parallel with an inductor $L$ to form a $\pi$-network resonant tank that supplies $180^\circ$ of phase shift at resonance (combining with the $180^\circ$ inversion of a common-emitter BJT to satisfy the **Barkhausen $360^\circ$ phase criterion**):
+A **Colpitts oscillator** uses a capacitive voltage divider (C<sub>1</sub>, C<sub>2</sub>) in parallel with an inductor L to form a π-network resonant tank that supplies 180^° of phase shift at resonance (combining with the 180^° inversion of a common-emitter BJT to satisfy the **Barkhausen 360^° phase criterion**):
 
-$$C_{\text{eq}} = \frac{C_1 C_2}{C_1 + C_2}, \qquad f_0 = \frac{1}{2\pi\sqrt{L\,C_{\text{eq}}}}$$
+$$
+\begin{aligned}
+C_{\text{eq}} = \frac{C_1 C_2}{C_1 + C_2} \\
+f_0 = \frac{1}{2\pi\sqrt{L\,C_{\text{eq}}}}
+\end{aligned}
+$$
 
 
-$$C_{\text{eq}} = 110\text{ pF}, \qquad f_0 = \frac{1}{2\pi\sqrt{2.2\times 10^{-6}\times 110\times 10^{-12}}} = \mathbf{10.23\text{ MHz}}$$
+$$
+\begin{aligned}
+C_{\text{eq}} = 110\text{ pF} \\
+f_0 = \frac{1}{2\pi\sqrt{2.2\times 10^{-6}\times 110\times 10^{-12}}} = \mathbf{10.23\text{ MHz}}
+\end{aligned}
+$$
 
-For oscillation startup, the loop gain must satisfy $|A_v\,\beta| \ge 1$, requiring minimum BJT gain $h_{fe} \ge \frac{C_1}{C_2}$ (or $g_m R_{\text{tank}} \ge \frac{C_1}{C_2}$).
+For oscillation startup, the loop gain must satisfy |A<sub>v</sub> β| ≥ 1, requiring minimum BJT gain h<sub>fe</sub> ≥ (C<sub>1</sub>)/(C<sub>2</sub>) (or g<sub>m</sub> R<sub>tank</sub> ≥ (C<sub>1</sub>)/(C<sub>2</sub>)).
 
 ### LTspice Netlist (`colpitts_10mhz.cir`)
 
@@ -810,18 +858,18 @@ plt.tight_layout(); plt.show()
 ### Practical Industry Applications
 
 - **RF Local Oscillators (LO) & VCOs:** Core topology inside FM/VHF receivers, 433/868 MHz ISM transmitters, and varactor-tuned Voltage-Controlled Oscillators (VCOs).
-- **Quartz Crystal Oscillators (Pierce / Colpitts Crystal):** Replacing $L$ with a quartz crystal operating in its inductive region yields ppm-level clock references for MCUs, Automotive Ethernet PHYs, and SoCs.
+- **Quartz Crystal Oscillators (Pierce / Colpitts Crystal):** Replacing L with a quartz crystal operating in its inductive region yields ppm-level clock references for MCUs, Automotive Ethernet PHYs, and SoCs.
 - **RF Test & Signal Generators:** Preferred over Hartley oscillators above ~1 MHz because capacitors have lower parasitics and simpler tap ratios than tapped inductors.
 
 ### Practice Problems (GATE ECE & RF Interview)
 
-1. **Oscillation Frequency (GATE ECE Pattern):** A Colpitts oscillator uses $L = 2.2\ \mu\text{H}$, $C_1 = 220\text{ pF}$, and $C_2 = 220\text{ pF}$. Calculate the resonant frequency $f_0$.  
-   *Answer:* $C_{\text{eq}} = 110\text{ pF} \Rightarrow f_0 = \frac{1}{2\pi\sqrt{2.2\times 10^{-6}\times 110\times 10^{-12}}} = \mathbf{10.23\text{ MHz}}$.
-2. **Barkhausen Gain Criterion:** If $C_1 = 100\text{ pF}$ and $C_2 = 500\text{ pF}$ in a Colpitts oscillator, what is the minimum amplifier voltage gain $|A_v|$ required to sustain oscillations?  
-   *Answer:* Feedback fraction $\beta = C_1/C_2 = 100/500 = 0.2 \Rightarrow |A_v| \ge C_2/C_1 = \mathbf{5}$ (in practice design for $2\text{--}3\times$ margin for reliable startup).
-3. **Why Colpitts Beats Hartley at VHF/UHF:** Why is the Colpitts topology preferred over the Hartley oscillator at high frequencies ($>10\text{ MHz}$)?  
-   *Answer:* Colpitts uses a single un-tapped inductor and two capacitors (which absorb transistor junction capacitances $C_{be}, C_{ce}$ cleanly), avoiding the mutual-inductance tolerances and stray inter-winding capacitance of tapped coils.
-4. **Effect of Transistor Parasitic Capacitance:** In a $10\text{ MHz}$ BJT Colpitts oscillator, how do $C_{be}$ and $C_{ce}$ affect the measured oscillation frequency compared to the ideal formula?  
-   *Answer:* They appear in parallel with $C_1$ and $C_2$, increasing $C_{\text{eq}}$ and pulling the actual oscillation frequency **slightly lower** than the ideal $f_0$.
-5. **Amplitude Limiting Mechanism:** If a Colpitts oscillator starts with loop gain $|A_v \beta| = 2 > 1$, why doesn't the output voltage grow to infinity?  
-   *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance $G_m$ until $|A_v \beta| = 1$ in steady state.
+1. **Oscillation Frequency (GATE ECE Pattern):** A Colpitts oscillator uses L = 2.2 µH, C<sub>1</sub> = 220 pF, and C<sub>2</sub> = 220 pF. Calculate the resonant frequency f<sub>0</sub>.  
+   *Answer:* C<sub>eq</sub> = 110 pF ⇒ f<sub>0</sub> = (1)/(2π√(2.2× 10<sup>-6)× 110× 10^-12)</sup> = <strong>10.23 MHz</strong>.
+2. **Barkhausen Gain Criterion:** If C<sub>1</sub> = 100 pF and C<sub>2</sub> = 500 pF in a Colpitts oscillator, what is the minimum amplifier voltage gain |A<sub>v</sub>| required to sustain oscillations?  
+   *Answer:* Feedback fraction β = C<sub>1</sub>/C<sub>2</sub> = 100/500 = 0.2 ⇒ |A<sub>v</sub>| ≥ C<sub>2</sub>/C<sub>1</sub> = <strong>5</strong> (in practice design for 2--3× margin for reliable startup).
+3. **Why Colpitts Beats Hartley at VHF/UHF:** Why is the Colpitts topology preferred over the Hartley oscillator at high frequencies (>10 MHz)?  
+   *Answer:* Colpitts uses a single un-tapped inductor and two capacitors (which absorb transistor junction capacitances C<sub>be</sub>, C<sub>ce</sub> cleanly), avoiding the mutual-inductance tolerances and stray inter-winding capacitance of tapped coils.
+4. **Effect of Transistor Parasitic Capacitance:** In a 10 MHz BJT Colpitts oscillator, how do C<sub>be</sub> and C<sub>ce</sub> affect the measured oscillation frequency compared to the ideal formula?  
+   *Answer:* They appear in parallel with C<sub>1</sub> and C<sub>2</sub>, increasing C<sub>eq</sub> and pulling the actual oscillation frequency **slightly lower** than the ideal f<sub>0</sub>.
+5. **Amplitude Limiting Mechanism:** If a Colpitts oscillator starts with loop gain |A<sub>v</sub> β| = 2 > 1, why doesn't the output voltage grow to infinity?  
+   *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance G<sub>m</sub> until |A<sub>v</sub> β| = 1 in steady state.
