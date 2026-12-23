@@ -15,15 +15,17 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 ## Live Multi-Circuit Workbench
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Electronics Circuit Workbench" style="width:100%;height:610px;border:0;display:block;"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Electronics Circuit Workbench" style="width:100%;height: 560px;border:0;display:block;"></iframe>
 </div>
 
 ## 1. RC Low-Pass Filter & Transient Response
 
+![IEEE Schematic and Python Simulation: First-Order RC Low-Pass Filter](rc_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -112,10 +114,12 @@ plt.tight_layout(); plt.show()
 
 ## 2. Inverting Op-Amp Amplifier (Gain −10)
 
+![IEEE Schematic and Python Simulation: Inverting Op-Amp Amplifier](opamp_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -212,10 +216,12 @@ plt.tight_layout(); plt.show()
 
 ## 3. Buck DC-DC Converter (12 V → 5 V, 1 A)
 
+![IEEE Schematic and Python Simulation: Buck DC-DC Converter](buck_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -314,10 +320,12 @@ plt.tight_layout(); plt.show()
 
 ## 4. Common-Emitter BJT Amplifier (2N3904)
 
+![IEEE Schematic and Python Simulation: Common-Emitter BJT Amplifier](bjt_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -418,10 +426,12 @@ plt.tight_layout(); plt.show()
 
 ## 5. Class-AB Push-Pull Audio Output Stage
 
+![IEEE Schematic and Python Simulation: Class-AB Diode-Biased Push-Pull](classab_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -521,10 +531,12 @@ plt.tight_layout(); plt.show()
 
 ## 6. Class-D Audio Amplifier (PWM + LC Filter)
 
+![IEEE Schematic and Python Simulation: Class-D PWM + Butterworth LC Filter](classd_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -619,10 +631,12 @@ plt.tight_layout(); plt.show()
 
 ## 7. L-Network Impedance Match (50 Ω → 200 Ω at 10 MHz)
 
+![IEEE Schematic and Python Simulation: RF Low-Pass L-Network Match](lmatch_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -711,10 +725,12 @@ plt.tight_layout(); plt.show()
 
 ## 8. 10 MHz Colpitts LC Oscillator (BJT)
 
+![IEEE Schematic and Python Simulation: 10.2 MHz Colpitts LC Oscillator](colpitts_lab.png)
+
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts" title="Interactive Circuit Simulator" style="width:100%;height:610px;border:0;display:block;" loading="lazy"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts" title="Interactive Circuit Simulator" style="width:100%;height: 560px;border:0;display:block;" loading="lazy"></iframe>
 </div>
 
 ### Theory & Key Equations

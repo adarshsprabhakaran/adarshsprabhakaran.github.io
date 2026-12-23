@@ -1,588 +1,868 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Electronics Circuit Lab</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Electronics Circuits Workbench</title>
 <style>
   :root {
-    --bg: #0f172a; --panel: #1e293b; --border: #334155;
-    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
-    --accent2: #f59e0b; --good: #22c55e; --wire: #64748b;
+    --bg: #0b1220;
+    --panel: #111b2e;
+    --panel2: #0f172a;
+    --border: #263550;
+    --text: #e6eef8;
+    --muted: #94a3b8;
+    --c1: #38bdf8;
+    --c2: #f59e0b;
+    --c3: #34d399;
+    --c4: #f43f5e;
   }
-  body.light {
-    --bg: #f8fafc; --panel: #ffffff; --border: #cbd5e1;
-    --text: #0f172a; --muted: #475569; --accent: #0284c7;
-    --accent2: #d97706; --good: #16a34a; --wire: #475569;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); padding: 12px;
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   }
   .topbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px; margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
   }
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--c1);
+    letter-spacing: 0.2px;
+  }
+  .title-wrap p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
   .tab {
-    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
-    cursor: pointer; transition: all 0.15s;
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .tab.active, .tab:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
-  .btn {
-    background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  .tab:hover { border-color: var(--c1); color: var(--text); }
+  .tab.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--c1);
+    color: #fff;
   }
   .grid {
-    display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
   }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+  }
   .card {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
   }
-  .card-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.3px; }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--c1);
+  }
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+  }
   canvas {
-    width: 100%; height: 270px; border-radius: 8px;
-    background: var(--bg); border: 1px solid var(--border); display: block;
+    width: 100%;
+    display: block;
+    background: var(--panel2);
+    border: 1px solid #1e2c45;
+    border-radius: 7px;
   }
+  #schCanvas { height: 270px; }
+  #plotCanvas { height: 270px; cursor: crosshair; }
   .controls {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 10px; margin-top: 10px; background: var(--panel);
-    border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
   }
   .ctrl label {
-    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
-    margin-bottom: 4px; font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
   }
-  .ctrl label span { color: var(--text); font-family: monospace; }
-  .ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
-  .metrics {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+  .ctrl label strong { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .ctrl input[type="range"] {
+    width: 100%;
+    accent-color: var(--c1);
+    cursor: pointer;
   }
-  .metric {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
-    padding: 8px 12px; flex: 1 1 130px;
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
   }
-  .metric .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-  .metric .v { font-size: 15px; font-weight: 700; font-family: monospace; color: var(--good); margin-top: 2px; }
+  .kpi {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .kpi .k { font-size: 11px; color: var(--muted); }
+  .kpi .v { font-size: 15px; font-weight: 700; color: var(--c3); margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="tabs" id="tabs"></div>
-  <div style="display:flex;gap:6px;">
-    <button class="btn" id="pauseBtn">Pause</button>
-    <button class="btn" id="themeBtn">Light / Dark</button>
+  <div class="title-wrap">
+    <h1>Interactive Electronics Circuits Workbench</h1>
+    <p>HiDPI IEEE vector schematics &amp; real-time analytical simulation — hover over any waveform for exact cursor readouts</p>
   </div>
 </div>
 
+<div class="tabs" id="tabs"></div>
+
 <div class="grid">
   <div class="card">
-    <div class="card-title" id="schTitle">Interactive Schematic (Live Current & Node Voltages)</div>
-    <canvas id="schCanvas" width="560" height="300"></canvas>
+    <div class="card-head">
+      <span class="card-title" id="schTitle">IEEE Schematic</span>
+      <span class="hint">Live component values</span>
+    </div>
+    <canvas id="schCanvas"></canvas>
   </div>
   <div class="card">
-    <div class="card-title" id="scopeTitle">Live Oscilloscope / Frequency Response</div>
-    <canvas id="scopeCanvas" width="500" height="300"></canvas>
+    <div class="card-head">
+      <span class="card-title" id="plotTitle">Oscilloscope / Frequency Response</span>
+      <span class="hint" id="hoverReadout">Hover plot for cursor</span>
+    </div>
+    <canvas id="plotCanvas"></canvas>
   </div>
 </div>
 
 <div class="controls" id="controls"></div>
-<div class="metrics" id="metrics"></div>
+<div class="kpis" id="kpis"></div>
 
 <script>
-const CIRCUITS = {
-  rc: {
-    name: "RC Low-Pass",
-    schTitle: "RC Low-Pass Filter — Animated Current & Capacitor Charging",
-    scopeTitle: "Step Response (Blue) & Bode Magnitude dB (Amber)",
-    params: [
-      { id: "R", label: "Resistance R", min: 100, max: 10000, step: 100, val: 1000, unit: "Ω" },
-      { id: "C", label: "Capacitance C", min: 10, max: 1000, step: 10, val: 100, unit: "nF" },
-      { id: "Vin", label: "Step Input Vin", min: 1, max: 15, step: 0.5, val: 5, unit: "V" }
-    ]
+const CIRCUITS = [
+  { id: "rc", name: "1. RC Low-Pass", controls: [
+    { key: "R", label: "R1 (kΩ)", min: 0.2, max: 10, step: 0.1, val: 1.0 },
+    { key: "C", label: "C1 (nF)", min: 10, max: 500, step: 10, val: 100 },
+    { key: "Vin", label: "Step Vin (V)", min: 1, max: 12, step: 0.5, val: 5 }
+  ]},
+  { id: "opamp", name: "2. Inverting Op-Amp", controls: [
+    { key: "Rin", label: "Rin (kΩ)", min: 0.5, max: 5, step: 0.5, val: 1.0 },
+    { key: "Rf", label: "Rf (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "Vin", label: "Vin Peak (V)", min: 0.2, max: 2.5, step: 0.1, val: 1.2 }
+  ]},
+  { id: "buck", name: "3. Buck Converter", controls: [
+    { key: "Vin", label: "Vin (V)", min: 8, max: 24, step: 1, val: 12 },
+    { key: "D", label: "Duty D (%)", min: 15, max: 80, step: 1, val: 42 },
+    { key: "L", label: "L1 (µH)", min: 22, max: 220, step: 10, val: 100 },
+    { key: "RL", label: "Load RL (Ω)", min: 2, max: 20, step: 1, val: 5 }
+  ]},
+  { id: "bjt", name: "4. CE BJT (2N3904)", controls: [
+    { key: "Rc", label: "Rc (kΩ)", min: 1.0, max: 6.8, step: 0.1, val: 3.3 },
+    { key: "Re", label: "Re (kΩ)", min: 0.2, max: 2.2, step: 0.1, val: 1.0 },
+    { key: "vin", label: "vin (mVpk)", min: 10, max: 150, step: 5, val: 50 }
+  ]},
+  { id: "classab", name: "5. Class-AB Audio", controls: [
+    { key: "Vp", label: "Input Peak (V)", min: 1, max: 11, step: 0.5, val: 5.0 },
+    { key: "RL", label: "Speaker RL (Ω)", min: 4, max: 16, step: 2, val: 8 },
+    { key: "bias", label: "Diode Bias (0=B,1=AB)", min: 0, max: 1, step: 1, val: 1 }
+  ]},
+  { id: "classd", name: "6. Class-D PWM", controls: [
+    { key: "mod", label: "Modulation Index m", min: 0.2, max: 0.95, step: 0.05, val: 0.8 },
+    { key: "fc", label: "LC Cutoff fc (kHz)", min: 15, max: 50, step: 5, val: 30 }
+  ]},
+  { id: "lmatch", name: "7. RF L-Match", controls: [
+    { key: "RL", label: "Load RL (Ω)", min: 75, max: 400, step: 25, val: 200 },
+    { key: "f0", label: "Target f0 (MHz)", min: 5, max: 30, step: 1, val: 10 }
+  ]},
+  { id: "colpitts", name: "8. Colpitts Osc", controls: [
+    { key: "L", label: "Tank L (µH)", min: 0.5, max: 5.0, step: 0.1, val: 2.2 },
+    { key: "C1", label: "C1 (pF)", min: 100, max: 470, step: 10, val: 220 },
+    { key: "C2", label: "C2 (pF)", min: 100, max: 470, step: 10, val: 220 }
+  ]}
+];
+
+let activeId = "rc";
+let state = {};
+let hoverNormX = null;
+let lastPlotData = null;
+
+function initState() {
+  CIRCUITS.forEach(c => {
+    state[c.id] = {};
+    c.controls.forEach(ctrl => state[c.id][ctrl.key] = ctrl.val);
+  });
+}
+
+function setupCanvas(canvas) {
+  const dpr = Math.max(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+// ============================================================
+// IEEE SCHEMATIC PRIMITIVES (Vector, HiDPI)
+// ============================================================
+const S = {
+  wire(ctx, x1, y1, x2, y2, col="#cbd5e1", lw=1.8) {
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
   },
-  opamp: {
-    name: "Inverting Op-Amp",
-    schTitle: "Inverting Op-Amp — Virtual Ground & Feedback Current",
-    scopeTitle: "Vin (Amber) vs. Vout (Blue) with +/-Vrail Clipping",
-    params: [
-      { id: "Rin", label: "Input Rin", min: 0.5, max: 10, step: 0.5, val: 1, unit: "kΩ" },
-      { id: "Rf", label: "Feedback Rf", min: 1, max: 50, step: 1, val: 10, unit: "kΩ" },
-      { id: "Vin", label: "Vin Peak", min: 0.1, max: 2.0, step: 0.1, val: 0.5, unit: "V" },
-      { id: "Vrail", label: "Supply Rails ±", min: 5, max: 15, step: 1, val: 12, unit: "V" }
-    ]
+  dot(ctx, x, y, col="#38bdf8") {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI*2); ctx.fill();
   },
-  buck: {
-    name: "Buck Converter",
-    schTitle: "Step-Down Buck DC-DC Converter — Switch Node & Inductor Current",
-    scopeTitle: "Inductor Current iL (Blue) & Output Ripple Vout (Amber)",
-    params: [
-      { id: "Vin", label: "Input Vin", min: 6, max: 24, step: 1, val: 12, unit: "V" },
-      { id: "D", label: "Duty Cycle D", min: 10, max: 85, step: 1, val: 42, unit: "%" },
-      { id: "L", label: "Inductor L", min: 22, max: 330, step: 11, val: 100, unit: "µH" },
-      { id: "Rload", label: "Load R", min: 2, max: 30, step: 1, val: 5, unit: "Ω" }
-    ]
+  gnd(ctx, x, y) {
+    this.wire(ctx, x, y, x, y+12, "#94a3b8", 1.6);
+    [13, 8.5, 4].forEach((hw, i) => this.wire(ctx, x-hw, y+12+i*4.5, x+hw, y+12+i*4.5, "#94a3b8", 1.6));
   },
-  bjt: {
-    name: "Common-Emitter BJT",
-    schTitle: "2N3904 Common-Emitter Amplifier — Live Q-Point & Bias",
-    scopeTitle: "DC Load Line + Q-Point (Blue) & Output Swing (Amber)",
-    params: [
-      { id: "Vcc", label: "Supply Vcc", min: 5, max: 15, step: 1, val: 9, unit: "V" },
-      { id: "Rc", label: "Collector Rc", min: 1.0, max: 6.8, step: 0.1, val: 3.3, unit: "kΩ" },
-      { id: "Re", label: "Emitter Re", min: 0.2, max: 2.2, step: 0.1, val: 1.0, unit: "kΩ" },
-      { id: "beta", label: "BJT Gain β", min: 50, max: 250, step: 10, val: 100, unit: "" }
-    ]
+  txt(ctx, str, x, y, col="#e6eef8", align="center", size=11, bold=true) {
+    ctx.fillStyle = col; ctx.font = `${bold?"600 ":"400 "}${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.textAlign = align; ctx.textBaseline = "middle";
+    ctx.fillText(str, x, y);
   },
-  classab: {
-    name: "Class-AB Audio",
-    schTitle: "Complementary Push-Pull Output — Diode Bias vs. Class-B Dead Zone",
-    scopeTitle: "Class-AB Clean Output (Blue) vs. Class-B Crossover Notch (Amber)",
-    params: [
-      { id: "Vin", label: "Audio Peak Vin", min: 1, max: 10, step: 0.5, val: 5, unit: "V" },
-      { id: "Vcc", label: "Rails ±Vcc", min: 6, max: 20, step: 1, val: 12, unit: "V" },
-      { id: "RL", label: "Speaker RL", min: 4, max: 16, step: 4, val: 8, unit: "Ω" },
-      { id: "bias", label: "Diode Bias (0=B, 1=AB)", min: 0, max: 1, step: 1, val: 1, unit: "" }
-    ]
+  resH(ctx, x1, x2, y, lbl="") {
+    const xm = (x1+x2)/2, L = 42;
+    this.wire(ctx, x1, y, xm-L/2, y); this.wire(ctx, xm+L/2, y, x2, y);
+    ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 1.9; ctx.beginPath();
+    ctx.moveTo(xm-L/2, y);
+    for (let i=1; i<=6; i++) ctx.lineTo(xm-L/2 + (L*i)/7, y + (i%2 ? -7 : 7));
+    ctx.lineTo(xm+L/2, y); ctx.stroke();
+    if (lbl) this.txt(ctx, lbl, xm, y-15, "#e6eef8", "center", 11);
   },
-  classd: {
-    name: "Class-D PWM",
-    schTitle: "Class-D Amplifier — Triangle PWM Half-Bridge & Butterworth LC",
-    scopeTitle: "PWM Switch Node (Amber) & Demodulated Audio Vout (Blue)",
-    params: [
-      { id: "M", label: "Modulation Index", min: 0.2, max: 0.95, step: 0.05, val: 0.8, unit: "" },
-      { id: "Vcc", label: "Supply ±Vcc", min: 5, max: 24, step: 1, val: 12, unit: "V" },
-      { id: "fc", label: "LC Filter fc", min: 15, max: 60, step: 5, val: 30, unit: "kHz" },
-      { id: "RL", label: "Speaker RL", min: 4, max: 16, step: 4, val: 8, unit: "Ω" }
-    ]
+  resV(ctx, x, y1, y2, lbl="", side="right") {
+    const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, L = 38;
+    this.wire(ctx, x, ya, x, ym-L/2); this.wire(ctx, x, ym+L/2, x, yb);
+    ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 1.9; ctx.beginPath();
+    ctx.moveTo(x, ym-L/2);
+    for (let i=1; i<=6; i++) ctx.lineTo(x + (i%2 ? 6.5 : -6.5), ym-L/2 + (L*i)/7);
+    ctx.lineTo(x, ym+L/2); ctx.stroke();
+    if (lbl) this.txt(ctx, lbl, x + (side==="right"?13:-13), ym, "#e6eef8", side==="right"?"left":"right", 10.5);
   },
-  lmatch: {
-    name: "RF L-Match",
-    schTitle: "RF L-Network Impedance Match (Series L, Shunt C)",
-    scopeTitle: "Return Loss S11 dB (Blue) & Transmission S21 dB (Amber)",
-    params: [
-      { id: "RL", label: "Load RL", min: 75, max: 400, step: 25, val: 200, unit: "Ω" },
-      { id: "f0", label: "Target Freq f0", min: 5, max: 50, step: 5, val: 10, unit: "MHz" },
-      { id: "tune", label: "L/C Detune", min: -25, max: 25, step: 1, val: 0, unit: "%" }
-    ]
+  capV(ctx, x, y1, y2, lbl="", side="right") {
+    const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, g = 5;
+    this.wire(ctx, x, ya, x, ym-g); this.wire(ctx, x, ym+g, x, yb);
+    this.wire(ctx, x-13, ym-g, x+13, ym-g, "#e6eef8", 2.3);
+    this.wire(ctx, x-13, ym+g, x+13, ym+g, "#e6eef8", 2.3);
+    if (lbl) this.txt(ctx, lbl, x + (side==="right"?18:-18), ym, "#e6eef8", side==="right"?"left":"right", 10.5);
   },
-  colpitts: {
-    name: "Colpitts Osc",
-    schTitle: "Colpitts LC Oscillator — BJT + Capacitive Pi-Tank",
-    scopeTitle: "Tank Feedback |β(jf)| dB (Blue) & Phase deg (Amber)",
-    params: [
-      { id: "L", label: "Inductor L", min: 0.5, max: 10, step: 0.1, val: 2.2, unit: "µH" },
-      { id: "C1", label: "Capacitor C1", min: 50, max: 500, step: 10, val: 220, unit: "pF" },
-      { id: "C2", label: "Capacitor C2", min: 50, max: 500, step: 10, val: 220, unit: "pF" }
-    ]
+  capH(ctx, x1, x2, y, lbl="") {
+    const xm = (x1+x2)/2, g = 5;
+    this.wire(ctx, x1, y, xm-g, y); this.wire(ctx, xm+g, y, x2, y);
+    this.wire(ctx, xm-g, y-12, xm-g, y+12, "#e6eef8", 2.3);
+    this.wire(ctx, xm+g, y-12, xm+g, y+12, "#e6eef8", 2.3);
+    if (lbl) this.txt(ctx, lbl, xm, y-18, "#e6eef8", "center", 10.5);
+  },
+  indH(ctx, x1, x2, y, lbl="") {
+    const xm = (x1+x2)/2, n = 4, r = 7, tot = n*2*r;
+    this.wire(ctx, x1, y, xm-tot/2, y); this.wire(ctx, xm+tot/2, y, x2, y);
+    ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 2.0;
+    for (let i=0; i<n; i++) {
+      ctx.beginPath(); ctx.arc(xm-tot/2+r+i*2*r, y, r, Math.PI, 0, false); ctx.stroke();
+    }
+    if (lbl) this.txt(ctx, lbl, xm, y-16, "#e6eef8", "center", 11);
+  },
+  vsrc(ctx, x, y, lbl="", kind="dc") {
+    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    if (kind==="dc") {
+      this.txt(ctx, "+", x, y-6, "#38bdf8", "center", 13);
+      this.txt(ctx, "−", x, y+7, "#38bdf8", "center", 13);
+    } else if (kind==="ac") {
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (let i=-9; i<=9; i++) {
+        const px = x+i, py = y - Math.sin(i/9*Math.PI)*6;
+        i===-9 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.beginPath();
+      ctx.moveTo(x-9, y+5); ctx.lineTo(x-2, y+5); ctx.lineTo(x-2, y-5); ctx.lineTo(x+9, y-5); ctx.stroke();
+    }
+    if (lbl) this.txt(ctx, lbl, x-22, y, "#f59e0b", "right", 10.5);
+  },
+  diodeV(ctx, x, y, up=true, schottky=false, lbl="") {
+    const s = up ? -10 : 10;
+    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(x-10, y-s); ctx.lineTo(x+10, y-s); ctx.lineTo(x, y+s); ctx.closePath(); ctx.fill(); ctx.stroke();
+    this.wire(ctx, x-11, y+s, x+11, y+s, "#e6eef8", 2.0);
+    if (schottky) {
+      this.wire(ctx, x-11, y+s, x-11, y+s+(up?5:-5), "#e6eef8", 1.6);
+      this.wire(ctx, x+11, y+s, x+11, y+s-(up?5:-5), "#e6eef8", 1.6);
+    }
+    if (lbl) this.txt(ctx, lbl, x+16, y, "#e6eef8", "left", 10.5);
+  },
+  opamp(ctx, x, y, lbl="U1") {
+    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.moveTo(x-30, y-28); ctx.lineTo(x-30, y+28); ctx.lineTo(x+32, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+    this.txt(ctx, "−", x-21, y-12, "#e6eef8", "center", 13);
+    this.txt(ctx, "+", x-21, y+13, "#e6eef8", "center", 13);
+    this.txt(ctx, lbl, x-2, y, "#34d399", "center", 10.5);
+  },
+  bjt(ctx, x, y, lbl="2N3904", pnp=false) {
+    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(x, y, 21, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    this.wire(ctx, x-7, y-13, x-7, y+13, "#e6eef8", 2.5);
+    this.wire(ctx, x-25, y, x-7, y);
+    this.wire(ctx, x-7, y-6, x+11, y-17, "#e6eef8", 1.8);
+    this.wire(ctx, x+11, y-17, x+11, y-28);
+    this.wire(ctx, x-7, y+6, x+11, y+17, "#e6eef8", 1.8);
+    this.wire(ctx, x+11, y+17, x+11, y+28);
+    // Emitter arrow
+    ctx.fillStyle = "#f59e0b"; ctx.beginPath();
+    if (!pnp) {
+      ctx.moveTo(x+9, y+16); ctx.lineTo(x+1, y+15); ctx.lineTo(x+5, y+9);
+    } else {
+      ctx.moveTo(x-6, y-7); ctx.lineTo(x+3, y-8); ctx.lineTo(x-1, y-14);
+    }
+    ctx.closePath(); ctx.fill();
+    if (lbl) this.txt(ctx, lbl, x+25, y, "#34d399", "left", 10.5);
+  },
+  mosfetH(ctx, x, y, lbl="Q1") {
+    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    this.wire(ctx, x-13, y+9, x+13, y+9, "#e6eef8", 2.2);
+    ctx.setLineDash([4, 3]);
+    this.wire(ctx, x-13, y+4, x+13, y+4, "#e6eef8", 2.0);
+    ctx.setLineDash([]);
+    this.wire(ctx, x-24, y, x-10, y); this.wire(ctx, x-10, y, x-10, y+4);
+    this.wire(ctx, x+24, y, x+10, y); this.wire(ctx, x+10, y, x+10, y+4);
+    this.wire(ctx, x, y+9, x, y+26, "#f59e0b", 1.8);
+    this.txt(ctx, lbl, x, y-26, "#34d399", "center", 10.5);
+    this.txt(ctx, "PWM", x, y+34, "#f59e0b", "center", 9.5);
   }
 };
 
-const qs = new URLSearchParams(location.search);
-let current = CIRCUITS[qs.get("circuit")] ? qs.get("circuit") : "rc";
-let state = {};
-let paused = false;
-let phase = 0;
+function drawSchematic(id, p) {
+  const { ctx, w, h } = setupCanvas(document.getElementById("schCanvas"));
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
 
-const schCanvas = document.getElementById("schCanvas");
-const sctx = schCanvas.getContext("2d");
-const scopeCanvas = document.getElementById("scopeCanvas");
-const octx = scopeCanvas.getContext("2d");
+  if (id === "rc") {
+    const x0 = cx - 125, x1 = cx + 45, x2 = cx + 115, yTop = 78, yBot = 205;
+    S.vsrc(ctx, x0, 142, `Vin=${p.Vin}V`, "step");
+    S.wire(ctx, x0, 125, x0, yTop); S.wire(ctx, x0, 159, x0, yBot); S.gnd(ctx, x0, yBot);
+    S.resH(ctx, x0, x1, yTop, `R1=${p.R}kΩ`);
+    S.wire(ctx, x1, yTop, x2, yTop); S.dot(ctx, x1, yTop); S.dot(ctx, x2, yTop, "#34d399");
+    S.capV(ctx, x1, yTop, yBot, `C1=${p.C}nF`); S.gnd(ctx, x1, yBot);
+    S.txt(ctx, "Vout", x2, yTop-14, "#34d399", "center", 11);
+  } else if (id === "opamp") {
+    const x0 = cx - 145, xNode = cx - 40, xOp = cx + 10, xOut = cx + 115;
+    S.vsrc(ctx, x0, 162, `${p.Vin}Vpk`, "ac");
+    S.wire(ctx, x0, 145, x0, 118); S.wire(ctx, x0, 179, x0, 208); S.gnd(ctx, x0, 208);
+    S.resH(ctx, x0, xNode, 118, `Rin=${p.Rin}k`);
+    S.wire(ctx, xNode, 118, xOp-30, 118); S.dot(ctx, xNode, 118, "#f59e0b");
+    S.opamp(ctx, xOp, 130, "U1");
+    S.wire(ctx, xNode, 118, xNode, 56); S.resH(ctx, xNode, xOut-25, 56, `Rf=${p.Rf}k`);
+    S.wire(ctx, xOut-25, 56, xOut-25, 130); S.dot(ctx, xOut-25, 130, "#34d399");
+    S.wire(ctx, xOp+32, 130, xOut+12, 130); S.dot(ctx, xOut+12, 130, "#34d399");
+    S.txt(ctx, "Vout", xOut+12, 115, "#34d399", "center", 11);
+    S.wire(ctx, xOp-30, 143, xNode-15, 143); S.wire(ctx, xNode-15, 143, xNode-15, 208); S.gnd(ctx, xNode-15, 208);
+    S.txt(ctx, "±12 V rails", xOp, 178, "#f43f5e", "center", 10);
+  } else if (id === "buck") {
+    const x0 = cx - 140, xQ = cx - 72, xD = cx - 18, xC = cx + 82, xR = cx + 135, yT = 82, yB = 205;
+    S.vsrc(ctx, x0, 144, `${p.Vin}V`, "dc");
+    S.wire(ctx, x0, 127, x0, yT); S.wire(ctx, x0, 161, x0, yB); S.gnd(ctx, x0, yB);
+    S.wire(ctx, x0, yT, xQ-24, yT); S.mosfetH(ctx, xQ, yT, `Q1 (${p.D}%)`);
+    S.wire(ctx, xQ+24, yT, xD+15, yT); S.dot(ctx, xD, yT, "#f59e0b");
+    S.wire(ctx, xD, yT, xD, 135); S.diodeV(ctx, xD, 145, true, true, "D1");
+    S.wire(ctx, xD, 155, xD, yB); S.gnd(ctx, xD, yB);
+    S.indH(ctx, xD+15, xC, yT, `${p.L}µH`);
+    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT, "#34d399"); S.dot(ctx, xR, yT, "#34d399");
+    S.capV(ctx, xC, yT, yB, "100µF", "left"); S.gnd(ctx, xC, yB);
+    S.resV(ctx, xR, yT, yB, `${p.RL}Ω`, "right"); S.gnd(ctx, xR, yB);
+    S.txt(ctx, "Vout", xR, yT-15, "#34d399", "center", 11);
+  } else if (id === "bjt") {
+    const xB = cx - 70, xQ = cx + 25, yVcc = 36, yGnd = 220;
+    S.wire(ctx, xB-20, yVcc, xQ+45, yVcc, "#f43f5e", 2.2);
+    S.txt(ctx, "Vcc = +9 V", cx, yVcc-13, "#f43f5e", "center", 11);
+    S.resV(ctx, xB, yVcc, 132, "47k", "left");
+    S.resV(ctx, xB, 132, yGnd, "10k", "left"); S.gnd(ctx, xB, yGnd); S.dot(ctx, xB, 132);
+    S.capH(ctx, xB-68, xB, 132, "Cin"); S.txt(ctx, "vin", xB-82, 132, "#f59e0b", "right", 10.5);
+    S.wire(ctx, xB, 132, xQ-25, 132); S.bjt(ctx, xQ, 132, "2N3904", false);
+    S.resV(ctx, xQ+11, yVcc, 104, `Rc=${p.Rc}k`, "left");
+    S.resV(ctx, xQ+11, 160, yGnd, `Re=${p.Re}k`, "right"); S.gnd(ctx, xQ+11, yGnd);
+    S.dot(ctx, xQ+11, 96, "#34d399");
+    S.capH(ctx, xQ+11, xQ+95, 96, "Cout"); S.txt(ctx, "Vout", xQ+105, 96, "#34d399", "left", 11);
+  } else if (id === "classab") {
+    const xD = cx - 75, xQ = cx + 25, xL = cx + 115, yTop = 32, yBot = 232;
+    S.wire(ctx, xD-25, yTop, xQ+45, yTop, "#f43f5e", 2); S.txt(ctx, "+12 V", cx-10, yTop-12, "#f43f5e", "center", 10.5);
+    S.wire(ctx, xD-25, yBot, xQ+45, yBot, "#38bdf8", 2); S.txt(ctx, "−12 V", cx-10, yBot+13, "#38bdf8", "center", 10.5);
+    S.resV(ctx, xD, yTop, 88, "Rb1", "left");
+    if (p.bias > 0) {
+      S.diodeV(ctx, xD, 108, false, false, "D1"); S.diodeV(ctx, xD, 156, false, false, "D2");
+      S.wire(ctx, xD, 88, xD, 98); S.wire(ctx, xD, 118, xD, 146); S.wire(ctx, xD, 166, xD, 176);
+    } else {
+      S.wire(ctx, xD, 88, xD, 176, "#f59e0b", 1.8);
+      S.txt(ctx, "Class B (No Diodes)", xD-12, 132, "#f59e0b", "right", 9.5);
+    }
+    S.resV(ctx, xD, 176, yBot, "Rb2", "left");
+    S.wire(ctx, xD-55, 132, xD, 132); S.dot(ctx, xD, 132, "#f59e0b"); S.txt(ctx, "Vin", xD-62, 132, "#f59e0b", "right", 10.5);
+    S.wire(ctx, xD, 88, xQ-25, 88); S.bjt(ctx, xQ, 88, "Q1 NPN", false); S.wire(ctx, xQ+11, 60, xQ+11, yTop);
+    S.wire(ctx, xD, 176, xQ-25, 176); S.bjt(ctx, xQ, 176, "Q2 PNP", true); S.wire(ctx, xQ+11, 204, xQ+11, yBot);
+    S.wire(ctx, xQ+11, 116, xQ+11, 148); S.dot(ctx, xQ+11, 132, "#34d399");
+    S.wire(ctx, xQ+11, 132, xL, 132); S.resV(ctx, xL, 132, 208, `${p.RL}Ω`, "right"); S.gnd(ctx, xL, 208);
+  } else if (id === "classd") {
+    const xC = cx - 105, xH = cx - 22, xCap = cx + 92, xR = cx + 140, yM = 115, yB = 208;
+    S.opamp(ctx, xC, yM, "CMP");
+    S.wire(ctx, xC-52, yM-12, xC-30, yM-12); S.txt(ctx, "Aud", xC-56, yM-12, "#34d399", "right", 10);
+    S.wire(ctx, xC-52, yM+13, xC-30, yM+13); S.txt(ctx, "Tri", xC-56, yM+13, "#f59e0b", "right", 10);
+    S.wire(ctx, xC+32, yM, xH-28, yM);
+    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.9;
+    ctx.strokeRect(xH-28, yM-24, 56, 48);
+    S.txt(ctx, "Half-Br", xH, yM-7, "#e6eef8", "center", 9.8);
+    S.txt(ctx, "±12V", xH, yM+9, "#f59e0b", "center", 9.5);
+    S.indH(ctx, xH+28, xCap, yM, `L (fc=${p.fc}k)`);
+    S.wire(ctx, xCap, yM, xR, yM); S.dot(ctx, xCap, yM, "#34d399"); S.dot(ctx, xR, yM, "#34d399");
+    S.capV(ctx, xCap, yM, yB, "C_f", "left"); S.gnd(ctx, xCap, yB);
+    S.resV(ctx, xR, yM, yB, "8Ω", "right"); S.gnd(ctx, xR, yB);
+  } else if (id === "lmatch") {
+    const Q = Math.sqrt(p.RL/50 - 1), w0 = 2*Math.PI*p.f0*1e6;
+    const LuH = (Q*50/w0)*1e6, CpF = (1/(w0*(p.RL/Q)))*1e12;
+    const x0 = cx - 140, x1 = cx - 50, xC = cx + 68, xR = cx + 132, yT = 82, yB = 205;
+    S.vsrc(ctx, x0, 144, `${p.f0}MHz`, "ac");
+    S.wire(ctx, x0, 127, x0, yT); S.wire(ctx, x0, 161, x0, yB); S.gnd(ctx, x0, yB);
+    S.resH(ctx, x0, x1, yT, "50Ω");
+    S.indH(ctx, x1, xC, yT, `${LuH.toFixed(2)}µH`);
+    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT, "#34d399"); S.dot(ctx, xR, yT, "#34d399");
+    S.capV(ctx, xC, yT, yB, `${CpF.toFixed(0)}pF`, "left"); S.gnd(ctx, xC, yB);
+    S.resV(ctx, xR, yT, yB, `${p.RL}Ω`, "right"); S.gnd(ctx, xR, yB);
+  } else if (id === "colpitts") {
+    const xQ = cx, yQ = 76, yTank = 160, yB = 220;
+    S.bjt(ctx, xQ, yQ, "2N3904", false);
+    S.wire(ctx, xQ+11, yQ-28, xQ+11, 24, "#f43f5e"); S.txt(ctx, "+9V (Rc)", xQ+11, 14, "#f43f5e", "center", 10);
+    S.wire(ctx, xQ+11, yQ+28, xQ+11, yQ+38); S.gnd(ctx, xQ+11, yQ+38);
+    S.wire(ctx, xQ-25, yQ, cx-115, yQ); S.wire(ctx, cx-115, yQ, cx-115, yTank);
+    S.wire(ctx, xQ+11, yQ-24, cx+115, yQ-24); S.wire(ctx, cx+115, yQ-24, cx+115, yTank);
+    S.indH(ctx, cx-115, cx+115, yTank, `L=${p.L}µH`);
+    S.dot(ctx, cx-82, yTank, "#f59e0b"); S.dot(ctx, cx+82, yTank, "#34d399");
+    S.capV(ctx, cx-82, yTank, yB, `C2=${p.C2}p`, "left"); S.gnd(ctx, cx-82, yB);
+    S.capV(ctx, cx+82, yTank, yB, `C1=${p.C1}p`, "right"); S.gnd(ctx, cx+82, yB);
+  }
+}
 
-function initCircuit(key) {
-  current = key;
-  state = {};
-  CIRCUITS[key].params.forEach(p => state[p.id] = p.val);
-  document.getElementById("schTitle").textContent = CIRCUITS[key].schTitle;
-  document.getElementById("scopeTitle").textContent = CIRCUITS[key].scopeTitle;
-  renderTabs();
-  renderControls();
-  drawAll();
+// ============================================================
+// ANALYTICAL SIMULATION ENGINE + HIDPI PLOTTER WITH HOVER
+// ============================================================
+function computeSim(id, p) {
+  const N = 320;
+  if (id === "rc") {
+    const tau = p.R*1e3 * p.C*1e-9;
+    const fc = 1/(2*Math.PI*tau);
+    const tMax = 6*tau*1e6;
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tus = (i/(N-1))*tMax;
+      xs.push(tus);
+      y1.push(p.Vin*(1 - Math.exp(-(tus*1e-6)/tau)));
+      y2.push(p.Vin);
+    }
+    return {
+      title: "RC Step Response (0 → Vin)", xUnit: "µs", yUnit: "V",
+      xs, traces: [
+        { name: "vC(t)", ys: y1, col: "#38bdf8", lw: 2.3 },
+        { name: "Vin", ys: y2, col: "#f59e0b", lw: 1.4, dash: [4,4] }
+      ],
+      yMin: 0, yMax: p.Vin*1.12,
+      kpis: [
+        { k: "Time Constant τ", v: `${(tau*1e6).toFixed(1)} µs` },
+        { k: "Cutoff Frequency fc", v: `${(fc/1e3).toFixed(2)} kHz` },
+        { k: "vC at 1τ (63.2%)", v: `${(p.Vin*0.6321).toFixed(2)} V` },
+        { k: "99% Settling (5τ)", v: `${(5*tau*1e6).toFixed(0)} µs` }
+      ]
+    };
+  }
+  if (id === "opamp") {
+    const Av = -p.Rf/p.Rin;
+    const f3db = 10e6/(1 + p.Rf/p.Rin);
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tms = (i/(N-1))*2.0;
+      const vi = p.Vin*Math.sin(2*Math.PI*1*tms);
+      const vo = Math.max(-10.5, Math.min(10.5, Av*vi));
+      xs.push(tms); y1.push(vo); y2.push(vi);
+    }
+    const clipped = Math.abs(Av*p.Vin) > 10.5;
+    return {
+      title: "Inverting Op-Amp Output (±10.5 V Rail Clip)", xUnit: "ms", yUnit: "V",
+      xs, traces: [
+        { name: "Vout", ys: y1, col: "#38bdf8", lw: 2.3 },
+        { name: "Vin", ys: y2, col: "#f59e0b", lw: 1.8 }
+      ],
+      yMin: -12, yMax: 12,
+      kpis: [
+        { k: "Voltage Gain Av", v: `${Av.toFixed(1)} V/V` },
+        { k: "Noise Gain (1+Rf/Rin)", v: `${(1+p.Rf/p.Rin).toFixed(1)}` },
+        { k: "Closed-Loop f-3dB", v: `${(f3db/1e3).toFixed(0)} kHz` },
+        { k: "Output Status", v: clipped ? "CLIPPING (±10.5V)" : "Linear" }
+      ]
+    };
+  }
+  if (id === "buck") {
+    const D = p.D/100, Vout = p.Vin*D, Iavg = Vout/p.RL, fsw = 100e3;
+    const dIL = (p.Vin - Vout)*D/(p.L*1e-6*fsw);
+    const Imin = Iavg - dIL/2, Imax = Iavg + dIL/2;
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tus = (i/(N-1))*40;
+      const cyc = (tus % 10) / 10;
+      const il = cyc < D ? (Imin + (cyc/D)*dIL) : (Imax - ((cyc-D)/(1-D))*dIL);
+      xs.push(tus); y1.push(Math.max(0, il)); y2.push(Iavg);
+    }
+    return {
+      title: "Steady-State Buck Inductor Current iL(t) at 100 kHz", xUnit: "µs", yUnit: "A",
+      xs, traces: [
+        { name: "iL(t)", ys: y1, col: "#38bdf8", lw: 2.3 },
+        { name: "Iavg", ys: y2, col: "#34d399", lw: 1.4, dash: [4,4] }
+      ],
+      yMin: 0, yMax: Math.max(Imax*1.2, 0.5),
+      kpis: [
+        { k: "Output Voltage Vout", v: `${Vout.toFixed(2)} V` },
+        { k: "Load Current Iavg", v: `${Iavg.toFixed(2)} A` },
+        { k: "Ripple ΔIL (pp)", v: `${(dIL*1e3).toFixed(0)} mA` },
+        { k: "Conduction Mode", v: Imin > 0 ? "CCM" : "DCM (Boundary)" }
+      ]
+    };
+  }
+  if (id === "bjt") {
+    const Vth = 9*(10/57), Rth = (47*10)/57;
+    const Ib = (Vth - 0.7)/(Rth + 101*p.Re);
+    const Ic = 100*Ib, Vce = 9 - Ic*(p.Rc + p.Re);
+    const re = 0.02585 / Math.max(Ic, 0.01);
+    const RcEff = (p.Rc*10)/(p.Rc+10);
+    const Av = -RcEff/(re + p.Re);
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tms = (i/(N-1))*2.0;
+      const vi = p.vin*Math.sin(2*Math.PI*1*tms);
+      xs.push(tms); y1.push(Av*vi); y2.push(vi);
+    }
+    const maxV = Math.max(Math.abs(Av*p.vin), p.vin)*1.25;
+    return {
+      title: "Common-Emitter Midband AC Inversion (1 kHz)", xUnit: "ms", yUnit: "mV",
+      xs, traces: [
+        { name: "vout (mV)", ys: y1, col: "#34d399", lw: 2.3 },
+        { name: "vin (mV)", ys: y2, col: "#f59e0b", lw: 1.8 }
+      ],
+      yMin: -maxV, yMax: maxV,
+      kpis: [
+        { k: "Q-Point (Vce, Ic)", v: `${Vce.toFixed(2)}V, ${Ic.toFixed(2)}mA` },
+        { k: "Small-Signal Av", v: `${Av.toFixed(2)} V/V` },
+        { k: "Emitter re", v: `${(re*1e3).toFixed(1)} Ω` },
+        { k: "Operating Region", v: Vce > 0.3 ? "Forward Active" : "Saturated" }
+      ]
+    };
+  }
+  if (id === "classab") {
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tms = (i/(N-1))*2.0;
+      const vi = p.Vp*Math.sin(2*Math.PI*1*tms);
+      const vo = p.bias > 0 ? vi*0.96 : (vi > 0.7 ? vi-0.7 : (vi < -0.7 ? vi+0.7 : 0));
+      xs.push(tms); y1.push(vo); y2.push(vi);
+    }
+    const PL = (p.Vp*p.Vp)/(2*p.RL);
+    const PD = (2*12*p.Vp)/(Math.PI*p.RL) - PL;
+    const eff = PL / (PL + Math.max(PD, 0.01)) * 100;
+    return {
+      title: p.bias > 0 ? "Class-AB Push-Pull (Zero-Crossing Clean)" : "Class-B Push-Pull (Crossover Distortion)",
+      xUnit: "ms", yUnit: "V",
+      xs, traces: [
+        { name: "Vout", ys: y1, col: "#38bdf8", lw: 2.3 },
+        { name: "Vin", ys: y2, col: "#f59e0b", lw: 1.4, dash: [4,4] }
+      ],
+      yMin: -12, yMax: 12,
+      kpis: [
+        { k: "Load Power PL", v: `${PL.toFixed(2)} W` },
+        { k: "Total BJT Heat PD", v: `${Math.max(0,PD).toFixed(2)} W` },
+        { k: "Stage Efficiency η", v: `${eff.toFixed(1)} %` },
+        { k: "Crossover Notch", v: p.bias > 0 ? "Eliminated" : "±0.7 V Deadzone" }
+      ]
+    };
+  }
+  if (id === "classd") {
+    const xs = [], y1 = [], y2 = [];
+    const ripple = 12 * Math.pow(p.fc/100, 2) * 1.4;
+    for (let i=0; i<N; i++) {
+      const tms = (i/(N-1))*1.0;
+      const aud = p.mod * 12 * Math.sin(2*Math.PI*1*tms);
+      const sw = 12 * (Math.sin(2*Math.PI*1*tms)*p.mod > (2/Math.PI)*Math.asin(Math.sin(2*Math.PI*35*tms)) ? 1 : -1);
+      const filt = aud + ripple * Math.sin(2*Math.PI*35*tms);
+      xs.push(tms); y1.push(filt); y2.push(sw);
+    }
+    return {
+      title: "Class-D PWM Carrier & Demodulated Audio Output", xUnit: "ms", yUnit: "V",
+      xs, traces: [
+        { name: "PWM Vsw", ys: y2, col: "rgba(245,158,11,0.45)", lw: 1.1 },
+        { name: "Filtered Vout", ys: y1, col: "#38bdf8", lw: 2.4 }
+      ],
+      yMin: -13.5, yMax: 13.5,
+      kpis: [
+        { k: "Peak Audio Vout", v: `${(p.mod*12).toFixed(1)} Vpk` },
+        { k: "8Ω Output Power", v: `${((p.mod*12)**2/16).toFixed(2)} W` },
+        { k: "Filter Cutoff fc", v: `${p.fc} kHz` },
+        { k: "Carrier Ripple", v: `±${ripple.toFixed(2)} V` }
+      ]
+    };
+  }
+  if (id === "lmatch") {
+    const Rs = 50, RL = p.RL, f0 = p.f0*1e6, w0 = 2*Math.PI*f0;
+    const Q = Math.sqrt(RL/Rs - 1);
+    const L = (Q*Rs)/w0, C = 1/(w0*(RL/Q));
+    const xs = [], y1 = [], y2 = [];
+    const fMin = p.f0*0.2, fMax = p.f0*2.5;
+    for (let i=0; i<N; i++) {
+      const fMHz = fMin + (i/(N-1))*(fMax - fMin);
+      const w = 2*Math.PI*fMHz*1e6;
+      const denom = 1/(RL*RL) + w*w*C*C;
+      const zr = (1/RL)/denom, zi = w*L - (w*C)/denom;
+      const numR = zr - Rs, numI = zi, denR = zr + Rs, denI = zi;
+      const gam = Math.sqrt((numR*numR+numI*numI)/(denR*denR+denI*denI));
+      const s11 = 20*Math.log10(Math.max(gam, 1e-3));
+      const s21 = 10*Math.log10(Math.max(1 - gam*gam, 1e-4));
+      xs.push(fMHz); y1.push(s11); y2.push(s21);
+    }
+    return {
+      title: `RF L-Network S11 / S21 (50 Ω → ${p.RL} Ω at ${p.f0} MHz)`, xUnit: "MHz", yUnit: "dB",
+      xs, traces: [
+        { name: "S11 (dB)", ys: y1, col: "#38bdf8", lw: 2.3 },
+        { name: "S21 (dB)", ys: y2, col: "#34d399", lw: 2.0 }
+      ],
+      yMin: -45, yMax: 2,
+      kpis: [
+        { k: "Loaded Q", v: Q.toFixed(3) },
+        { k: "Series Inductor L", v: `${(L*1e6).toFixed(2)} µH` },
+        { k: "Shunt Capacitor C", v: `${(C*1e12).toFixed(1)} pF` },
+        { k: "S11 at f0", v: "< −40 dB (Matched)" }
+      ]
+    };
+  }
+  // Colpitts
+  const L = p.L*1e-6, C1 = p.C1*1e-12, C2 = p.C2*1e-12;
+  const Ceq = (C1*C2)/(C1+C2);
+  const f0MHz = 1/(2*Math.PI*Math.sqrt(L*Ceq))/1e6;
+  const xs = [], y1 = [], y2 = [];
+  const fMin = f0MHz*0.65, fMax = f0MHz*1.35;
+  const G1 = 1/1500, G2 = 1/1500, Rl = 2.5;
+  for (let i=0; i<N; i++) {
+    const fMHz = fMin + (i/(N-1))*(fMax - fMin);
+    const w = 2*Math.PI*fMHz*1e6;
+    // Y1 = G1 + j w C1, Y2 = G2 + j w C2, ZL = Rl + j w L
+    // D = Y1 + Y2 + ZL * Y1 * Y2
+    const y12r = G1*G2 - w*w*C1*C2, y12i = w*(G1*C2 + G2*C1);
+    const dr = (G1+G2) + (Rl*y12r - w*L*y12i);
+    const di = w*(C1+C2) + (Rl*y12i + w*L*y12r);
+    const mag = 1/Math.sqrt(dr*dr + di*di);
+    const magDb = 20*Math.log10(mag/1000);
+    xs.push(fMHz); y1.push(magDb);
+    let ang = -Math.atan2(di, dr)*180/Math.PI;
+    if (ang > -40) ang -= 360;
+    y2.push(ang);
+  }
+  return {
+    title: `Colpitts π-Tank Resonance (f0 = ${f0MHz.toFixed(2)} MHz)`, xUnit: "MHz", yUnit: "dB",
+    xs, traces: [
+      { name: "|Z21| (dB re 1kΩ)", ys: y1, col: "#38bdf8", lw: 2.3 }
+    ],
+    yMin: -32, yMax: 2, vMarker: f0MHz,
+    kpis: [
+      { k: "Oscillation Freq f0", v: `${f0MHz.toFixed(2)} MHz` },
+      { k: "Equivalent Ceq", v: `${(Ceq*1e12).toFixed(1)} pF` },
+      { k: "Min Gain C2/C1", v: `${(p.C2/p.C1).toFixed(2)} V/V` },
+      { k: "Barkhausen Phase", v: "−180° at f0" }
+    ]
+  };
+}
+
+function drawPlot(sim) {
+  lastPlotData = sim;
+  const { ctx, w, h } = setupCanvas(document.getElementById("plotCanvas"));
+  ctx.clearRect(0, 0, w, h);
+  document.getElementById("plotTitle").textContent = sim.title;
+
+  const pad = { l: 48, r: 16, t: 20, b: 32 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+  const xMin = sim.xs[0], xMax = sim.xs[sim.xs.length-1];
+  const yMin = sim.yMin, yMax = sim.yMax;
+  const mapX = x => pad.l + ((x - xMin)/(xMax - xMin))*pw;
+  const mapY = y => pad.t + ph - ((y - yMin)/(yMax - yMin))*ph;
+
+  // Grid + numeric axis ticks
+  ctx.strokeStyle = "#1e2c45"; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+  ctx.fillStyle = "#94a3b8"; ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+  for (let i=0; i<=4; i++) {
+    const yv = yMin + (i/4)*(yMax - yMin), py = mapY(yv);
+    ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l+pw, py); ctx.stroke();
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillText(yv.toFixed(Math.abs(yMax-yMin)<5?1:0), pad.l-6, py);
+  }
+  for (let i=0; i<=5; i++) {
+    const xv = xMin + (i/5)*(xMax - xMin), px = mapX(xv);
+    ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t+ph); ctx.stroke();
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(`${xv.toFixed(xMax<5?1:0)} ${i===5?sim.xUnit:""}`, px, pad.t+ph+6);
+  }
+  ctx.setLineDash([]);
+
+  // Axes frame
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.1;
+  ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+  // Optional vertical resonance marker
+  if (sim.vMarker !== undefined) {
+    const mx = mapX(sim.vMarker);
+    ctx.strokeStyle = "#f43f5e"; ctx.setLineDash([4,4]); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(mx, pad.t); ctx.lineTo(mx, pad.t+ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Traces
+  sim.traces.forEach(tr => {
+    ctx.strokeStyle = tr.col; ctx.lineWidth = tr.lw || 2;
+    if (tr.dash) ctx.setLineDash(tr.dash);
+    ctx.beginPath();
+    sim.xs.forEach((x, idx) => {
+      const px = mapX(x), py = Math.max(pad.t, Math.min(pad.t+ph, mapY(tr.ys[idx])));
+      idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+  });
+
+  // Legend
+  let lx = pad.l + 10;
+  sim.traces.forEach(tr => {
+    ctx.fillStyle = tr.col; ctx.fillRect(lx, pad.t+7, 12, 3);
+    ctx.fillStyle = "#e6eef8"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(tr.name, lx+16, pad.t+9);
+    lx += ctx.measureText(tr.name).width + 32;
+  });
+
+  // Interactive hover crosshair
+  if (hoverNormX !== null && hoverNormX >= 0 && hoverNormX <= 1) {
+    const idx = Math.round(hoverNormX * (sim.xs.length - 1));
+    const xv = sim.xs[idx], px = mapX(xv);
+    ctx.strokeStyle = "rgba(226,232,240,0.55)"; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t+ph); ctx.stroke();
+    ctx.setLineDash([]);
+    const parts = [`x=${xv.toFixed(2)} ${sim.xUnit}`];
+    sim.traces.forEach(tr => {
+      const yv = tr.ys[idx], py = Math.max(pad.t, Math.min(pad.t+ph, mapY(yv)));
+      ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI*2); ctx.fill();
+      parts.push(`${tr.name.split(" ")[0]}=${yv.toFixed(2)} ${sim.yUnit}`);
+    });
+    document.getElementById("hoverReadout").textContent = parts.join("  |  ");
+  } else {
+    document.getElementById("hoverReadout").textContent = "Hover plot for live cursor";
+  }
+}
+
+function renderAll() {
+  const c = CIRCUITS.find(x => x.id === activeId);
+  const p = state[activeId];
+  document.getElementById("schTitle").textContent = `IEEE Schematic — ${c.name}`;
+  drawSchematic(activeId, p);
+  const sim = computeSim(activeId, p);
+  drawPlot(sim);
+  document.getElementById("kpis").innerHTML = sim.kpis.map(k =>
+    `<div class="kpi"><div class="k">${k.k}</div><div class="v">${k.v}</div></div>`
+  ).join("");
+}
+
+function renderControls() {
+  const c = CIRCUITS.find(x => x.id === activeId);
+  const p = state[activeId];
+  const el = document.getElementById("controls");
+  el.innerHTML = c.controls.map(ctrl => `
+    <div class="ctrl">
+      <label><span>${ctrl.label}</span><strong id="val_${ctrl.key}">${p[ctrl.key]}</strong></label>
+      <input type="range" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${p[ctrl.key]}" data-key="${ctrl.key}" />
+    </div>
+  `).join("");
+  el.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const k = e.target.dataset.key;
+      state[activeId][k] = parseFloat(e.target.value);
+      document.getElementById("val_" + k).textContent = state[activeId][k];
+      renderAll();
+    });
+  });
 }
 
 function renderTabs() {
   const el = document.getElementById("tabs");
-  el.innerHTML = "";
-  Object.keys(CIRCUITS).forEach(k => {
-    const b = document.createElement("button");
-    b.className = "tab" + (k === current ? " active" : "");
-    b.textContent = CIRCUITS[k].name;
-    b.onclick = () => initCircuit(k);
-    el.appendChild(b);
-  });
-}
-
-function renderControls() {
-  const el = document.getElementById("controls");
-  el.innerHTML = "";
-  CIRCUITS[current].params.forEach(p => {
-    const d = document.createElement("div");
-    d.className = "ctrl";
-    d.innerHTML = `<label>${p.label} <span id="val_${p.id}">${state[p.id]} ${p.unit}</span></label>
-      <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${state[p.id]}">`;
-    d.querySelector("input").oninput = e => {
-      state[p.id] = parseFloat(e.target.value);
-      document.getElementById("val_" + p.id).textContent = `${state[p.id]} ${p.unit}`;
-      drawAll();
-    };
-    el.appendChild(d);
-  });
-}
-
-function setMetrics(list) {
-  document.getElementById("metrics").innerHTML = list.map(m =>
-    `<div class="metric"><div class="k">${m[0]}</div><div class="v">${m[1]}</div></div>`
+  el.innerHTML = CIRCUITS.map(c =>
+    `<button class="tab ${c.id===activeId?"active":""}" data-id="${c.id}">${c.name}</button>`
   ).join("");
-}
-
-function getCss(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
-
-function wire(ctx, x1, y1, x2, y2, dots=true, speed=1) {
-  ctx.strokeStyle = getCss("--accent");
-  ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  if (!dots) return;
-  const dist = Math.hypot(x2 - x1, y2 - y1);
-  const n = Math.max(1, Math.floor(dist / 36));
-  ctx.fillStyle = getCss("--accent2");
-  for (let i = 0; i < n; i++) {
-    let t = ((i / n) + phase * 0.012 * speed) % 1;
-    if (t < 0) t += 1;
-    ctx.beginPath();
-    ctx.arc(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 3.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-function resistor(ctx, x, y, horizontal, label) {
-  ctx.strokeStyle = getCss("--text"); ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  if (horizontal) {
-    ctx.moveTo(x - 30, y);
-    for (let i = 0; i < 6; i++) ctx.lineTo(x - 25 + i * 10, y + (i % 2 ? -8 : 8));
-    ctx.lineTo(x + 30, y);
-  } else {
-    ctx.moveTo(x, y - 30);
-    for (let i = 0; i < 6; i++) ctx.lineTo(x + (i % 2 ? -8 : 8), y - 25 + i * 10);
-    ctx.lineTo(x, y + 30);
-  }
-  ctx.stroke();
-  ctx.fillStyle = getCss("--text"); ctx.font = "bold 12px monospace";
-  ctx.fillText(label, horizontal ? x - 24 : x + 14, horizontal ? y - 14 : y + 4);
-}
-
-function capacitor(ctx, x, y, horizontal, label) {
-  ctx.strokeStyle = getCss("--text"); ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  if (horizontal) {
-    ctx.moveTo(x - 6, y - 16); ctx.lineTo(x - 6, y + 16);
-    ctx.moveTo(x + 6, y - 16); ctx.lineTo(x + 6, y + 16);
-  } else {
-    ctx.moveTo(x - 16, y - 6); ctx.lineTo(x + 16, y - 6);
-    ctx.moveTo(x - 16, y + 6); ctx.lineTo(x + 16, y + 6);
-  }
-  ctx.stroke();
-  ctx.fillStyle = getCss("--text"); ctx.font = "bold 12px monospace";
-  ctx.fillText(label, horizontal ? x - 20 : x + 20, horizontal ? y - 22 : y + 4);
-}
-
-function inductor(ctx, x, y, label) {
-  ctx.strokeStyle = getCss("--text"); ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  for (let i = 0; i < 4; i++) ctx.arc(x - 24 + i * 16, y, 8, Math.PI, 0, false);
-  ctx.stroke();
-  ctx.fillStyle = getCss("--text"); ctx.font = "bold 12px monospace";
-  ctx.fillText(label, x - 26, y - 16);
-}
-
-function gnd(ctx, x, y) {
-  ctx.strokeStyle = getCss("--muted"); ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(x, y); ctx.lineTo(x, y + 12);
-  ctx.moveTo(x - 14, y + 12); ctx.lineTo(x + 14, y + 12);
-  ctx.moveTo(x - 9, y + 17); ctx.lineTo(x + 9, y + 17);
-  ctx.moveTo(x - 4, y + 22); ctx.lineTo(x + 4, y + 22);
-  ctx.stroke();
-}
-
-function boxNode(ctx, x, y, w, h, title, sub) {
-  ctx.fillStyle = getCss("--panel"); ctx.strokeStyle = getCss("--accent"); ctx.lineWidth = 2;
-  ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
-  ctx.fillStyle = getCss("--text"); ctx.font = "bold 12px sans-serif";
-  ctx.fillText(title, x + 8, y + 20);
-  if (sub) { ctx.fillStyle = getCss("--accent2"); ctx.font = "11px monospace"; ctx.fillText(sub, x + 8, y + 36); }
-}
-
-function plotGrid(ctx, w, h, xLabel, yLabel) {
-  ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = getCss("--border"); ctx.lineWidth = 1;
-  for (let i = 1; i < 5; i++) {
-    let y = (h - 35) * i / 5 + 10;
-    ctx.beginPath(); ctx.moveTo(42, y); ctx.lineTo(w - 14, y); ctx.stroke();
-  }
-  for (let i = 1; i < 6; i++) {
-    let x = 42 + (w - 56) * i / 6;
-    ctx.beginPath(); ctx.moveTo(x, 10); ctx.lineTo(x, h - 25); ctx.stroke();
-  }
-  ctx.fillStyle = getCss("--muted"); ctx.font = "11px monospace";
-  ctx.fillText(xLabel, w - 120, h - 8);
-  ctx.fillText(yLabel, 6, 18);
-}
-
-function drawTrace(ctx, xs, ys, ymin, ymax, color, w, h) {
-  ctx.strokeStyle = color; ctx.lineWidth = 2.3;
-  ctx.beginPath();
-  for (let i = 0; i < xs.length; i++) {
-    let px = 42 + (i / (xs.length - 1)) * (w - 56);
-    let norm = (ys[i] - ymin) / (ymax - ymin || 1);
-    let py = (h - 25) - Math.max(0, Math.min(1, norm)) * (h - 38);
-    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-}
-
-function drawAll() {
-  const sw = schCanvas.width, sh = schCanvas.height;
-  const ow = scopeCanvas.width, oh = scopeCanvas.height;
-  sctx.clearRect(0, 0, sw, sh);
-
-  if (current === "rc") {
-    const R = state.R, C = state.C * 1e-9, Vin = state.Vin;
-    const tau = R * C, fc = 1 / (2 * Math.PI * tau);
-    // Schematic
-    wire(sctx, 90, 90, 210, 90); resistor(sctx, 240, 90, true, `${R}Ω`);
-    wire(sctx, 270, 90, 390, 90); wire(sctx, 390, 90, 480, 90, false);
-    wire(sctx, 390, 90, 390, 155); capacitor(sctx, 390, 165, false, `${state.C}nF`);
-    wire(sctx, 390, 175, 390, 235); gnd(sctx, 390, 235);
-    wire(sctx, 90, 170, 90, 235, false); gnd(sctx, 90, 235);
-    boxNode(sctx, 48, 95, 84, 72, `Vin`, `${Vin.toFixed(1)} V Step`);
-    sctx.fillStyle = getCss("--good"); sctx.font = "bold 13px monospace";
-    sctx.fillText(`Vout (fc = ${fc.toFixed(0)} Hz)`, 400, 78);
-
-    // Scope: Step + Bode
-    plotGrid(octx, ow, oh, "Time (0..5τ) / Freq", "V / dB");
-    const N = 160, xs = [...Array(N).keys()];
-    const vStep = xs.map(i => Vin * (1 - Math.exp(-(i / N) * 5)));
-    const bode = xs.map(i => {
-      const f = Math.pow(10, 1 + 5 * i / N);
-      return -10 * Math.log10(1 + Math.pow(f / fc, 2));
+  el.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeId = btn.dataset.id;
+      hoverNormX = null;
+      renderTabs();
+      renderControls();
+      renderAll();
     });
-    drawTrace(octx, xs, vStep, 0, Vin * 1.1, getCss("--accent"), ow, oh);
-    drawTrace(octx, xs, bode, -40, 5, getCss("--accent2"), ow, oh);
-    setMetrics([["Time Constant τ", `${(tau*1e6).toFixed(1)} µs`], ["Cutoff fc (-3 dB)", `${fc.toFixed(1)} Hz`], ["Vc at 1τ (63.2%)", `${(0.632*Vin).toFixed(2)} V`], ["5τ Settling", `${(5*tau*1e6).toFixed(0)} µs`]]);
-  }
-  else if (current === "opamp") {
-    const Rin = state.Rin, Rf = state.Rf, Vin = state.Vin, Vrail = state.Vrail;
-    const Av = -Rf / Rin;
-    wire(sctx, 70, 160, 150, 160); resistor(sctx, 180, 160, true, `${Rin}kΩ`);
-    wire(sctx, 210, 160, 270, 160);
-    // Feedback path
-    wire(sctx, 245, 160, 245, 75); wire(sctx, 245, 75, 305, 75);
-    resistor(sctx, 335, 75, true, `${Rf}kΩ`);
-    wire(sctx, 365, 75, 435, 75); wire(sctx, 435, 75, 435, 180);
-    // Op-amp triangle
-    sctx.strokeStyle = getCss("--text"); sctx.lineWidth = 2.5;
-    sctx.beginPath(); sctx.moveTo(270, 130); sctx.lineTo(270, 230); sctx.lineTo(390, 180); sctx.closePath(); sctx.stroke();
-    sctx.fillStyle = getCss("--text"); sctx.font = "bold 16px monospace";
-    sctx.fillText("−", 280, 165); sctx.fillText("+", 280, 208);
-    wire(sctx, 270, 202, 230, 202, false); gnd(sctx, 230, 202);
-    wire(sctx, 390, 180, 495, 180);
-    sctx.fillStyle = getCss("--good"); sctx.font = "bold 12px monospace";
-    sctx.fillText("Virtual GND (0.00 V)", 150, 135);
-    sctx.fillText(`Vout (Av = ${Av.toFixed(1)})`, 415, 165);
-
-    plotGrid(octx, ow, oh, "Time (2 cycles)", "Volts");
-    const N = 200, xs = [...Array(N).keys()];
-    const vinW = xs.map(i => Vin * Math.sin(4 * Math.PI * i / N));
-    const voutW = vinW.map(v => Math.max(-(Vrail - 1.5), Math.min(Vrail - 1.5, Av * v)));
-    drawTrace(octx, xs, vinW, -Vrail, Vrail, getCss("--accent2"), ow, oh);
-    drawTrace(octx, xs, voutW, -Vrail, Vrail, getCss("--accent"), ow, oh);
-    const clip = Math.abs(Av * Vin) > (Vrail - 1.5) ? "CLIPPING" : "Linear";
-    setMetrics([["Voltage Gain Av", `${Av.toFixed(2)} V/V`], ["Input Impedance", `${Rin.toFixed(1)} kΩ`], ["Peak Vout", `${Math.min(Vrail-1.5, Math.abs(Av*Vin)).toFixed(2)} V`], ["Status", clip]]);
-  }
-  else if (current === "buck") {
-    const Vin = state.Vin, D = state.D / 100, L = state.L * 1e-6, R = state.Rload, fsw = 100e3;
-    const Vout = D * Vin, Iout = Vout / R;
-    const dIL = (Vout * (1 - D)) / (L * fsw);
-    const mode = (Iout > dIL / 2) ? "CCM" : "DCM";
-    boxNode(sctx, 28, 80, 74, 65, "Vin", `${Vin} V DC`);
-    wire(sctx, 102, 100, 165, 100);
-    boxNode(sctx, 165, 78, 72, 46, "MOSFET", `D=${state.D}%`);
-    wire(sctx, 237, 100, 315, 100);
-    inductor(sctx, 345, 100, `${state.L}µH`);
-    wire(sctx, 375, 100, 465, 100);
-    wire(sctx, 265, 100, 265, 220, false); gnd(sctx, 265, 220);
-    sctx.fillStyle = getCss("--accent2"); sctx.font = "bold 11px monospace"; sctx.fillText("Diode D1", 272, 170);
-    wire(sctx, 415, 100, 415, 155, false); capacitor(sctx, 415, 165, false, "100µF"); wire(sctx, 415, 175, 415, 220, false); gnd(sctx, 415, 220);
-    wire(sctx, 465, 100, 465, 130); resistor(sctx, 465, 160, false, `${R}Ω`); wire(sctx, 465, 190, 465, 220); gnd(sctx, 465, 220);
-    sctx.fillStyle = getCss("--good"); sctx.font = "bold 13px monospace";
-    sctx.fillText(`Vout = ${Vout.toFixed(2)} V`, 415, 78);
-
-    plotGrid(octx, ow, oh, "4 PWM Cycles (40 µs)", "iL (A) / Vout");
-    const N = 240, xs = [...Array(N).keys()];
-    const iL = xs.map(i => {
-      const cyc = (i / (N / 4)) % 1;
-      const tri = cyc < D ? (cyc / D) : (1 - (cyc - D) / (1 - D));
-      return Math.max(0, (Iout - dIL / 2) + dIL * tri);
-    });
-    const dV = dIL / (8 * 100e-6 * fsw);
-    const vWave = xs.map(i => Vout + 0.5 * dV * Math.sin(2 * Math.PI * 4 * i / N));
-    drawTrace(octx, xs, iL, 0, Math.max(0.5, (Iout + dIL) * 1.3), getCss("--accent"), ow, oh);
-    drawTrace(octx, xs, vWave, 0, Vin, getCss("--accent2"), ow, oh);
-    setMetrics([["Vout (Ideal)", `${Vout.toFixed(2)} V`], ["Load Current", `${Iout.toFixed(2)} A`], ["Ripple ΔiL", `${(dIL*1e3).toFixed(0)} mA`], ["Mode", mode]]);
-  }
-  else if (current === "bjt") {
-    const Vcc = state.Vcc, Rc = state.Rc * 1e3, Re = state.Re * 1e3, beta = state.beta;
-    const R1 = 47e3, R2 = 10e3;
-    const Vth = Vcc * R2 / (R1 + R2), Rth = (R1 * R2) / (R1 + R2);
-    const Ib = Math.max(0, (Vth - 0.7) / (Rth + (beta + 1) * Re));
-    const Ic = beta * Ib, Ie = (beta + 1) * Ib;
-    const Ve = Ie * Re, Vc = Math.max(Ve + 0.2, Vcc - Ic * Rc), Vce = Vc - Ve;
-    const re = 0.026 / Math.max(Ie, 1e-6), Av = -(Rc * 10e3 / (Rc + 10e3)) / (Re + re);
-
-    boxNode(sctx, 195, 20, 140, 32, `Vcc = ${Vcc} V`, "");
-    wire(sctx, 160, 52, 160, 90, false); resistor(sctx, 160, 120, false, "47k");
-    wire(sctx, 160, 150, 160, 190, false); resistor(sctx, 160, 220, false, "10k"); wire(sctx, 160, 250, 160, 265, false); gnd(sctx, 160, 265);
-    wire(sctx, 320, 52, 320, 80); resistor(sctx, 320, 110, false, `${state.Rc}k`); wire(sctx, 320, 140, 320, 160);
-    boxNode(sctx, 275, 155, 92, 46, "2N3904", `β=${beta}`);
-    wire(sctx, 160, 175, 275, 175);
-    wire(sctx, 320, 201, 320, 215); resistor(sctx, 320, 240, false, `${state.Re}k`); wire(sctx, 320, 265, 320, 272, false); gnd(sctx, 320, 272);
-    sctx.fillStyle = getCss("--good"); sctx.font = "bold 12px monospace";
-    sctx.fillText(`Vc = ${Vc.toFixed(2)} V`, 380, 145);
-    sctx.fillText(`Ve = ${Ve.toFixed(2)} V`, 380, 215);
-
-    plotGrid(octx, ow, oh, "Vce (0..Vcc)", "Ic (mA)");
-    const N = 100, xs = [...Array(N).keys()];
-    const icMax = (Vcc / (Rc + Re)) * 1e3;
-    const loadLine = xs.map(i => icMax * (1 - i / (N - 1)));
-    drawTrace(octx, xs, loadLine, 0, icMax * 1.15, getCss("--accent"), ow, oh);
-    const qx = 42 + (Vce / Vcc) * (ow - 56);
-    const qy = (oh - 25) - ((Ic * 1e3) / (icMax * 1.15)) * (oh - 38);
-    octx.fillStyle = getCss("--accent2"); octx.beginPath(); octx.arc(qx, qy, 6, 0, Math.PI * 2); octx.fill();
-    setMetrics([["Collector Ic", `${(Ic*1e3).toFixed(2)} mA`], ["Vce (Q-Point)", `${Vce.toFixed(2)} V`], ["Midband Gain Av", `${Av.toFixed(2)} V/V`], ["Small-Signal re", `${re.toFixed(1)} Ω`]]);
-  }
-  else if (current === "classab") {
-    const Vin = state.Vin, Vcc = state.Vcc, RL = state.RL, isAB = state.bias === 1;
-    boxNode(sctx, 180, 35, 100, 44, "Q1 (NPN)", `+${Vcc} V Rail`);
-    boxNode(sctx, 180, 200, 100, 44, "Q2 (PNP)", `−${Vcc} V Rail`);
-    boxNode(sctx, 60, 118, 95, 44, isAB ? "D1+D2 Bias" : "No Bias", isAB ? "Class AB" : "Class B");
-    wire(sctx, 155, 140, 180, 60); wire(sctx, 155, 140, 180, 220);
-    wire(sctx, 280, 57, 340, 140); wire(sctx, 280, 222, 340, 140);
-    wire(sctx, 340, 140, 420, 140); resistor(sctx, 420, 180, false, `${RL}Ω`); gnd(sctx, 420, 215);
-
-    plotGrid(octx, ow, oh, "Time (2 cycles)", "Vout (V)");
-    const N = 220, xs = [...Array(N).keys()];
-    const vB = xs.map(i => {
-      const v = Vin * Math.sin(4 * Math.PI * i / N);
-      return v > 0.7 ? v - 0.7 : (v < -0.7 ? v + 0.7 : 0);
-    });
-    const vAB = xs.map(i => Math.max(-(Vcc - 1), Math.min(Vcc - 1, Vin * Math.sin(4 * Math.PI * i / N))));
-    drawTrace(octx, xs, vB, -Vcc, Vcc, getCss("--accent2"), ow, oh);
-    if (isAB) drawTrace(octx, xs, vAB, -Vcc, Vcc, getCss("--accent"), ow, oh);
-    const P = (Math.min(Vcc - 1, Vin) ** 2) / (2 * RL);
-    const eff = (Math.PI / 4) * (Math.min(Vcc - 1, Vin) / Vcc) * 100;
-    setMetrics([["Mode", isAB ? "Class AB (Clean)" : "Class B (Notch)"], ["Load Power", `${P.toFixed(2)} W`], ["Ideal Efficiency", `${eff.toFixed(1)} %`], ["Max BJT PD", `${(Vcc*Vcc/(Math.PI*Math.PI*RL)).toFixed(2)} W`]]);
-  }
-  else if (current === "classd") {
-    const M = state.M, Vcc = state.Vcc, fc = state.fc * 1e3, RL = state.RL;
-    const L = Math.SQRT2 * RL / (2 * Math.PI * fc), C = 1 / (2 * Math.PI * fc * Math.SQRT2 * RL);
-    boxNode(sctx, 30, 110, 105, 55, "PWM Modulator", "1 kHz vs 100 kHz");
-    wire(sctx, 135, 137, 175, 137);
-    boxNode(sctx, 175, 110, 95, 55, "Half-Bridge", `±${Vcc} V Switch`);
-    wire(sctx, 270, 137, 325, 137); inductor(sctx, 355, 137, `${(L*1e6).toFixed(0)}µH`);
-    wire(sctx, 385, 137, 470, 137);
-    wire(sctx, 420, 137, 420, 180, false); capacitor(sctx, 420, 190, false, `${(C*1e9).toFixed(0)}nF`); wire(sctx, 420, 200, 420, 235, false); gnd(sctx, 420, 235);
-    wire(sctx, 470, 137, 470, 165); resistor(sctx, 470, 195, false, `${RL}Ω`); gnd(sctx, 470, 228);
-
-    plotGrid(octx, ow, oh, "1 Audio Cycle", "PWM & Vout");
-    const N = 320, xs = [...Array(N).keys()];
-    const pwm = xs.map(i => {
-      const aud = M * Math.sin(2 * Math.PI * i / N);
-      const tri = 2 * Math.abs(2 * ((i * 18 / N) % 1) - 1) - 1;
-      return aud > tri ? Vcc : -Vcc;
-    });
-    const out = xs.map(i => M * Vcc * Math.sin(2 * Math.PI * i / N));
-    drawTrace(octx, xs, pwm, -Vcc * 1.2, Vcc * 1.2, getCss("--accent2"), ow, oh);
-    drawTrace(octx, xs, out, -Vcc * 1.2, Vcc * 1.2, getCss("--accent"), ow, oh);
-    setMetrics([["Filter L", `${(L*1e6).toFixed(1)} µH`], ["Filter C", `${(C*1e9).toFixed(0)} nF`], ["Peak Output", `${(M*Vcc).toFixed(2)} V`], ["Load Power", `${((M*Vcc)**2/(2*RL)).toFixed(2)} W`]]);
-  }
-  else if (current === "lmatch") {
-    const Rs = 50, RL = state.RL, f0 = state.f0 * 1e6, tune = 1 + state.tune / 100;
-    const w0 = 2 * Math.PI * f0, Q = Math.sqrt(RL / Rs - 1);
-    const L = ((Q * Rs) / w0) * tune, C = (1 / (w0 * (RL / Q))) * tune;
-    boxNode(sctx, 35, 105, 85, 55, "RF Source", `50 Ω @ ${state.f0}MHz`);
-    wire(sctx, 120, 132, 215, 132); inductor(sctx, 245, 132, `${(L*1e6).toFixed(2)}µH`);
-    wire(sctx, 275, 132, 420, 132);
-    wire(sctx, 350, 132, 350, 175, false); capacitor(sctx, 350, 185, false, `${(C*1e12).toFixed(1)}pF`); wire(sctx, 350, 195, 350, 235, false); gnd(sctx, 350, 235);
-    wire(sctx, 420, 132, 420, 160); resistor(sctx, 420, 190, false, `${RL}Ω`); gnd(sctx, 420, 225);
-
-    plotGrid(octx, ow, oh, "Freq (0.2f0 .. 3f0)", "S11 / S21 (dB)");
-    const N = 220, xs = [...Array(N).keys()];
-    let s11AtF0 = -40;
-    const s11 = [], s21 = [];
-    xs.forEach(i => {
-      const f = f0 * (0.2 + 2.8 * i / N), w = 2 * Math.PI * f;
-      const gr = 1 / RL, gi = w * C;
-      const denom = gr * gr + gi * gi;
-      const zr = gr / denom, zi = -gi / denom + w * L;
-      const numR = zr - Rs, numI = zi, denR = zr + Rs, denI = zi;
-      const g2 = (numR * numR + numI * numI) / (denR * denR + denI * denI);
-      const val11 = 10 * Math.log10(Math.max(g2, 1e-5));
-      const val21 = 10 * Math.log10(Math.max(1 - g2, 1e-5));
-      s11.push(val11); s21.push(val21);
-      if (Math.abs(f - f0) < f0 * 0.02) s11AtF0 = val11;
-    });
-    drawTrace(octx, xs, s11, -45, 2, getCss("--accent"), ow, oh);
-    drawTrace(octx, xs, s21, -20, 2, getCss("--accent2"), ow, oh);
-    setMetrics([["Loaded Q", Q.toFixed(3)], ["Series L", `${(L*1e6).toFixed(2)} µH`], ["Shunt C", `${(C*1e12).toFixed(1)} pF`], ["S11 @ f0", `${s11AtF0.toFixed(1)} dB`]]);
-  }
-  else if (current === "colpitts") {
-    const L = state.L * 1e-6, C1 = state.C1 * 1e-12, C2 = state.C2 * 1e-12;
-    const Ceq = (C1 * C2) / (C1 + C2), f0 = 1 / (2 * Math.PI * Math.sqrt(L * Ceq));
-    boxNode(sctx, 195, 40, 125, 48, "BJT Gain Stage", "Common-Emitter");
-    wire(sctx, 320, 64, 410, 64); wire(sctx, 410, 64, 410, 150);
-    wire(sctx, 110, 64, 195, 64); wire(sctx, 110, 150, 110, 64);
-    wire(sctx, 110, 150, 225, 150); inductor(sctx, 255, 150, `${state.L}µH`); wire(sctx, 285, 150, 410, 150);
-    wire(sctx, 160, 150, 160, 195, false); capacitor(sctx, 160, 205, false, `C2:${state.C2}p`); wire(sctx, 160, 215, 160, 250, false); gnd(sctx, 160, 250);
-    wire(sctx, 360, 150, 360, 195, false); capacitor(sctx, 360, 205, false, `C1:${state.C1}p`); wire(sctx, 360, 215, 360, 250, false); gnd(sctx, 360, 250);
-
-    plotGrid(octx, ow, oh, "Freq (0.5f0 .. 1.5f0)", "|β| dB / Phase");
-    const N = 220, xs = [...Array(N).keys()];
-    const mag = [], ph = [];
-    xs.forEach(i => {
-      const f = f0 * (0.5 + 1.0 * i / N), w = 2 * Math.PI * f;
-      const zlr = 2.0, zli = w * L, zci = -1 / (w * C2);
-      const numR = 0, numI = zci, denR = zlr, denI = zli + zci;
-      const d2 = denR * denR + denI * denI;
-      const br = (numR * denR + numI * denI) / d2;
-      const bi = (numI * denR - numR * denI) / d2;
-      mag.push(10 * Math.log10(Math.max(br * br + bi * bi, 1e-6)));
-      ph.push(Math.atan2(bi, br) * 180 / Math.PI);
-    });
-    drawTrace(octx, xs, mag, -30, 25, getCss("--accent"), ow, oh);
-    drawTrace(octx, xs, ph, -190, 10, getCss("--accent2"), ow, oh);
-    setMetrics([["Resonant f0", `${(f0/1e6).toFixed(2)} MHz`], ["Tank Ceq", `${(Ceq*1e12).toFixed(1)} pF`], ["Min Gain C1/C2", (C1/C2).toFixed(2)], ["Feedback β", (C2/C1).toFixed(2)]]);
-  }
+  });
 }
 
-document.getElementById("pauseBtn").onclick = e => {
-  paused = !paused; e.target.textContent = paused ? "Resume" : "Pause";
-};
-document.getElementById("themeBtn").onclick = () => {
-  document.body.classList.toggle("light"); drawAll();
-};
+const plotEl = document.getElementById("plotCanvas");
+plotEl.addEventListener("mousemove", e => {
+  const r = plotEl.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  hoverNormX = (x - 48) / (r.width - 64);
+  if (hoverNormX < 0 || hoverNormX > 1) hoverNormX = null;
+  if (lastPlotData) drawPlot(lastPlotData);
+});
+plotEl.addEventListener("mouseleave", () => {
+  hoverNormX = null;
+  if (lastPlotData) drawPlot(lastPlotData);
+});
 
-function loop() {
-  if (!paused) { phase += 1; drawAll(); }
-  requestAnimationFrame(loop);
-}
-
-initCircuit(current);
-loop();
+window.addEventListener("resize", renderAll);
+initState();
+renderTabs();
+renderControls();
+renderAll();
 </script>
 </body>
 </html>
