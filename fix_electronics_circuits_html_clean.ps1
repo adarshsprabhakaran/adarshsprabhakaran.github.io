@@ -918,8 +918,12 @@ $workbenchHtml = @'
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Electronics Circuits Workbench</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
 <style>
   :root {
+    --ui-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --latex-font: "KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif;
+    --mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --bg: #ffffff;
     --surface: #f8f9fa;
     --canvas-bg: #ffffff;
@@ -955,7 +959,7 @@ $workbenchHtml = @'
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--ui-font);
     font-size: 13px;
     line-height: 1.35;
     overflow-x: hidden;
@@ -970,7 +974,7 @@ $workbenchHtml = @'
     margin-bottom: 8px;
   }
   .header-title {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--latex-font);
     font-size: 14px;
     font-weight: 700;
     color: var(--ink);
@@ -1036,7 +1040,7 @@ $workbenchHtml = @'
     margin-bottom: 5px;
   }
   .panel-title {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--latex-font);
     font-size: 12px;
     font-weight: 700;
     color: var(--ink);
@@ -1045,7 +1049,7 @@ $workbenchHtml = @'
     text-overflow: ellipsis;
   }
   .readout {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--mono-font);
     font-size: 10.5px;
     color: var(--muted);
     white-space: nowrap;
@@ -1077,7 +1081,7 @@ $workbenchHtml = @'
   }
   .ctrl label strong {
     color: var(--ink);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--mono-font);
   }
   .ctrl input[type="range"] {
     width: 100%;
@@ -1102,7 +1106,7 @@ $workbenchHtml = @'
   }
   .metric .k { font-size: 10.5px; color: var(--muted); }
   .metric .v {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--mono-font);
     font-size: 12.5px;
     font-weight: 700;
     color: var(--ink);
@@ -1203,6 +1207,10 @@ function setTheme(mode) {
 function syncThemeWithParent() {
   try {
     if (window.parent && window.parent !== window && window.parent.document) {
+      const parentFont = window.parent.getComputedStyle(window.parent.document.body).fontFamily;
+      if (parentFont) {
+        document.documentElement.style.setProperty("--ui-font", parentFont);
+      }
       const parentDark = window.parent.document.documentElement.classList.contains("dark");
       setTheme(parentDark ? "dark" : "light");
       const obs = new MutationObserver(() => {
@@ -1264,7 +1272,7 @@ function makeSch() {
       [10, 6.5, 3].forEach((hw, i) => this.wire(ctx, x-hw, y+9+i*3.6, x+hw, y+9+i*3.6, 1.3));
     },
     txt(ctx, str, x, y, align="center", size=10.5, color=ink) {
-      ctx.fillStyle = color; ctx.font = `${size}px Georgia, "Times New Roman", serif`;
+      ctx.fillStyle = color; ctx.font = `${size}px "KaTeX_Main", "CMU Serif", "Latin Modern Roman", serif`;
       ctx.textAlign = align; ctx.textBaseline = "middle";
       ctx.fillText(str, x, y);
     },
@@ -1703,7 +1711,7 @@ function drawPlot(sim) {
   const mapY = y => pad.t + ph - ((y - yMin)/(yMax - yMin))*ph;
 
   ctx.strokeStyle = grid; ctx.lineWidth = 0.8;
-  ctx.fillStyle = muted; ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = muted; ctx.font = `10.5px "KaTeX_Main", "CMU Serif", "Latin Modern Roman", serif`;
   for (let i=0; i<=4; i++) {
     const yv = yMin + (i/4)*(yMax - yMin), py = mapY(yv);
     ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l+pw, py); ctx.stroke();
@@ -1839,6 +1847,9 @@ syncThemeWithParent();
 renderTabs();
 renderControls();
 renderAll();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => renderAll());
+}
 </script>
 </body>
 </html>
@@ -1852,7 +1863,7 @@ git config --local gc.auto 0
 git add -A
 $status = git status --porcelain
 if ($status) {
-    git commit -m "Fix Electronics Circuits HTML/CSS simulator routing, auto-theme, height, and Markdown/KaTeX formatting"
+    git commit -m "Use Blowfish default UI font and standard LaTeX Computer Modern font in Electronics Circuits simulator"
 }
 git pull --rebase origin main
 git push origin main
