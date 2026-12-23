@@ -1,181 +1,220 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Interactive Electronics Circuits Workbench</title>
+<title>Electronics Circuits Workbench</title>
 <style>
   :root {
-    --bg: #0b1220;
-    --panel: #111b2e;
-    --panel2: #0f172a;
-    --border: #263550;
-    --text: #e6eef8;
-    --muted: #94a3b8;
-    --c1: #38bdf8;
-    --c2: #f59e0b;
-    --c3: #34d399;
-    --c4: #f43f5e;
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --canvas-bg: #ffffff;
+    --border: #d4d4d8;
+    --border-soft: #e4e4e7;
+    --ink: #111827;
+    --muted: #52525b;
+    --accent: #003f88;
+    --accent-soft: #eff6ff;
+    --trace1: #003f88;
+    --trace2: #b91c1c;
+    --trace3: #15803d;
+    --grid: #e5e7eb;
+    --wire: #1f2937;
+  }
+  [data-theme="dark"] {
+    --bg: #111317;
+    --surface: #181b20;
+    --canvas-bg: #14171c;
+    --border: #2e3440;
+    --border-soft: #252a34;
+    --ink: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --trace1: #60a5fa;
+    --trace2: #f87171;
+    --trace3: #4ade80;
+    --grid: #262c36;
+    --wire: #d1d5db;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding: 14px;
+    padding: 12px 14px;
     background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
   }
-  .topbar {
+  .header {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
   }
-  .title-wrap h1 {
-    margin: 0;
-    font-size: 16px;
+  .header-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
     font-weight: 700;
-    color: var(--c1);
-    letter-spacing: 0.2px;
+    color: var(--ink);
   }
-  .title-wrap p {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--muted);
+  .theme-btn {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 3px;
   }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 2px;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 12px;
   }
   .tab {
-    background: var(--panel);
+    background: transparent;
     color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 6px 11px;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    padding: 6px 10px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.15s ease;
+    margin-bottom: -1px;
   }
-  .tab:hover { border-color: var(--c1); color: var(--text); }
+  .tab:hover { color: var(--ink); }
   .tab.active {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: var(--c1);
-    color: #fff;
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+    background: var(--surface);
   }
   .grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1.25fr;
     gap: 12px;
   }
   @media (max-width: 820px) {
     .grid { grid-template-columns: 1fr; }
   }
-  .card {
-    background: var(--panel);
+  .panel {
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: 3px;
+    padding: 8px 10px;
   }
-  .card-head {
+  .panel-head {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
+    align-items: baseline;
+    margin-bottom: 6px;
   }
-  .card-title {
-    font-size: 12px;
+  .panel-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12.5px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--c1);
+    color: var(--ink);
   }
-  .hint {
+  .readout {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11px;
     color: var(--muted);
   }
   canvas {
     width: 100%;
     display: block;
-    background: var(--panel2);
-    border: 1px solid #1e2c45;
-    border-radius: 7px;
+    background: var(--canvas-bg);
+    border: 1px solid var(--border-soft);
   }
-  #schCanvas { height: 270px; }
-  #plotCanvas { height: 270px; cursor: crosshair; }
+  #schCanvas { height: 255px; }
+  #plotCanvas { height: 255px; cursor: crosshair; }
   .controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
     gap: 10px;
-    margin-top: 12px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    margin-top: 10px;
     padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
   }
   .ctrl label {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
-  .ctrl label strong { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .ctrl label strong {
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
   .ctrl input[type="range"] {
     width: 100%;
-    accent-color: var(--c1);
+    accent-color: var(--accent);
     cursor: pointer;
+    margin: 0;
   }
-  .kpis {
+  .metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
-  .kpi {
-    background: var(--panel2);
+  .metric {
+    background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
+    border-radius: 3px;
+    padding: 7px 10px;
   }
-  .kpi .k { font-size: 11px; color: var(--muted); }
-  .kpi .v { font-size: 15px; font-weight: 700; color: var(--c3); margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .metric .k {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .metric .v {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+  }
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="title-wrap">
-    <h1>Interactive Electronics Circuits Workbench</h1>
-    <p>HiDPI IEEE vector schematics &amp; real-time analytical simulation — hover over any waveform for exact cursor readouts</p>
-  </div>
+<div class="header">
+  <div class="header-title">Circuit Analysis Workbench</div>
+  <button class="theme-btn" id="themeBtn" type="button">Dark Mode</button>
 </div>
 
 <div class="tabs" id="tabs"></div>
 
 <div class="grid">
-  <div class="card">
-    <div class="card-head">
-      <span class="card-title" id="schTitle">IEEE Schematic</span>
-      <span class="hint">Live component values</span>
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title" id="schTitle">Schematic</span>
+      <span class="readout">IEEE / CAD Symbols</span>
     </div>
     <canvas id="schCanvas"></canvas>
   </div>
-  <div class="card">
-    <div class="card-head">
-      <span class="card-title" id="plotTitle">Oscilloscope / Frequency Response</span>
-      <span class="hint" id="hoverReadout">Hover plot for cursor</span>
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title" id="plotTitle">Waveform</span>
+      <span class="readout" id="hoverReadout">Move cursor over plot</span>
     </div>
     <canvas id="plotCanvas"></canvas>
   </div>
 </div>
 
 <div class="controls" id="controls"></div>
-<div class="kpis" id="kpis"></div>
+<div class="metrics" id="metrics"></div>
 
 <script>
 const CIRCUITS = [
@@ -203,7 +242,7 @@ const CIRCUITS = [
   { id: "classab", name: "5. Class-AB Audio", controls: [
     { key: "Vp", label: "Input Peak (V)", min: 1, max: 11, step: 0.5, val: 5.0 },
     { key: "RL", label: "Speaker RL (Ω)", min: 4, max: 16, step: 2, val: 8 },
-    { key: "bias", label: "Diode Bias (0=B,1=AB)", min: 0, max: 1, step: 1, val: 1 }
+    { key: "bias", label: "Diode Bias (0=B, 1=AB)", min: 0, max: 1, step: 1, val: 1 }
   ]},
   { id: "classd", name: "6. Class-D PWM", controls: [
     { key: "mod", label: "Modulation Index m", min: 0.2, max: 0.95, step: 0.05, val: 0.8 },
@@ -225,6 +264,10 @@ let state = {};
 let hoverNormX = null;
 let lastPlotData = null;
 
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
 function initState() {
   CIRCUITS.forEach(c => {
     state[c.id] = {};
@@ -243,299 +286,300 @@ function setupCanvas(canvas) {
 }
 
 // ============================================================
-// IEEE SCHEMATIC PRIMITIVES (Vector, HiDPI)
+// IEEE / CAD SCHEMATIC PRIMITIVES (Monochrome Technical Ink)
 // ============================================================
-const S = {
-  wire(ctx, x1, y1, x2, y2, col="#cbd5e1", lw=1.8) {
-    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  },
-  dot(ctx, x, y, col="#38bdf8") {
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI*2); ctx.fill();
-  },
-  gnd(ctx, x, y) {
-    this.wire(ctx, x, y, x, y+12, "#94a3b8", 1.6);
-    [13, 8.5, 4].forEach((hw, i) => this.wire(ctx, x-hw, y+12+i*4.5, x+hw, y+12+i*4.5, "#94a3b8", 1.6));
-  },
-  txt(ctx, str, x, y, col="#e6eef8", align="center", size=11, bold=true) {
-    ctx.fillStyle = col; ctx.font = `${bold?"600 ":"400 "}${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-    ctx.textAlign = align; ctx.textBaseline = "middle";
-    ctx.fillText(str, x, y);
-  },
-  resH(ctx, x1, x2, y, lbl="") {
-    const xm = (x1+x2)/2, L = 42;
-    this.wire(ctx, x1, y, xm-L/2, y); this.wire(ctx, xm+L/2, y, x2, y);
-    ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 1.9; ctx.beginPath();
-    ctx.moveTo(xm-L/2, y);
-    for (let i=1; i<=6; i++) ctx.lineTo(xm-L/2 + (L*i)/7, y + (i%2 ? -7 : 7));
-    ctx.lineTo(xm+L/2, y); ctx.stroke();
-    if (lbl) this.txt(ctx, lbl, xm, y-15, "#e6eef8", "center", 11);
-  },
-  resV(ctx, x, y1, y2, lbl="", side="right") {
-    const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, L = 38;
-    this.wire(ctx, x, ya, x, ym-L/2); this.wire(ctx, x, ym+L/2, x, yb);
-    ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 1.9; ctx.beginPath();
-    ctx.moveTo(x, ym-L/2);
-    for (let i=1; i<=6; i++) ctx.lineTo(x + (i%2 ? 6.5 : -6.5), ym-L/2 + (L*i)/7);
-    ctx.lineTo(x, ym+L/2); ctx.stroke();
-    if (lbl) this.txt(ctx, lbl, x + (side==="right"?13:-13), ym, "#e6eef8", side==="right"?"left":"right", 10.5);
-  },
-  capV(ctx, x, y1, y2, lbl="", side="right") {
-    const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, g = 5;
-    this.wire(ctx, x, ya, x, ym-g); this.wire(ctx, x, ym+g, x, yb);
-    this.wire(ctx, x-13, ym-g, x+13, ym-g, "#e6eef8", 2.3);
-    this.wire(ctx, x-13, ym+g, x+13, ym+g, "#e6eef8", 2.3);
-    if (lbl) this.txt(ctx, lbl, x + (side==="right"?18:-18), ym, "#e6eef8", side==="right"?"left":"right", 10.5);
-  },
-  capH(ctx, x1, x2, y, lbl="") {
-    const xm = (x1+x2)/2, g = 5;
-    this.wire(ctx, x1, y, xm-g, y); this.wire(ctx, xm+g, y, x2, y);
-    this.wire(ctx, xm-g, y-12, xm-g, y+12, "#e6eef8", 2.3);
-    this.wire(ctx, xm+g, y-12, xm+g, y+12, "#e6eef8", 2.3);
-    if (lbl) this.txt(ctx, lbl, xm, y-18, "#e6eef8", "center", 10.5);
-  },
-  indH(ctx, x1, x2, y, lbl="") {
-    const xm = (x1+x2)/2, n = 4, r = 7, tot = n*2*r;
-    this.wire(ctx, x1, y, xm-tot/2, y); this.wire(ctx, xm+tot/2, y, x2, y);
-    ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 2.0;
-    for (let i=0; i<n; i++) {
-      ctx.beginPath(); ctx.arc(xm-tot/2+r+i*2*r, y, r, Math.PI, 0, false); ctx.stroke();
-    }
-    if (lbl) this.txt(ctx, lbl, xm, y-16, "#e6eef8", "center", 11);
-  },
-  vsrc(ctx, x, y, lbl="", kind="dc") {
-    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.0;
-    ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    if (kind==="dc") {
-      this.txt(ctx, "+", x, y-6, "#38bdf8", "center", 13);
-      this.txt(ctx, "−", x, y+7, "#38bdf8", "center", 13);
-    } else if (kind==="ac") {
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.beginPath();
-      for (let i=-9; i<=9; i++) {
-        const px = x+i, py = y - Math.sin(i/9*Math.PI)*6;
-        i===-9 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+function makeSch() {
+  const ink = cssVar("--ink"), wire = cssVar("--wire"), muted = cssVar("--muted"), bg = cssVar("--canvas-bg");
+  return {
+    wire(ctx, x1, y1, x2, y2, lw=1.45) {
+      ctx.strokeStyle = wire; ctx.lineWidth = lw; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    },
+    dot(ctx, x, y) {
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(x, y, 2.8, 0, Math.PI*2); ctx.fill();
+    },
+    term(ctx, x, y) {
+      ctx.fillStyle = bg; ctx.strokeStyle = ink; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    },
+    gnd(ctx, x, y) {
+      this.wire(ctx, x, y, x, y+11, 1.35);
+      [11, 7, 3.5].forEach((hw, i) => this.wire(ctx, x-hw, y+11+i*4, x+hw, y+11+i*4, 1.35));
+    },
+    txt(ctx, str, x, y, align="center", size=11, color=ink) {
+      ctx.fillStyle = color; ctx.font = `${size}px Georgia, "Times New Roman", serif`;
+      ctx.textAlign = align; ctx.textBaseline = "middle";
+      ctx.fillText(str, x, y);
+    },
+    resH(ctx, x1, x2, y, lbl="") {
+      const xm = (x1+x2)/2, L = 40;
+      this.wire(ctx, x1, y, xm-L/2, y); this.wire(ctx, xm+L/2, y, x2, y);
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(xm-L/2, y);
+      for (let i=1; i<=6; i++) ctx.lineTo(xm-L/2 + (L*i)/7, y + (i%2 ? -6.5 : 6.5));
+      ctx.lineTo(xm+L/2, y); ctx.stroke();
+      if (lbl) this.txt(ctx, lbl, xm, y-14, "center", 11);
+    },
+    resV(ctx, x, y1, y2, lbl="", side="right") {
+      const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, L = 36;
+      this.wire(ctx, x, ya, x, ym-L/2); this.wire(ctx, x, ym+L/2, x, yb);
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(x, ym-L/2);
+      for (let i=1; i<=6; i++) ctx.lineTo(x + (i%2 ? 6 : -6), ym-L/2 + (L*i)/7);
+      ctx.lineTo(x, ym+L/2); ctx.stroke();
+      if (lbl) this.txt(ctx, lbl, x + (side==="right"?12:-12), ym, side==="right"?"left":"right", 10.5);
+    },
+    capV(ctx, x, y1, y2, lbl="", side="right") {
+      const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, g = 4.5;
+      this.wire(ctx, x, ya, x, ym-g); this.wire(ctx, x, ym+g, x, yb);
+      this.wire(ctx, x-12, ym-g, x+12, ym-g, 1.9);
+      this.wire(ctx, x-12, ym+g, x+12, ym+g, 1.9);
+      if (lbl) this.txt(ctx, lbl, x + (side==="right"?16:-16), ym, side==="right"?"left":"right", 10.5);
+    },
+    capH(ctx, x1, x2, y, lbl="") {
+      const xm = (x1+x2)/2, g = 4.5;
+      this.wire(ctx, x1, y, xm-g, y); this.wire(ctx, xm+g, y, x2, y);
+      this.wire(ctx, xm-g, y-11, xm-g, y+11, 1.9);
+      this.wire(ctx, xm+g, y-11, xm+g, y+11, 1.9);
+      if (lbl) this.txt(ctx, lbl, xm, y-17, "center", 10.5);
+    },
+    indH(ctx, x1, x2, y, lbl="") {
+      const xm = (x1+x2)/2, n = 4, r = 6.5, tot = n*2*r;
+      this.wire(ctx, x1, y, xm-tot/2, y); this.wire(ctx, xm+tot/2, y, x2, y);
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
+      for (let i=0; i<n; i++) {
+        ctx.beginPath(); ctx.arc(xm-tot/2+r+i*2*r, y, r, Math.PI, 0, false); ctx.stroke();
       }
-      ctx.stroke();
-    } else {
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.beginPath();
-      ctx.moveTo(x-9, y+5); ctx.lineTo(x-2, y+5); ctx.lineTo(x-2, y-5); ctx.lineTo(x+9, y-5); ctx.stroke();
+      if (lbl) this.txt(ctx, lbl, xm, y-15, "center", 11);
+    },
+    vsrc(ctx, x, y, lbl="", kind="dc") {
+      ctx.fillStyle = bg; ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      if (kind==="dc") {
+        this.txt(ctx, "+", x, y-5.5, "center", 12);
+        this.txt(ctx, "−", x, y+6.5, "center", 12);
+      } else if (kind==="ac") {
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.4; ctx.beginPath();
+        for (let i=-8; i<=8; i++) {
+          const px = x+i, py = y - Math.sin(i/8*Math.PI)*5.5;
+          i===-8 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.4; ctx.beginPath();
+        ctx.moveTo(x-8, y+4.5); ctx.lineTo(x-2, y+4.5); ctx.lineTo(x-2, y-4.5); ctx.lineTo(x+8, y-4.5); ctx.stroke();
+      }
+      if (lbl) this.txt(ctx, lbl, x-21, y, "right", 10.5);
+    },
+    diodeV(ctx, x, y, up=true, schottky=false, lbl="") {
+      const s = up ? -9 : 9;
+      ctx.fillStyle = bg; ctx.strokeStyle = ink; ctx.lineWidth = 1.45;
+      ctx.beginPath(); ctx.moveTo(x-9, y-s); ctx.lineTo(x+9, y-s); ctx.lineTo(x, y+s); ctx.closePath(); ctx.fill(); ctx.stroke();
+      this.wire(ctx, x-10, y+s, x+10, y+s, 1.6);
+      if (schottky) {
+        this.wire(ctx, x-10, y+s, x-10, y+s+(up?4.5:-4.5), 1.35);
+        this.wire(ctx, x+10, y+s, x+10, y+s-(up?4.5:-4.5), 1.35);
+      }
+      if (lbl) this.txt(ctx, lbl, x+14, y, "left", 10.5);
+    },
+    opamp(ctx, x, y, lbl="U1") {
+      ctx.fillStyle = bg; ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(x-28, y-26); ctx.lineTo(x-28, y+26); ctx.lineTo(x+30, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      this.txt(ctx, "−", x-20, y-11, "center", 12);
+      this.txt(ctx, "+", x-20, y+12, "center", 11.5);
+      this.txt(ctx, lbl, x-2, y, "center", 10, muted);
+    },
+    bjt(ctx, x, y, lbl="2N3904", pnp=false) {
+      ctx.fillStyle = bg; ctx.strokeStyle = muted; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      this.wire(ctx, x-7, y-12, x-7, y+12, 2.2);
+      this.wire(ctx, x-24, y, x-7, y);
+      this.wire(ctx, x-7, y-5.5, x+10, y-16, 1.5);
+      this.wire(ctx, x+10, y-16, x+10, y-26);
+      this.wire(ctx, x-7, y+5.5, x+10, y+16, 1.5);
+      this.wire(ctx, x+10, y+16, x+10, y+26);
+      ctx.fillStyle = ink; ctx.beginPath();
+      if (!pnp) {
+        ctx.moveTo(x+9, y+15); ctx.lineTo(x+1.5, y+14); ctx.lineTo(x+5, y+8.5);
+      } else {
+        ctx.moveTo(x-6, y-6.5); ctx.lineTo(x+2.5, y-7.5); ctx.lineTo(x-1, y-13);
+      }
+      ctx.closePath(); ctx.fill();
+      if (lbl) this.txt(ctx, lbl, x+24, y, "left", 10.5);
+    },
+    mosfetH(ctx, x, y, lbl="Q1") {
+      ctx.fillStyle = bg; ctx.strokeStyle = muted; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(x, y, 19, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      this.wire(ctx, x-12, y+8.5, x+12, y+8.5, 1.8);
+      ctx.setLineDash([3.5, 2.5]);
+      this.wire(ctx, x-12, y+4, x+12, y+4, 1.7);
+      ctx.setLineDash([]);
+      this.wire(ctx, x-23, y, x-9.5, y); this.wire(ctx, x-9.5, y, x-9.5, y+4);
+      this.wire(ctx, x+23, y, x+9.5, y); this.wire(ctx, x+9.5, y, x+9.5, y+4);
+      this.wire(ctx, x, y+8.5, x, y+24, 1.45);
+      this.txt(ctx, lbl, x, y-25, "center", 10.5);
+      this.txt(ctx, "PWM", x, y+32, "center", 9.5, muted);
     }
-    if (lbl) this.txt(ctx, lbl, x-22, y, "#f59e0b", "right", 10.5);
-  },
-  diodeV(ctx, x, y, up=true, schottky=false, lbl="") {
-    const s = up ? -10 : 10;
-    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#e6eef8"; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(x-10, y-s); ctx.lineTo(x+10, y-s); ctx.lineTo(x, y+s); ctx.closePath(); ctx.fill(); ctx.stroke();
-    this.wire(ctx, x-11, y+s, x+11, y+s, "#e6eef8", 2.0);
-    if (schottky) {
-      this.wire(ctx, x-11, y+s, x-11, y+s+(up?5:-5), "#e6eef8", 1.6);
-      this.wire(ctx, x+11, y+s, x+11, y+s-(up?5:-5), "#e6eef8", 1.6);
-    }
-    if (lbl) this.txt(ctx, lbl, x+16, y, "#e6eef8", "left", 10.5);
-  },
-  opamp(ctx, x, y, lbl="U1") {
-    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.0;
-    ctx.beginPath(); ctx.moveTo(x-30, y-28); ctx.lineTo(x-30, y+28); ctx.lineTo(x+32, y); ctx.closePath(); ctx.fill(); ctx.stroke();
-    this.txt(ctx, "−", x-21, y-12, "#e6eef8", "center", 13);
-    this.txt(ctx, "+", x-21, y+13, "#e6eef8", "center", 13);
-    this.txt(ctx, lbl, x-2, y, "#34d399", "center", 10.5);
-  },
-  bjt(ctx, x, y, lbl="2N3904", pnp=false) {
-    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.3;
-    ctx.beginPath(); ctx.arc(x, y, 21, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    this.wire(ctx, x-7, y-13, x-7, y+13, "#e6eef8", 2.5);
-    this.wire(ctx, x-25, y, x-7, y);
-    this.wire(ctx, x-7, y-6, x+11, y-17, "#e6eef8", 1.8);
-    this.wire(ctx, x+11, y-17, x+11, y-28);
-    this.wire(ctx, x-7, y+6, x+11, y+17, "#e6eef8", 1.8);
-    this.wire(ctx, x+11, y+17, x+11, y+28);
-    // Emitter arrow
-    ctx.fillStyle = "#f59e0b"; ctx.beginPath();
-    if (!pnp) {
-      ctx.moveTo(x+9, y+16); ctx.lineTo(x+1, y+15); ctx.lineTo(x+5, y+9);
-    } else {
-      ctx.moveTo(x-6, y-7); ctx.lineTo(x+3, y-8); ctx.lineTo(x-1, y-14);
-    }
-    ctx.closePath(); ctx.fill();
-    if (lbl) this.txt(ctx, lbl, x+25, y, "#34d399", "left", 10.5);
-  },
-  mosfetH(ctx, x, y, lbl="Q1") {
-    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.3;
-    ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    this.wire(ctx, x-13, y+9, x+13, y+9, "#e6eef8", 2.2);
-    ctx.setLineDash([4, 3]);
-    this.wire(ctx, x-13, y+4, x+13, y+4, "#e6eef8", 2.0);
-    ctx.setLineDash([]);
-    this.wire(ctx, x-24, y, x-10, y); this.wire(ctx, x-10, y, x-10, y+4);
-    this.wire(ctx, x+24, y, x+10, y); this.wire(ctx, x+10, y, x+10, y+4);
-    this.wire(ctx, x, y+9, x, y+26, "#f59e0b", 1.8);
-    this.txt(ctx, lbl, x, y-26, "#34d399", "center", 10.5);
-    this.txt(ctx, "PWM", x, y+34, "#f59e0b", "center", 9.5);
-  }
-};
+  };
+}
 
 function drawSchematic(id, p) {
   const { ctx, w, h } = setupCanvas(document.getElementById("schCanvas"));
   ctx.clearRect(0, 0, w, h);
-  const cx = w / 2, cy = h / 2;
+  const S = makeSch();
+  const cx = w / 2;
 
   if (id === "rc") {
-    const x0 = cx - 125, x1 = cx + 45, x2 = cx + 115, yTop = 78, yBot = 205;
-    S.vsrc(ctx, x0, 142, `Vin=${p.Vin}V`, "step");
-    S.wire(ctx, x0, 125, x0, yTop); S.wire(ctx, x0, 159, x0, yBot); S.gnd(ctx, x0, yBot);
-    S.resH(ctx, x0, x1, yTop, `R1=${p.R}kΩ`);
-    S.wire(ctx, x1, yTop, x2, yTop); S.dot(ctx, x1, yTop); S.dot(ctx, x2, yTop, "#34d399");
-    S.capV(ctx, x1, yTop, yBot, `C1=${p.C}nF`); S.gnd(ctx, x1, yBot);
-    S.txt(ctx, "Vout", x2, yTop-14, "#34d399", "center", 11);
+    const x0 = cx - 115, x1 = cx + 45, x2 = cx + 110, yT = 74, yB = 198;
+    S.vsrc(ctx, x0, 136, `Vin=${p.Vin}V`, "step");
+    S.wire(ctx, x0, 120, x0, yT); S.wire(ctx, x0, 152, x0, yB); S.gnd(ctx, x0, yB);
+    S.resH(ctx, x0, x1, yT, `R1 = ${p.R} kΩ`);
+    S.wire(ctx, x1, yT, x2, yT); S.dot(ctx, x1, yT); S.term(ctx, x2, yT);
+    S.capV(ctx, x1, yT, yB, `C1 = ${p.C} nF`); S.gnd(ctx, x1, yB);
+    S.txt(ctx, "Vout", x2, yT-14, "center", 11);
   } else if (id === "opamp") {
-    const x0 = cx - 145, xNode = cx - 40, xOp = cx + 10, xOut = cx + 115;
-    S.vsrc(ctx, x0, 162, `${p.Vin}Vpk`, "ac");
-    S.wire(ctx, x0, 145, x0, 118); S.wire(ctx, x0, 179, x0, 208); S.gnd(ctx, x0, 208);
-    S.resH(ctx, x0, xNode, 118, `Rin=${p.Rin}k`);
-    S.wire(ctx, xNode, 118, xOp-30, 118); S.dot(ctx, xNode, 118, "#f59e0b");
-    S.opamp(ctx, xOp, 130, "U1");
-    S.wire(ctx, xNode, 118, xNode, 56); S.resH(ctx, xNode, xOut-25, 56, `Rf=${p.Rf}k`);
-    S.wire(ctx, xOut-25, 56, xOut-25, 130); S.dot(ctx, xOut-25, 130, "#34d399");
-    S.wire(ctx, xOp+32, 130, xOut+12, 130); S.dot(ctx, xOut+12, 130, "#34d399");
-    S.txt(ctx, "Vout", xOut+12, 115, "#34d399", "center", 11);
-    S.wire(ctx, xOp-30, 143, xNode-15, 143); S.wire(ctx, xNode-15, 143, xNode-15, 208); S.gnd(ctx, xNode-15, 208);
-    S.txt(ctx, "±12 V rails", xOp, 178, "#f43f5e", "center", 10);
+    const x0 = cx - 135, xNode = cx - 38, xOp = cx + 12, xOut = cx + 110;
+    S.vsrc(ctx, x0, 155, `${p.Vin} Vpk`, "ac");
+    S.wire(ctx, x0, 139, x0, 114); S.wire(ctx, x0, 171, x0, 200); S.gnd(ctx, x0, 200);
+    S.resH(ctx, x0, xNode, 114, `Rin = ${p.Rin}k`);
+    S.wire(ctx, xNode, 114, xOp-28, 114); S.dot(ctx, xNode, 114);
+    S.opamp(ctx, xOp, 125, "U1");
+    S.wire(ctx, xNode, 114, xNode, 54); S.resH(ctx, xNode, xOut-24, 54, `Rf = ${p.Rf}k`);
+    S.wire(ctx, xOut-24, 54, xOut-24, 125); S.dot(ctx, xOut-24, 125);
+    S.wire(ctx, xOp+30, 125, xOut+10, 125); S.term(ctx, xOut+10, 125);
+    S.txt(ctx, "Vout", xOut+10, 111, "center", 11);
+    S.wire(ctx, xOp-28, 137, xNode-14, 137); S.wire(ctx, xNode-14, 137, xNode-14, 200); S.gnd(ctx, xNode-14, 200);
+    S.txt(ctx, "±12 V rails", xOp, 172, "center", 10, cssVar("--muted"));
   } else if (id === "buck") {
-    const x0 = cx - 140, xQ = cx - 72, xD = cx - 18, xC = cx + 82, xR = cx + 135, yT = 82, yB = 205;
-    S.vsrc(ctx, x0, 144, `${p.Vin}V`, "dc");
-    S.wire(ctx, x0, 127, x0, yT); S.wire(ctx, x0, 161, x0, yB); S.gnd(ctx, x0, yB);
-    S.wire(ctx, x0, yT, xQ-24, yT); S.mosfetH(ctx, xQ, yT, `Q1 (${p.D}%)`);
-    S.wire(ctx, xQ+24, yT, xD+15, yT); S.dot(ctx, xD, yT, "#f59e0b");
-    S.wire(ctx, xD, yT, xD, 135); S.diodeV(ctx, xD, 145, true, true, "D1");
-    S.wire(ctx, xD, 155, xD, yB); S.gnd(ctx, xD, yB);
-    S.indH(ctx, xD+15, xC, yT, `${p.L}µH`);
-    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT, "#34d399"); S.dot(ctx, xR, yT, "#34d399");
-    S.capV(ctx, xC, yT, yB, "100µF", "left"); S.gnd(ctx, xC, yB);
-    S.resV(ctx, xR, yT, yB, `${p.RL}Ω`, "right"); S.gnd(ctx, xR, yB);
-    S.txt(ctx, "Vout", xR, yT-15, "#34d399", "center", 11);
+    const x0 = cx - 135, xQ = cx - 68, xD = cx - 16, xC = cx + 80, xR = cx + 132, yT = 78, yB = 198;
+    S.vsrc(ctx, x0, 138, `${p.Vin} V`, "dc");
+    S.wire(ctx, x0, 122, x0, yT); S.wire(ctx, x0, 154, x0, yB); S.gnd(ctx, x0, yB);
+    S.wire(ctx, x0, yT, xQ-23, yT); S.mosfetH(ctx, xQ, yT, `Q1 (${p.D}%)`);
+    S.wire(ctx, xQ+23, yT, xD+14, yT); S.dot(ctx, xD, yT);
+    S.wire(ctx, xD, yT, xD, 130); S.diodeV(ctx, xD, 140, true, true, "D1");
+    S.wire(ctx, xD, 150, xD, yB); S.gnd(ctx, xD, yB);
+    S.indH(ctx, xD+14, xC, yT, `${p.L} µH`);
+    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
+    S.capV(ctx, xC, yT, yB, "100 µF", "left"); S.gnd(ctx, xC, yB);
+    S.resV(ctx, xR, yT, yB, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yB);
+    S.txt(ctx, "Vout", xR, yT-14, "center", 11);
   } else if (id === "bjt") {
-    const xB = cx - 70, xQ = cx + 25, yVcc = 36, yGnd = 220;
-    S.wire(ctx, xB-20, yVcc, xQ+45, yVcc, "#f43f5e", 2.2);
-    S.txt(ctx, "Vcc = +9 V", cx, yVcc-13, "#f43f5e", "center", 11);
-    S.resV(ctx, xB, yVcc, 132, "47k", "left");
-    S.resV(ctx, xB, 132, yGnd, "10k", "left"); S.gnd(ctx, xB, yGnd); S.dot(ctx, xB, 132);
-    S.capH(ctx, xB-68, xB, 132, "Cin"); S.txt(ctx, "vin", xB-82, 132, "#f59e0b", "right", 10.5);
-    S.wire(ctx, xB, 132, xQ-25, 132); S.bjt(ctx, xQ, 132, "2N3904", false);
-    S.resV(ctx, xQ+11, yVcc, 104, `Rc=${p.Rc}k`, "left");
-    S.resV(ctx, xQ+11, 160, yGnd, `Re=${p.Re}k`, "right"); S.gnd(ctx, xQ+11, yGnd);
-    S.dot(ctx, xQ+11, 96, "#34d399");
-    S.capH(ctx, xQ+11, xQ+95, 96, "Cout"); S.txt(ctx, "Vout", xQ+105, 96, "#34d399", "left", 11);
+    const xB = cx - 68, xQ = cx + 24, yVcc = 34, yGnd = 212;
+    S.wire(ctx, xB-20, yVcc, xQ+44, yVcc, 1.9);
+    S.txt(ctx, "Vcc = +9 V", cx, yVcc-13, "center", 11);
+    S.resV(ctx, xB, yVcc, 126, "47 kΩ", "left");
+    S.resV(ctx, xB, 126, yGnd, "10 kΩ", "left"); S.gnd(ctx, xB, yGnd); S.dot(ctx, xB, 126);
+    S.capH(ctx, xB-64, xB, 126, "Cin"); S.txt(ctx, "vin", xB-74, 126, "right", 10.5);
+    S.wire(ctx, xB, 126, xQ-24, 126); S.bjt(ctx, xQ, 126, "2N3904", false);
+    S.resV(ctx, xQ+10, yVcc, 100, `Rc=${p.Rc}k`, "left");
+    S.resV(ctx, xQ+10, 152, yGnd, `Re=${p.Re}k`, "right"); S.gnd(ctx, xQ+10, yGnd);
+    S.dot(ctx, xQ+10, 92);
+    S.capH(ctx, xQ+10, xQ+92, 92, "Cout"); S.term(ctx, xQ+92, 92); S.txt(ctx, "Vout", xQ+100, 92, "left", 11);
   } else if (id === "classab") {
-    const xD = cx - 75, xQ = cx + 25, xL = cx + 115, yTop = 32, yBot = 232;
-    S.wire(ctx, xD-25, yTop, xQ+45, yTop, "#f43f5e", 2); S.txt(ctx, "+12 V", cx-10, yTop-12, "#f43f5e", "center", 10.5);
-    S.wire(ctx, xD-25, yBot, xQ+45, yBot, "#38bdf8", 2); S.txt(ctx, "−12 V", cx-10, yBot+13, "#38bdf8", "center", 10.5);
-    S.resV(ctx, xD, yTop, 88, "Rb1", "left");
+    const xD = cx - 72, xQ = cx + 22, xL = cx + 112, yTop = 30, yBot = 224;
+    S.wire(ctx, xD-24, yTop, xQ+42, yTop, 1.8); S.txt(ctx, "+12 V", cx-10, yTop-12, "center", 10.5);
+    S.wire(ctx, xD-24, yBot, xQ+42, yBot, 1.8); S.txt(ctx, "−12 V", cx-10, yBot+12, "center", 10.5);
+    S.resV(ctx, xD, yTop, 84, "Rb1", "left");
     if (p.bias > 0) {
-      S.diodeV(ctx, xD, 108, false, false, "D1"); S.diodeV(ctx, xD, 156, false, false, "D2");
-      S.wire(ctx, xD, 88, xD, 98); S.wire(ctx, xD, 118, xD, 146); S.wire(ctx, xD, 166, xD, 176);
+      S.diodeV(ctx, xD, 104, false, false, "D1"); S.diodeV(ctx, xD, 150, false, false, "D2");
+      S.wire(ctx, xD, 84, xD, 95); S.wire(ctx, xD, 113, xD, 141); S.wire(ctx, xD, 159, xD, 170);
     } else {
-      S.wire(ctx, xD, 88, xD, 176, "#f59e0b", 1.8);
-      S.txt(ctx, "Class B (No Diodes)", xD-12, 132, "#f59e0b", "right", 9.5);
+      S.wire(ctx, xD, 84, xD, 170, 1.6);
+      S.txt(ctx, "Class B", xD-12, 127, "right", 10, cssVar("--trace2"));
     }
-    S.resV(ctx, xD, 176, yBot, "Rb2", "left");
-    S.wire(ctx, xD-55, 132, xD, 132); S.dot(ctx, xD, 132, "#f59e0b"); S.txt(ctx, "Vin", xD-62, 132, "#f59e0b", "right", 10.5);
-    S.wire(ctx, xD, 88, xQ-25, 88); S.bjt(ctx, xQ, 88, "Q1 NPN", false); S.wire(ctx, xQ+11, 60, xQ+11, yTop);
-    S.wire(ctx, xD, 176, xQ-25, 176); S.bjt(ctx, xQ, 176, "Q2 PNP", true); S.wire(ctx, xQ+11, 204, xQ+11, yBot);
-    S.wire(ctx, xQ+11, 116, xQ+11, 148); S.dot(ctx, xQ+11, 132, "#34d399");
-    S.wire(ctx, xQ+11, 132, xL, 132); S.resV(ctx, xL, 132, 208, `${p.RL}Ω`, "right"); S.gnd(ctx, xL, 208);
+    S.resV(ctx, xD, 170, yBot, "Rb2", "left");
+    S.wire(ctx, xD-52, 127, xD, 127); S.dot(ctx, xD, 127); S.txt(ctx, "Vin", xD-58, 127, "right", 10.5);
+    S.wire(ctx, xD, 84, xQ-24, 84); S.bjt(ctx, xQ, 84, "Q1 (NPN)", false); S.wire(ctx, xQ+10, 58, xQ+10, yTop);
+    S.wire(ctx, xD, 170, xQ-24, 170); S.bjt(ctx, xQ, 170, "Q2 (PNP)", true); S.wire(ctx, xQ+10, 196, xQ+10, yBot);
+    S.wire(ctx, xQ+10, 110, xQ+10, 144); S.dot(ctx, xQ+10, 127);
+    S.wire(ctx, xQ+10, 127, xL, 127); S.resV(ctx, xL, 127, 200, `${p.RL} Ω`, "right"); S.gnd(ctx, xL, 200);
   } else if (id === "classd") {
-    const xC = cx - 105, xH = cx - 22, xCap = cx + 92, xR = cx + 140, yM = 115, yB = 208;
+    const xC = cx - 100, xH = cx - 20, xCap = cx + 88, xR = cx + 136, yM = 112, yB = 200;
     S.opamp(ctx, xC, yM, "CMP");
-    S.wire(ctx, xC-52, yM-12, xC-30, yM-12); S.txt(ctx, "Aud", xC-56, yM-12, "#34d399", "right", 10);
-    S.wire(ctx, xC-52, yM+13, xC-30, yM+13); S.txt(ctx, "Tri", xC-56, yM+13, "#f59e0b", "right", 10);
-    S.wire(ctx, xC+32, yM, xH-28, yM);
-    ctx.fillStyle = "#0b1220"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.9;
-    ctx.strokeRect(xH-28, yM-24, 56, 48);
-    S.txt(ctx, "Half-Br", xH, yM-7, "#e6eef8", "center", 9.8);
-    S.txt(ctx, "±12V", xH, yM+9, "#f59e0b", "center", 9.5);
-    S.indH(ctx, xH+28, xCap, yM, `L (fc=${p.fc}k)`);
-    S.wire(ctx, xCap, yM, xR, yM); S.dot(ctx, xCap, yM, "#34d399"); S.dot(ctx, xR, yM, "#34d399");
-    S.capV(ctx, xCap, yM, yB, "C_f", "left"); S.gnd(ctx, xCap, yB);
-    S.resV(ctx, xR, yM, yB, "8Ω", "right"); S.gnd(ctx, xR, yB);
+    S.wire(ctx, xC-48, yM-11, xC-28, yM-11); S.txt(ctx, "Audio", xC-52, yM-11, "right", 10);
+    S.wire(ctx, xC-48, yM+12, xC-28, yM+12); S.txt(ctx, "Tri", xC-52, yM+12, "right", 10, cssVar("--muted"));
+    S.wire(ctx, xC+30, yM, xH-26, yM);
+    ctx.fillStyle = cssVar("--canvas-bg"); ctx.strokeStyle = cssVar("--ink"); ctx.lineWidth = 1.5;
+    ctx.strokeRect(xH-26, yM-22, 52, 44);
+    S.txt(ctx, "Half-Br", xH, yM-7, "center", 9.8);
+    S.txt(ctx, "±12 V", xH, yM+8, "center", 9.5, cssVar("--muted"));
+    S.indH(ctx, xH+26, xCap, yM, `L (fc=${p.fc}k)`);
+    S.wire(ctx, xCap, yM, xR, yM); S.dot(ctx, xCap, yM); S.term(ctx, xR, yM);
+    S.capV(ctx, xCap, yM, yB, "C", "left"); S.gnd(ctx, xCap, yB);
+    S.resV(ctx, xR, yM, yB, "8 Ω", "right"); S.gnd(ctx, xR, yB);
   } else if (id === "lmatch") {
     const Q = Math.sqrt(p.RL/50 - 1), w0 = 2*Math.PI*p.f0*1e6;
     const LuH = (Q*50/w0)*1e6, CpF = (1/(w0*(p.RL/Q)))*1e12;
-    const x0 = cx - 140, x1 = cx - 50, xC = cx + 68, xR = cx + 132, yT = 82, yB = 205;
-    S.vsrc(ctx, x0, 144, `${p.f0}MHz`, "ac");
-    S.wire(ctx, x0, 127, x0, yT); S.wire(ctx, x0, 161, x0, yB); S.gnd(ctx, x0, yB);
-    S.resH(ctx, x0, x1, yT, "50Ω");
-    S.indH(ctx, x1, xC, yT, `${LuH.toFixed(2)}µH`);
-    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT, "#34d399"); S.dot(ctx, xR, yT, "#34d399");
-    S.capV(ctx, xC, yT, yB, `${CpF.toFixed(0)}pF`, "left"); S.gnd(ctx, xC, yB);
-    S.resV(ctx, xR, yT, yB, `${p.RL}Ω`, "right"); S.gnd(ctx, xR, yB);
+    const x0 = cx - 135, x1 = cx - 48, xC = cx + 66, xR = cx + 130, yT = 78, yB = 198;
+    S.vsrc(ctx, x0, 138, `${p.f0} MHz`, "ac");
+    S.wire(ctx, x0, 122, x0, yT); S.wire(ctx, x0, 154, x0, yB); S.gnd(ctx, x0, yB);
+    S.resH(ctx, x0, x1, yT, "50 Ω");
+    S.indH(ctx, x1, xC, yT, `${LuH.toFixed(2)} µH`);
+    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
+    S.capV(ctx, xC, yT, yB, `${CpF.toFixed(0)} pF`, "left"); S.gnd(ctx, xC, yB);
+    S.resV(ctx, xR, yT, yB, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yB);
   } else if (id === "colpitts") {
-    const xQ = cx, yQ = 76, yTank = 160, yB = 220;
+    const xQ = cx, yQ = 72, yTank = 154, yB = 212;
     S.bjt(ctx, xQ, yQ, "2N3904", false);
-    S.wire(ctx, xQ+11, yQ-28, xQ+11, 24, "#f43f5e"); S.txt(ctx, "+9V (Rc)", xQ+11, 14, "#f43f5e", "center", 10);
-    S.wire(ctx, xQ+11, yQ+28, xQ+11, yQ+38); S.gnd(ctx, xQ+11, yQ+38);
-    S.wire(ctx, xQ-25, yQ, cx-115, yQ); S.wire(ctx, cx-115, yQ, cx-115, yTank);
-    S.wire(ctx, xQ+11, yQ-24, cx+115, yQ-24); S.wire(ctx, cx+115, yQ-24, cx+115, yTank);
-    S.indH(ctx, cx-115, cx+115, yTank, `L=${p.L}µH`);
-    S.dot(ctx, cx-82, yTank, "#f59e0b"); S.dot(ctx, cx+82, yTank, "#34d399");
-    S.capV(ctx, cx-82, yTank, yB, `C2=${p.C2}p`, "left"); S.gnd(ctx, cx-82, yB);
-    S.capV(ctx, cx+82, yTank, yB, `C1=${p.C1}p`, "right"); S.gnd(ctx, cx+82, yB);
+    S.wire(ctx, xQ+10, yQ-26, xQ+10, 24); S.txt(ctx, "+9 V (Rc)", xQ+10, 13, "center", 10);
+    S.wire(ctx, xQ+10, yQ+26, xQ+10, yQ+36); S.gnd(ctx, xQ+10, yQ+36);
+    S.wire(ctx, xQ-24, yQ, cx-112, yQ); S.wire(ctx, cx-112, yQ, cx-112, yTank);
+    S.wire(ctx, xQ+10, yQ-22, cx+112, yQ-22); S.wire(ctx, cx+112, yQ-22, cx+112, yTank);
+    S.indH(ctx, cx-112, cx+112, yTank, `L = ${p.L} µH`);
+    S.dot(ctx, cx-80, yTank); S.dot(ctx, cx+80, yTank);
+    S.capV(ctx, cx-80, yTank, yB, `C2=${p.C2}p`, "left"); S.gnd(ctx, cx-80, yB);
+    S.capV(ctx, cx+80, yTank, yB, `C1=${p.C1}p`, "right"); S.gnd(ctx, cx+80, yB);
   }
 }
 
 // ============================================================
-// ANALYTICAL SIMULATION ENGINE + HIDPI PLOTTER WITH HOVER
+// ANALYTICAL SIMULATION ENGINE + ACADEMIC PLOTTER
 // ============================================================
 function computeSim(id, p) {
   const N = 320;
+  const c1 = cssVar("--trace1"), c2 = cssVar("--trace2"), c3 = cssVar("--trace3"), muted = cssVar("--muted");
   if (id === "rc") {
-    const tau = p.R*1e3 * p.C*1e-9;
-    const fc = 1/(2*Math.PI*tau);
-    const tMax = 6*tau*1e6;
+    const tau = p.R*1e3 * p.C*1e-9, fc = 1/(2*Math.PI*tau), tMax = 6*tau*1e6;
     const xs = [], y1 = [], y2 = [];
     for (let i=0; i<N; i++) {
       const tus = (i/(N-1))*tMax;
-      xs.push(tus);
-      y1.push(p.Vin*(1 - Math.exp(-(tus*1e-6)/tau)));
-      y2.push(p.Vin);
+      xs.push(tus); y1.push(p.Vin*(1 - Math.exp(-(tus*1e-6)/tau))); y2.push(p.Vin);
     }
     return {
-      title: "RC Step Response (0 → Vin)", xUnit: "µs", yUnit: "V",
-      xs, traces: [
-        { name: "vC(t)", ys: y1, col: "#38bdf8", lw: 2.3 },
-        { name: "Vin", ys: y2, col: "#f59e0b", lw: 1.4, dash: [4,4] }
+      title: "Step Response vC(t)", xUnit: "µs", yUnit: "V", xs,
+      traces: [
+        { name: "vC(t)", ys: y1, col: c1, lw: 2.0 },
+        { name: "Vin", ys: y2, col: muted, lw: 1.2, dash: [4,4] }
       ],
       yMin: 0, yMax: p.Vin*1.12,
       kpis: [
         { k: "Time Constant τ", v: `${(tau*1e6).toFixed(1)} µs` },
-        { k: "Cutoff Frequency fc", v: `${(fc/1e3).toFixed(2)} kHz` },
+        { k: "Cutoff fc (−3 dB)", v: `${(fc/1e3).toFixed(2)} kHz` },
         { k: "vC at 1τ (63.2%)", v: `${(p.Vin*0.6321).toFixed(2)} V` },
         { k: "99% Settling (5τ)", v: `${(5*tau*1e6).toFixed(0)} µs` }
       ]
     };
   }
   if (id === "opamp") {
-    const Av = -p.Rf/p.Rin;
-    const f3db = 10e6/(1 + p.Rf/p.Rin);
+    const Av = -p.Rf/p.Rin, f3db = 10e6/(1 + p.Rf/p.Rin);
     const xs = [], y1 = [], y2 = [];
     for (let i=0; i<N; i++) {
       const tms = (i/(N-1))*2.0;
       const vi = p.Vin*Math.sin(2*Math.PI*1*tms);
-      const vo = Math.max(-10.5, Math.min(10.5, Av*vi));
-      xs.push(tms); y1.push(vo); y2.push(vi);
+      xs.push(tms); y1.push(Math.max(-10.5, Math.min(10.5, Av*vi))); y2.push(vi);
     }
-    const clipped = Math.abs(Av*p.Vin) > 10.5;
     return {
-      title: "Inverting Op-Amp Output (±10.5 V Rail Clip)", xUnit: "ms", yUnit: "V",
-      xs, traces: [
-        { name: "Vout", ys: y1, col: "#38bdf8", lw: 2.3 },
-        { name: "Vin", ys: y2, col: "#f59e0b", lw: 1.8 }
+      title: "Inverting Output (±10.5 V Clip)", xUnit: "ms", yUnit: "V", xs,
+      traces: [
+        { name: "Vout", ys: y1, col: c1, lw: 2.0 },
+        { name: "Vin", ys: y2, col: c2, lw: 1.5, dash: [4,3] }
       ],
       yMin: -12, yMax: 12,
       kpis: [
-        { k: "Voltage Gain Av", v: `${Av.toFixed(1)} V/V` },
+        { k: "Closed-Loop Gain Av", v: `${Av.toFixed(1)} V/V` },
         { k: "Noise Gain (1+Rf/Rin)", v: `${(1+p.Rf/p.Rin).toFixed(1)}` },
-        { k: "Closed-Loop f-3dB", v: `${(f3db/1e3).toFixed(0)} kHz` },
-        { k: "Output Status", v: clipped ? "CLIPPING (±10.5V)" : "Linear" }
+        { k: "Bandwidth f−3dB", v: `${(f3db/1e3).toFixed(0)} kHz` },
+        { k: "Output Region", v: Math.abs(Av*p.Vin) > 10.5 ? "Rail Clipping" : "Linear" }
       ]
     };
   }
@@ -545,23 +589,23 @@ function computeSim(id, p) {
     const Imin = Iavg - dIL/2, Imax = Iavg + dIL/2;
     const xs = [], y1 = [], y2 = [];
     for (let i=0; i<N; i++) {
-      const tus = (i/(N-1))*40;
-      const cyc = (tus % 10) / 10;
-      const il = cyc < D ? (Imin + (cyc/D)*dIL) : (Imax - ((cyc-D)/(1-D))*dIL);
-      xs.push(tus); y1.push(Math.max(0, il)); y2.push(Iavg);
+      const tus = (i/(N-1))*40, cyc = (tus % 10)/10;
+      xs.push(tus);
+      y1.push(Math.max(0, cyc < D ? (Imin + (cyc/D)*dIL) : (Imax - ((cyc-D)/(1-D))*dIL)));
+      y2.push(Iavg);
     }
     return {
-      title: "Steady-State Buck Inductor Current iL(t) at 100 kHz", xUnit: "µs", yUnit: "A",
-      xs, traces: [
-        { name: "iL(t)", ys: y1, col: "#38bdf8", lw: 2.3 },
-        { name: "Iavg", ys: y2, col: "#34d399", lw: 1.4, dash: [4,4] }
+      title: "Inductor Current iL(t) at 100 kHz", xUnit: "µs", yUnit: "A", xs,
+      traces: [
+        { name: "iL(t)", ys: y1, col: c1, lw: 2.0 },
+        { name: "Iavg", ys: y2, col: c2, lw: 1.3, dash: [4,4] }
       ],
       yMin: 0, yMax: Math.max(Imax*1.2, 0.5),
       kpis: [
-        { k: "Output Voltage Vout", v: `${Vout.toFixed(2)} V` },
-        { k: "Load Current Iavg", v: `${Iavg.toFixed(2)} A` },
-        { k: "Ripple ΔIL (pp)", v: `${(dIL*1e3).toFixed(0)} mA` },
-        { k: "Conduction Mode", v: Imin > 0 ? "CCM" : "DCM (Boundary)" }
+        { k: "Output Vout", v: `${Vout.toFixed(2)} V` },
+        { k: "Average Current Iavg", v: `${Iavg.toFixed(2)} A` },
+        { k: "Peak-to-Peak ΔIL", v: `${(dIL*1e3).toFixed(0)} mA` },
+        { k: "Mode", v: Imin > 0 ? "CCM" : "DCM" }
       ]
     };
   }
@@ -574,50 +618,47 @@ function computeSim(id, p) {
     const Av = -RcEff/(re + p.Re);
     const xs = [], y1 = [], y2 = [];
     for (let i=0; i<N; i++) {
-      const tms = (i/(N-1))*2.0;
-      const vi = p.vin*Math.sin(2*Math.PI*1*tms);
+      const tms = (i/(N-1))*2.0, vi = p.vin*Math.sin(2*Math.PI*1*tms);
       xs.push(tms); y1.push(Av*vi); y2.push(vi);
     }
     const maxV = Math.max(Math.abs(Av*p.vin), p.vin)*1.25;
     return {
-      title: "Common-Emitter Midband AC Inversion (1 kHz)", xUnit: "ms", yUnit: "mV",
-      xs, traces: [
-        { name: "vout (mV)", ys: y1, col: "#34d399", lw: 2.3 },
-        { name: "vin (mV)", ys: y2, col: "#f59e0b", lw: 1.8 }
+      title: "Midband AC Inversion (1 kHz)", xUnit: "ms", yUnit: "mV", xs,
+      traces: [
+        { name: "vout", ys: y1, col: c1, lw: 2.0 },
+        { name: "vin", ys: y2, col: c2, lw: 1.5, dash: [4,3] }
       ],
       yMin: -maxV, yMax: maxV,
       kpis: [
-        { k: "Q-Point (Vce, Ic)", v: `${Vce.toFixed(2)}V, ${Ic.toFixed(2)}mA` },
+        { k: "Q-Point (Vce, Ic)", v: `${Vce.toFixed(2)} V, ${Ic.toFixed(2)} mA` },
         { k: "Small-Signal Av", v: `${Av.toFixed(2)} V/V` },
         { k: "Emitter re", v: `${(re*1e3).toFixed(1)} Ω` },
-        { k: "Operating Region", v: Vce > 0.3 ? "Forward Active" : "Saturated" }
+        { k: "Region", v: Vce > 0.3 ? "Forward-Active" : "Saturation" }
       ]
     };
   }
   if (id === "classab") {
     const xs = [], y1 = [], y2 = [];
     for (let i=0; i<N; i++) {
-      const tms = (i/(N-1))*2.0;
-      const vi = p.Vp*Math.sin(2*Math.PI*1*tms);
+      const tms = (i/(N-1))*2.0, vi = p.Vp*Math.sin(2*Math.PI*1*tms);
       const vo = p.bias > 0 ? vi*0.96 : (vi > 0.7 ? vi-0.7 : (vi < -0.7 ? vi+0.7 : 0));
       xs.push(tms); y1.push(vo); y2.push(vi);
     }
-    const PL = (p.Vp*p.Vp)/(2*p.RL);
-    const PD = (2*12*p.Vp)/(Math.PI*p.RL) - PL;
+    const PL = (p.Vp*p.Vp)/(2*p.RL), PD = (2*12*p.Vp)/(Math.PI*p.RL) - PL;
     const eff = PL / (PL + Math.max(PD, 0.01)) * 100;
     return {
-      title: p.bias > 0 ? "Class-AB Push-Pull (Zero-Crossing Clean)" : "Class-B Push-Pull (Crossover Distortion)",
-      xUnit: "ms", yUnit: "V",
-      xs, traces: [
-        { name: "Vout", ys: y1, col: "#38bdf8", lw: 2.3 },
-        { name: "Vin", ys: y2, col: "#f59e0b", lw: 1.4, dash: [4,4] }
+      title: p.bias > 0 ? "Class-AB Output (No Crossover Notch)" : "Class-B Output (Crossover Distortion)",
+      xUnit: "ms", yUnit: "V", xs,
+      traces: [
+        { name: "Vout", ys: y1, col: c1, lw: 2.0 },
+        { name: "Vin", ys: y2, col: c2, lw: 1.3, dash: [4,4] }
       ],
       yMin: -12, yMax: 12,
       kpis: [
         { k: "Load Power PL", v: `${PL.toFixed(2)} W` },
         { k: "Total BJT Heat PD", v: `${Math.max(0,PD).toFixed(2)} W` },
-        { k: "Stage Efficiency η", v: `${eff.toFixed(1)} %` },
-        { k: "Crossover Notch", v: p.bias > 0 ? "Eliminated" : "±0.7 V Deadzone" }
+        { k: "Efficiency η", v: `${eff.toFixed(1)} %` },
+        { k: "Zero Crossing", v: p.bias > 0 ? "Linear (Diode Biased)" : "±0.7 V Deadzone" }
       ]
     };
   }
@@ -628,89 +669,69 @@ function computeSim(id, p) {
       const tms = (i/(N-1))*1.0;
       const aud = p.mod * 12 * Math.sin(2*Math.PI*1*tms);
       const sw = 12 * (Math.sin(2*Math.PI*1*tms)*p.mod > (2/Math.PI)*Math.asin(Math.sin(2*Math.PI*35*tms)) ? 1 : -1);
-      const filt = aud + ripple * Math.sin(2*Math.PI*35*tms);
-      xs.push(tms); y1.push(filt); y2.push(sw);
+      xs.push(tms); y1.push(aud + ripple * Math.sin(2*Math.PI*35*tms)); y2.push(sw);
     }
     return {
-      title: "Class-D PWM Carrier & Demodulated Audio Output", xUnit: "ms", yUnit: "V",
-      xs, traces: [
-        { name: "PWM Vsw", ys: y2, col: "rgba(245,158,11,0.45)", lw: 1.1 },
-        { name: "Filtered Vout", ys: y1, col: "#38bdf8", lw: 2.4 }
+      title: "PWM Switching & LC Demodulated Output", xUnit: "ms", yUnit: "V", xs,
+      traces: [
+        { name: "PWM Vsw", ys: y2, col: muted, lw: 0.9 },
+        { name: "Filtered Vout", ys: y1, col: c1, lw: 2.1 }
       ],
       yMin: -13.5, yMax: 13.5,
       kpis: [
         { k: "Peak Audio Vout", v: `${(p.mod*12).toFixed(1)} Vpk` },
-        { k: "8Ω Output Power", v: `${((p.mod*12)**2/16).toFixed(2)} W` },
-        { k: "Filter Cutoff fc", v: `${p.fc} kHz` },
-        { k: "Carrier Ripple", v: `±${ripple.toFixed(2)} V` }
+        { k: "8 Ω Load Power", v: `${((p.mod*12)**2/16).toFixed(2)} W` },
+        { k: "LC Cutoff fc", v: `${p.fc} kHz` },
+        { k: "Residual Ripple", v: `±${ripple.toFixed(2)} V` }
       ]
     };
   }
   if (id === "lmatch") {
     const Rs = 50, RL = p.RL, f0 = p.f0*1e6, w0 = 2*Math.PI*f0;
-    const Q = Math.sqrt(RL/Rs - 1);
-    const L = (Q*Rs)/w0, C = 1/(w0*(RL/Q));
+    const Q = Math.sqrt(RL/Rs - 1), L = (Q*Rs)/w0, C = 1/(w0*(RL/Q));
     const xs = [], y1 = [], y2 = [];
     const fMin = p.f0*0.2, fMax = p.f0*2.5;
     for (let i=0; i<N; i++) {
-      const fMHz = fMin + (i/(N-1))*(fMax - fMin);
-      const w = 2*Math.PI*fMHz*1e6;
+      const fMHz = fMin + (i/(N-1))*(fMax - fMin), w = 2*Math.PI*fMHz*1e6;
       const denom = 1/(RL*RL) + w*w*C*C;
       const zr = (1/RL)/denom, zi = w*L - (w*C)/denom;
-      const numR = zr - Rs, numI = zi, denR = zr + Rs, denI = zi;
-      const gam = Math.sqrt((numR*numR+numI*numI)/(denR*denR+denI*denI));
-      const s11 = 20*Math.log10(Math.max(gam, 1e-3));
-      const s21 = 10*Math.log10(Math.max(1 - gam*gam, 1e-4));
-      xs.push(fMHz); y1.push(s11); y2.push(s21);
+      const gam = Math.sqrt(((zr-Rs)**2 + zi*zi)/((zr+Rs)**2 + zi*zi));
+      xs.push(fMHz); y1.push(20*Math.log10(Math.max(gam, 1e-3))); y2.push(10*Math.log10(Math.max(1 - gam*gam, 1e-4)));
     }
     return {
-      title: `RF L-Network S11 / S21 (50 Ω → ${p.RL} Ω at ${p.f0} MHz)`, xUnit: "MHz", yUnit: "dB",
-      xs, traces: [
-        { name: "S11 (dB)", ys: y1, col: "#38bdf8", lw: 2.3 },
-        { name: "S21 (dB)", ys: y2, col: "#34d399", lw: 2.0 }
+      title: `S11 & S21 (50 Ω → ${p.RL} Ω at ${p.f0} MHz)`, xUnit: "MHz", yUnit: "dB", xs,
+      traces: [
+        { name: "S11 (dB)", ys: y1, col: c1, lw: 2.0 },
+        { name: "S21 (dB)", ys: y2, col: c3, lw: 1.8 }
       ],
-      yMin: -45, yMax: 2,
+      yMin: -45, yMax: 2, vMarker: p.f0,
       kpis: [
         { k: "Loaded Q", v: Q.toFixed(3) },
-        { k: "Series Inductor L", v: `${(L*1e6).toFixed(2)} µH` },
-        { k: "Shunt Capacitor C", v: `${(C*1e12).toFixed(1)} pF` },
-        { k: "S11 at f0", v: "< −40 dB (Matched)" }
+        { k: "Series L", v: `${(L*1e6).toFixed(2)} µH` },
+        { k: "Shunt C", v: `${(C*1e12).toFixed(1)} pF` },
+        { k: "Return Loss at f0", v: "< −40 dB" }
       ]
     };
   }
-  // Colpitts
   const L = p.L*1e-6, C1 = p.C1*1e-12, C2 = p.C2*1e-12;
-  const Ceq = (C1*C2)/(C1+C2);
-  const f0MHz = 1/(2*Math.PI*Math.sqrt(L*Ceq))/1e6;
-  const xs = [], y1 = [], y2 = [];
-  const fMin = f0MHz*0.65, fMax = f0MHz*1.35;
-  const G1 = 1/1500, G2 = 1/1500, Rl = 2.5;
+  const Ceq = (C1*C2)/(C1+C2), f0MHz = 1/(2*Math.PI*Math.sqrt(L*Ceq))/1e6;
+  const xs = [], y1 = [];
+  const fMin = f0MHz*0.65, fMax = f0MHz*1.35, G1 = 1/1500, G2 = 1/1500, Rl = 2.5;
   for (let i=0; i<N; i++) {
-    const fMHz = fMin + (i/(N-1))*(fMax - fMin);
-    const w = 2*Math.PI*fMHz*1e6;
-    // Y1 = G1 + j w C1, Y2 = G2 + j w C2, ZL = Rl + j w L
-    // D = Y1 + Y2 + ZL * Y1 * Y2
+    const fMHz = fMin + (i/(N-1))*(fMax - fMin), w = 2*Math.PI*fMHz*1e6;
     const y12r = G1*G2 - w*w*C1*C2, y12i = w*(G1*C2 + G2*C1);
-    const dr = (G1+G2) + (Rl*y12r - w*L*y12i);
-    const di = w*(C1+C2) + (Rl*y12i + w*L*y12r);
-    const mag = 1/Math.sqrt(dr*dr + di*di);
-    const magDb = 20*Math.log10(mag/1000);
-    xs.push(fMHz); y1.push(magDb);
-    let ang = -Math.atan2(di, dr)*180/Math.PI;
-    if (ang > -40) ang -= 360;
-    y2.push(ang);
+    const dr = (G1+G2) + (Rl*y12r - w*L*y12i), di = w*(C1+C2) + (Rl*y12i + w*L*y12r);
+    xs.push(fMHz); y1.push(20*Math.log10((1/Math.sqrt(dr*dr + di*di))/1000));
   }
   return {
-    title: `Colpitts π-Tank Resonance (f0 = ${f0MHz.toFixed(2)} MHz)`, xUnit: "MHz", yUnit: "dB",
-    xs, traces: [
-      { name: "|Z21| (dB re 1kΩ)", ys: y1, col: "#38bdf8", lw: 2.3 }
-    ],
+    title: `Colpitts π-Tank |Z21| (f0 = ${f0MHz.toFixed(2)} MHz)`, xUnit: "MHz", yUnit: "dB", xs,
+    traces: [{ name: "|Z21| (dB re 1kΩ)", ys: y1, col: c1, lw: 2.0 }],
     yMin: -32, yMax: 2, vMarker: f0MHz,
     kpis: [
-      { k: "Oscillation Freq f0", v: `${f0MHz.toFixed(2)} MHz` },
+      { k: "Resonance f0", v: `${f0MHz.toFixed(2)} MHz` },
       { k: "Equivalent Ceq", v: `${(Ceq*1e12).toFixed(1)} pF` },
       { k: "Min Gain C2/C1", v: `${(p.C2/p.C1).toFixed(2)} V/V` },
-      { k: "Barkhausen Phase", v: "−180° at f0" }
+      { k: "Tank Phase at f0", v: "−180° (Barkhausen)" }
     ]
   };
 }
@@ -721,16 +742,15 @@ function drawPlot(sim) {
   ctx.clearRect(0, 0, w, h);
   document.getElementById("plotTitle").textContent = sim.title;
 
-  const pad = { l: 48, r: 16, t: 20, b: 32 };
+  const grid = cssVar("--grid"), muted = cssVar("--muted"), ink = cssVar("--ink"), c2 = cssVar("--trace2");
+  const pad = { l: 46, r: 14, t: 18, b: 30 };
   const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
-  const xMin = sim.xs[0], xMax = sim.xs[sim.xs.length-1];
-  const yMin = sim.yMin, yMax = sim.yMax;
+  const xMin = sim.xs[0], xMax = sim.xs[sim.xs.length-1], yMin = sim.yMin, yMax = sim.yMax;
   const mapX = x => pad.l + ((x - xMin)/(xMax - xMin))*pw;
   const mapY = y => pad.t + ph - ((y - yMin)/(yMax - yMin))*ph;
 
-  // Grid + numeric axis ticks
-  ctx.strokeStyle = "#1e2c45"; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
-  ctx.fillStyle = "#94a3b8"; ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.strokeStyle = grid; ctx.lineWidth = 0.8;
+  ctx.fillStyle = muted; ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
   for (let i=0; i<=4; i++) {
     const yv = yMin + (i/4)*(yMax - yMin), py = mapY(yv);
     ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l+pw, py); ctx.stroke();
@@ -741,25 +761,22 @@ function drawPlot(sim) {
     const xv = xMin + (i/5)*(xMax - xMin), px = mapX(xv);
     ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t+ph); ctx.stroke();
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillText(`${xv.toFixed(xMax<5?1:0)} ${i===5?sim.xUnit:""}`, px, pad.t+ph+6);
+    ctx.fillText(`${xv.toFixed(xMax<5?1:0)}${i===5?" "+sim.xUnit:""}`, px, pad.t+ph+6);
   }
-  ctx.setLineDash([]);
 
-  // Axes frame
-  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.1;
-  ctx.strokeRect(pad.l, pad.t, pw, ph);
+  // Academic L-shaped axes (left + bottom)
+  ctx.strokeStyle = muted; ctx.lineWidth = 1.0;
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t+ph); ctx.lineTo(pad.l+pw, pad.t+ph); ctx.stroke();
 
-  // Optional vertical resonance marker
   if (sim.vMarker !== undefined) {
     const mx = mapX(sim.vMarker);
-    ctx.strokeStyle = "#f43f5e"; ctx.setLineDash([4,4]); ctx.lineWidth = 1.2;
+    ctx.strokeStyle = c2; ctx.setLineDash([4,3]); ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.moveTo(mx, pad.t); ctx.lineTo(mx, pad.t+ph); ctx.stroke();
     ctx.setLineDash([]);
   }
 
-  // Traces
   sim.traces.forEach(tr => {
-    ctx.strokeStyle = tr.col; ctx.lineWidth = tr.lw || 2;
+    ctx.strokeStyle = tr.col; ctx.lineWidth = tr.lw || 1.8;
     if (tr.dash) ctx.setLineDash(tr.dash);
     ctx.beginPath();
     sim.xs.forEach((x, idx) => {
@@ -769,43 +786,42 @@ function drawPlot(sim) {
     ctx.stroke(); ctx.setLineDash([]);
   });
 
-  // Legend
+  // Compact legend
   let lx = pad.l + 10;
   sim.traces.forEach(tr => {
-    ctx.fillStyle = tr.col; ctx.fillRect(lx, pad.t+7, 12, 3);
-    ctx.fillStyle = "#e6eef8"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-    ctx.fillText(tr.name, lx+16, pad.t+9);
-    lx += ctx.measureText(tr.name).width + 32;
+    ctx.fillStyle = tr.col; ctx.fillRect(lx, pad.t+6, 12, 2.5);
+    ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(tr.name, lx+16, pad.t+8);
+    lx += ctx.measureText(tr.name).width + 28;
   });
 
-  // Interactive hover crosshair
   if (hoverNormX !== null && hoverNormX >= 0 && hoverNormX <= 1) {
     const idx = Math.round(hoverNormX * (sim.xs.length - 1));
     const xv = sim.xs[idx], px = mapX(xv);
-    ctx.strokeStyle = "rgba(226,232,240,0.55)"; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+    ctx.strokeStyle = muted; ctx.lineWidth = 0.9; ctx.setLineDash([3,3]);
     ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t+ph); ctx.stroke();
     ctx.setLineDash([]);
     const parts = [`x=${xv.toFixed(2)} ${sim.xUnit}`];
     sim.traces.forEach(tr => {
       const yv = tr.ys[idx], py = Math.max(pad.t, Math.min(pad.t+ph, mapY(yv)));
-      ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI*2); ctx.fill();
       parts.push(`${tr.name.split(" ")[0]}=${yv.toFixed(2)} ${sim.yUnit}`);
     });
     document.getElementById("hoverReadout").textContent = parts.join("  |  ");
   } else {
-    document.getElementById("hoverReadout").textContent = "Hover plot for live cursor";
+    document.getElementById("hoverReadout").textContent = "Move cursor over plot";
   }
 }
 
 function renderAll() {
   const c = CIRCUITS.find(x => x.id === activeId);
   const p = state[activeId];
-  document.getElementById("schTitle").textContent = `IEEE Schematic — ${c.name}`;
+  document.getElementById("schTitle").textContent = `Schematic — ${c.name}`;
   drawSchematic(activeId, p);
   const sim = computeSim(activeId, p);
   drawPlot(sim);
-  document.getElementById("kpis").innerHTML = sim.kpis.map(k =>
-    `<div class="kpi"><div class="k">${k.k}</div><div class="v">${k.v}</div></div>`
+  document.getElementById("metrics").innerHTML = sim.kpis.map(k =>
+    `<div class="metric"><div class="k">${k.k}</div><div class="v">${k.v}</div></div>`
   ).join("");
 }
 
@@ -838,25 +854,27 @@ function renderTabs() {
     btn.addEventListener("click", () => {
       activeId = btn.dataset.id;
       hoverNormX = null;
-      renderTabs();
-      renderControls();
-      renderAll();
+      renderTabs(); renderControls(); renderAll();
     });
   });
 }
 
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+  renderAll();
+});
+
 const plotEl = document.getElementById("plotCanvas");
 plotEl.addEventListener("mousemove", e => {
   const r = plotEl.getBoundingClientRect();
-  const x = e.clientX - r.left;
-  hoverNormX = (x - 48) / (r.width - 64);
+  hoverNormX = (e.clientX - r.left - 46) / (r.width - 60);
   if (hoverNormX < 0 || hoverNormX > 1) hoverNormX = null;
   if (lastPlotData) drawPlot(lastPlotData);
 });
-plotEl.addEventListener("mouseleave", () => {
-  hoverNormX = null;
-  if (lastPlotData) drawPlot(lastPlotData);
-});
+plotEl.addEventListener("mouseleave", () => { hoverNormX = null; if (lastPlotData) drawPlot(lastPlotData); });
 
 window.addEventListener("resize", renderAll);
 initState();
