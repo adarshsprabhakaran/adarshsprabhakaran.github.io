@@ -97,67 +97,67 @@
 const CIRCUITS = {
   rc: {
     name: "RC Low-Pass",
-    schTitle: "RC Low-Pass Filter â€” Animated Current & Capacitor Charging",
+    schTitle: "RC Low-Pass Filter — Animated Current & Capacitor Charging",
     scopeTitle: "Step Response (Blue) & Bode Magnitude dB (Amber)",
     params: [
-      { id: "R", label: "Resistance R", min: 100, max: 10000, step: 100, val: 1000, unit: "Î©" },
+      { id: "R", label: "Resistance R", min: 100, max: 10000, step: 100, val: 1000, unit: "Ω" },
       { id: "C", label: "Capacitance C", min: 10, max: 1000, step: 10, val: 100, unit: "nF" },
       { id: "Vin", label: "Step Input Vin", min: 1, max: 15, step: 0.5, val: 5, unit: "V" }
     ]
   },
   opamp: {
     name: "Inverting Op-Amp",
-    schTitle: "Inverting Op-Amp â€” Virtual Ground & Feedback Current",
+    schTitle: "Inverting Op-Amp — Virtual Ground & Feedback Current",
     scopeTitle: "Vin (Amber) vs. Vout (Blue) with +/-Vrail Clipping",
     params: [
-      { id: "Rin", label: "Input Rin", min: 0.5, max: 10, step: 0.5, val: 1, unit: "kÎ©" },
-      { id: "Rf", label: "Feedback Rf", min: 1, max: 50, step: 1, val: 10, unit: "kÎ©" },
+      { id: "Rin", label: "Input Rin", min: 0.5, max: 10, step: 0.5, val: 1, unit: "kΩ" },
+      { id: "Rf", label: "Feedback Rf", min: 1, max: 50, step: 1, val: 10, unit: "kΩ" },
       { id: "Vin", label: "Vin Peak", min: 0.1, max: 2.0, step: 0.1, val: 0.5, unit: "V" },
-      { id: "Vrail", label: "Supply Rails Â±", min: 5, max: 15, step: 1, val: 12, unit: "V" }
+      { id: "Vrail", label: "Supply Rails ±", min: 5, max: 15, step: 1, val: 12, unit: "V" }
     ]
   },
   buck: {
     name: "Buck Converter",
-    schTitle: "Step-Down Buck DC-DC Converter â€” Switch Node & Inductor Current",
+    schTitle: "Step-Down Buck DC-DC Converter — Switch Node & Inductor Current",
     scopeTitle: "Inductor Current iL (Blue) & Output Ripple Vout (Amber)",
     params: [
       { id: "Vin", label: "Input Vin", min: 6, max: 24, step: 1, val: 12, unit: "V" },
       { id: "D", label: "Duty Cycle D", min: 10, max: 85, step: 1, val: 42, unit: "%" },
-      { id: "L", label: "Inductor L", min: 22, max: 330, step: 11, val: 100, unit: "ÂµH" },
-      { id: "Rload", label: "Load R", min: 2, max: 30, step: 1, val: 5, unit: "Î©" }
+      { id: "L", label: "Inductor L", min: 22, max: 330, step: 11, val: 100, unit: "µH" },
+      { id: "Rload", label: "Load R", min: 2, max: 30, step: 1, val: 5, unit: "Ω" }
     ]
   },
   bjt: {
     name: "Common-Emitter BJT",
-    schTitle: "2N3904 Common-Emitter Amplifier â€” Live Q-Point & Bias",
+    schTitle: "2N3904 Common-Emitter Amplifier — Live Q-Point & Bias",
     scopeTitle: "DC Load Line + Q-Point (Blue) & Output Swing (Amber)",
     params: [
       { id: "Vcc", label: "Supply Vcc", min: 5, max: 15, step: 1, val: 9, unit: "V" },
-      { id: "Rc", label: "Collector Rc", min: 1.0, max: 6.8, step: 0.1, val: 3.3, unit: "kÎ©" },
-      { id: "Re", label: "Emitter Re", min: 0.2, max: 2.2, step: 0.1, val: 1.0, unit: "kÎ©" },
-      { id: "beta", label: "BJT Gain Î²", min: 50, max: 250, step: 10, val: 100, unit: "" }
+      { id: "Rc", label: "Collector Rc", min: 1.0, max: 6.8, step: 0.1, val: 3.3, unit: "kΩ" },
+      { id: "Re", label: "Emitter Re", min: 0.2, max: 2.2, step: 0.1, val: 1.0, unit: "kΩ" },
+      { id: "beta", label: "BJT Gain β", min: 50, max: 250, step: 10, val: 100, unit: "" }
     ]
   },
   classab: {
     name: "Class-AB Audio",
-    schTitle: "Complementary Push-Pull Output â€” Diode Bias vs. Class-B Dead Zone",
+    schTitle: "Complementary Push-Pull Output — Diode Bias vs. Class-B Dead Zone",
     scopeTitle: "Class-AB Clean Output (Blue) vs. Class-B Crossover Notch (Amber)",
     params: [
       { id: "Vin", label: "Audio Peak Vin", min: 1, max: 10, step: 0.5, val: 5, unit: "V" },
-      { id: "Vcc", label: "Rails Â±Vcc", min: 6, max: 20, step: 1, val: 12, unit: "V" },
-      { id: "RL", label: "Speaker RL", min: 4, max: 16, step: 4, val: 8, unit: "Î©" },
+      { id: "Vcc", label: "Rails ±Vcc", min: 6, max: 20, step: 1, val: 12, unit: "V" },
+      { id: "RL", label: "Speaker RL", min: 4, max: 16, step: 4, val: 8, unit: "Ω" },
       { id: "bias", label: "Diode Bias (0=B, 1=AB)", min: 0, max: 1, step: 1, val: 1, unit: "" }
     ]
   },
   classd: {
     name: "Class-D PWM",
-    schTitle: "Class-D Amplifier â€” Triangle PWM Half-Bridge & Butterworth LC",
+    schTitle: "Class-D Amplifier — Triangle PWM Half-Bridge & Butterworth LC",
     scopeTitle: "PWM Switch Node (Amber) & Demodulated Audio Vout (Blue)",
     params: [
       { id: "M", label: "Modulation Index", min: 0.2, max: 0.95, step: 0.05, val: 0.8, unit: "" },
-      { id: "Vcc", label: "Supply Â±Vcc", min: 5, max: 24, step: 1, val: 12, unit: "V" },
+      { id: "Vcc", label: "Supply ±Vcc", min: 5, max: 24, step: 1, val: 12, unit: "V" },
       { id: "fc", label: "LC Filter fc", min: 15, max: 60, step: 5, val: 30, unit: "kHz" },
-      { id: "RL", label: "Speaker RL", min: 4, max: 16, step: 4, val: 8, unit: "Î©" }
+      { id: "RL", label: "Speaker RL", min: 4, max: 16, step: 4, val: 8, unit: "Ω" }
     ]
   },
   lmatch: {
@@ -165,17 +165,17 @@ const CIRCUITS = {
     schTitle: "RF L-Network Impedance Match (Series L, Shunt C)",
     scopeTitle: "Return Loss S11 dB (Blue) & Transmission S21 dB (Amber)",
     params: [
-      { id: "RL", label: "Load RL", min: 75, max: 400, step: 25, val: 200, unit: "Î©" },
+      { id: "RL", label: "Load RL", min: 75, max: 400, step: 25, val: 200, unit: "Ω" },
       { id: "f0", label: "Target Freq f0", min: 5, max: 50, step: 5, val: 10, unit: "MHz" },
       { id: "tune", label: "L/C Detune", min: -25, max: 25, step: 1, val: 0, unit: "%" }
     ]
   },
   colpitts: {
     name: "Colpitts Osc",
-    schTitle: "Colpitts LC Oscillator â€” BJT + Capacitive Pi-Tank",
-    scopeTitle: "Tank Feedback |Î²(jf)| dB (Blue) & Phase deg (Amber)",
+    schTitle: "Colpitts LC Oscillator — BJT + Capacitive Pi-Tank",
+    scopeTitle: "Tank Feedback |β(jf)| dB (Blue) & Phase deg (Amber)",
     params: [
-      { id: "L", label: "Inductor L", min: 0.5, max: 10, step: 0.1, val: 2.2, unit: "ÂµH" },
+      { id: "L", label: "Inductor L", min: 0.5, max: 10, step: 0.1, val: 2.2, unit: "µH" },
       { id: "C1", label: "Capacitor C1", min: 50, max: 500, step: 10, val: 220, unit: "pF" },
       { id: "C2", label: "Capacitor C2", min: 50, max: 500, step: 10, val: 220, unit: "pF" }
     ]
@@ -354,7 +354,7 @@ function drawAll() {
     const R = state.R, C = state.C * 1e-9, Vin = state.Vin;
     const tau = R * C, fc = 1 / (2 * Math.PI * tau);
     // Schematic
-    wire(sctx, 90, 90, 210, 90); resistor(sctx, 240, 90, true, `${R}Î©`);
+    wire(sctx, 90, 90, 210, 90); resistor(sctx, 240, 90, true, `${R}Ω`);
     wire(sctx, 270, 90, 390, 90); wire(sctx, 390, 90, 480, 90, false);
     wire(sctx, 390, 90, 390, 155); capacitor(sctx, 390, 165, false, `${state.C}nF`);
     wire(sctx, 390, 175, 390, 235); gnd(sctx, 390, 235);
@@ -364,7 +364,7 @@ function drawAll() {
     sctx.fillText(`Vout (fc = ${fc.toFixed(0)} Hz)`, 400, 78);
 
     // Scope: Step + Bode
-    plotGrid(octx, ow, oh, "Time (0..5Ï„) / Freq", "V / dB");
+    plotGrid(octx, ow, oh, "Time (0..5τ) / Freq", "V / dB");
     const N = 160, xs = [...Array(N).keys()];
     const vStep = xs.map(i => Vin * (1 - Math.exp(-(i / N) * 5)));
     const bode = xs.map(i => {
@@ -373,22 +373,22 @@ function drawAll() {
     });
     drawTrace(octx, xs, vStep, 0, Vin * 1.1, getCss("--accent"), ow, oh);
     drawTrace(octx, xs, bode, -40, 5, getCss("--accent2"), ow, oh);
-    setMetrics([["Time Constant Ï„", `${(tau*1e6).toFixed(1)} Âµs`], ["Cutoff fc (-3 dB)", `${fc.toFixed(1)} Hz`], ["Vc at 1Ï„ (63.2%)", `${(0.632*Vin).toFixed(2)} V`], ["5Ï„ Settling", `${(5*tau*1e6).toFixed(0)} Âµs`]]);
+    setMetrics([["Time Constant τ", `${(tau*1e6).toFixed(1)} µs`], ["Cutoff fc (-3 dB)", `${fc.toFixed(1)} Hz`], ["Vc at 1τ (63.2%)", `${(0.632*Vin).toFixed(2)} V`], ["5τ Settling", `${(5*tau*1e6).toFixed(0)} µs`]]);
   }
   else if (current === "opamp") {
     const Rin = state.Rin, Rf = state.Rf, Vin = state.Vin, Vrail = state.Vrail;
     const Av = -Rf / Rin;
-    wire(sctx, 70, 160, 150, 160); resistor(sctx, 180, 160, true, `${Rin}kÎ©`);
+    wire(sctx, 70, 160, 150, 160); resistor(sctx, 180, 160, true, `${Rin}kΩ`);
     wire(sctx, 210, 160, 270, 160);
     // Feedback path
     wire(sctx, 245, 160, 245, 75); wire(sctx, 245, 75, 305, 75);
-    resistor(sctx, 335, 75, true, `${Rf}kÎ©`);
+    resistor(sctx, 335, 75, true, `${Rf}kΩ`);
     wire(sctx, 365, 75, 435, 75); wire(sctx, 435, 75, 435, 180);
     // Op-amp triangle
     sctx.strokeStyle = getCss("--text"); sctx.lineWidth = 2.5;
     sctx.beginPath(); sctx.moveTo(270, 130); sctx.lineTo(270, 230); sctx.lineTo(390, 180); sctx.closePath(); sctx.stroke();
     sctx.fillStyle = getCss("--text"); sctx.font = "bold 16px monospace";
-    sctx.fillText("âˆ’", 280, 165); sctx.fillText("+", 280, 208);
+    sctx.fillText("−", 280, 165); sctx.fillText("+", 280, 208);
     wire(sctx, 270, 202, 230, 202, false); gnd(sctx, 230, 202);
     wire(sctx, 390, 180, 495, 180);
     sctx.fillStyle = getCss("--good"); sctx.font = "bold 12px monospace";
@@ -402,7 +402,7 @@ function drawAll() {
     drawTrace(octx, xs, vinW, -Vrail, Vrail, getCss("--accent2"), ow, oh);
     drawTrace(octx, xs, voutW, -Vrail, Vrail, getCss("--accent"), ow, oh);
     const clip = Math.abs(Av * Vin) > (Vrail - 1.5) ? "CLIPPING" : "Linear";
-    setMetrics([["Voltage Gain Av", `${Av.toFixed(2)} V/V`], ["Input Impedance", `${Rin.toFixed(1)} kÎ©`], ["Peak Vout", `${Math.min(Vrail-1.5, Math.abs(Av*Vin)).toFixed(2)} V`], ["Status", clip]]);
+    setMetrics([["Voltage Gain Av", `${Av.toFixed(2)} V/V`], ["Input Impedance", `${Rin.toFixed(1)} kΩ`], ["Peak Vout", `${Math.min(Vrail-1.5, Math.abs(Av*Vin)).toFixed(2)} V`], ["Status", clip]]);
   }
   else if (current === "buck") {
     const Vin = state.Vin, D = state.D / 100, L = state.L * 1e-6, R = state.Rload, fsw = 100e3;
@@ -413,16 +413,16 @@ function drawAll() {
     wire(sctx, 102, 100, 165, 100);
     boxNode(sctx, 165, 78, 72, 46, "MOSFET", `D=${state.D}%`);
     wire(sctx, 237, 100, 315, 100);
-    inductor(sctx, 345, 100, `${state.L}ÂµH`);
+    inductor(sctx, 345, 100, `${state.L}µH`);
     wire(sctx, 375, 100, 465, 100);
     wire(sctx, 265, 100, 265, 220, false); gnd(sctx, 265, 220);
     sctx.fillStyle = getCss("--accent2"); sctx.font = "bold 11px monospace"; sctx.fillText("Diode D1", 272, 170);
-    wire(sctx, 415, 100, 415, 155, false); capacitor(sctx, 415, 165, false, "100ÂµF"); wire(sctx, 415, 175, 415, 220, false); gnd(sctx, 415, 220);
-    wire(sctx, 465, 100, 465, 130); resistor(sctx, 465, 160, false, `${R}Î©`); wire(sctx, 465, 190, 465, 220); gnd(sctx, 465, 220);
+    wire(sctx, 415, 100, 415, 155, false); capacitor(sctx, 415, 165, false, "100µF"); wire(sctx, 415, 175, 415, 220, false); gnd(sctx, 415, 220);
+    wire(sctx, 465, 100, 465, 130); resistor(sctx, 465, 160, false, `${R}Ω`); wire(sctx, 465, 190, 465, 220); gnd(sctx, 465, 220);
     sctx.fillStyle = getCss("--good"); sctx.font = "bold 13px monospace";
     sctx.fillText(`Vout = ${Vout.toFixed(2)} V`, 415, 78);
 
-    plotGrid(octx, ow, oh, "4 PWM Cycles (40 Âµs)", "iL (A) / Vout");
+    plotGrid(octx, ow, oh, "4 PWM Cycles (40 µs)", "iL (A) / Vout");
     const N = 240, xs = [...Array(N).keys()];
     const iL = xs.map(i => {
       const cyc = (i / (N / 4)) % 1;
@@ -433,7 +433,7 @@ function drawAll() {
     const vWave = xs.map(i => Vout + 0.5 * dV * Math.sin(2 * Math.PI * 4 * i / N));
     drawTrace(octx, xs, iL, 0, Math.max(0.5, (Iout + dIL) * 1.3), getCss("--accent"), ow, oh);
     drawTrace(octx, xs, vWave, 0, Vin, getCss("--accent2"), ow, oh);
-    setMetrics([["Vout (Ideal)", `${Vout.toFixed(2)} V`], ["Load Current", `${Iout.toFixed(2)} A`], ["Ripple Î”iL", `${(dIL*1e3).toFixed(0)} mA`], ["Mode", mode]]);
+    setMetrics([["Vout (Ideal)", `${Vout.toFixed(2)} V`], ["Load Current", `${Iout.toFixed(2)} A`], ["Ripple ΔiL", `${(dIL*1e3).toFixed(0)} mA`], ["Mode", mode]]);
   }
   else if (current === "bjt") {
     const Vcc = state.Vcc, Rc = state.Rc * 1e3, Re = state.Re * 1e3, beta = state.beta;
@@ -448,7 +448,7 @@ function drawAll() {
     wire(sctx, 160, 52, 160, 90, false); resistor(sctx, 160, 120, false, "47k");
     wire(sctx, 160, 150, 160, 190, false); resistor(sctx, 160, 220, false, "10k"); wire(sctx, 160, 250, 160, 265, false); gnd(sctx, 160, 265);
     wire(sctx, 320, 52, 320, 80); resistor(sctx, 320, 110, false, `${state.Rc}k`); wire(sctx, 320, 140, 320, 160);
-    boxNode(sctx, 275, 155, 92, 46, "2N3904", `Î²=${beta}`);
+    boxNode(sctx, 275, 155, 92, 46, "2N3904", `β=${beta}`);
     wire(sctx, 160, 175, 275, 175);
     wire(sctx, 320, 201, 320, 215); resistor(sctx, 320, 240, false, `${state.Re}k`); wire(sctx, 320, 265, 320, 272, false); gnd(sctx, 320, 272);
     sctx.fillStyle = getCss("--good"); sctx.font = "bold 12px monospace";
@@ -463,16 +463,16 @@ function drawAll() {
     const qx = 42 + (Vce / Vcc) * (ow - 56);
     const qy = (oh - 25) - ((Ic * 1e3) / (icMax * 1.15)) * (oh - 38);
     octx.fillStyle = getCss("--accent2"); octx.beginPath(); octx.arc(qx, qy, 6, 0, Math.PI * 2); octx.fill();
-    setMetrics([["Collector Ic", `${(Ic*1e3).toFixed(2)} mA`], ["Vce (Q-Point)", `${Vce.toFixed(2)} V`], ["Midband Gain Av", `${Av.toFixed(2)} V/V`], ["Small-Signal re", `${re.toFixed(1)} Î©`]]);
+    setMetrics([["Collector Ic", `${(Ic*1e3).toFixed(2)} mA`], ["Vce (Q-Point)", `${Vce.toFixed(2)} V`], ["Midband Gain Av", `${Av.toFixed(2)} V/V`], ["Small-Signal re", `${re.toFixed(1)} Ω`]]);
   }
   else if (current === "classab") {
     const Vin = state.Vin, Vcc = state.Vcc, RL = state.RL, isAB = state.bias === 1;
     boxNode(sctx, 180, 35, 100, 44, "Q1 (NPN)", `+${Vcc} V Rail`);
-    boxNode(sctx, 180, 200, 100, 44, "Q2 (PNP)", `âˆ’${Vcc} V Rail`);
+    boxNode(sctx, 180, 200, 100, 44, "Q2 (PNP)", `−${Vcc} V Rail`);
     boxNode(sctx, 60, 118, 95, 44, isAB ? "D1+D2 Bias" : "No Bias", isAB ? "Class AB" : "Class B");
     wire(sctx, 155, 140, 180, 60); wire(sctx, 155, 140, 180, 220);
     wire(sctx, 280, 57, 340, 140); wire(sctx, 280, 222, 340, 140);
-    wire(sctx, 340, 140, 420, 140); resistor(sctx, 420, 180, false, `${RL}Î©`); gnd(sctx, 420, 215);
+    wire(sctx, 340, 140, 420, 140); resistor(sctx, 420, 180, false, `${RL}Ω`); gnd(sctx, 420, 215);
 
     plotGrid(octx, ow, oh, "Time (2 cycles)", "Vout (V)");
     const N = 220, xs = [...Array(N).keys()];
@@ -492,11 +492,11 @@ function drawAll() {
     const L = Math.SQRT2 * RL / (2 * Math.PI * fc), C = 1 / (2 * Math.PI * fc * Math.SQRT2 * RL);
     boxNode(sctx, 30, 110, 105, 55, "PWM Modulator", "1 kHz vs 100 kHz");
     wire(sctx, 135, 137, 175, 137);
-    boxNode(sctx, 175, 110, 95, 55, "Half-Bridge", `Â±${Vcc} V Switch`);
-    wire(sctx, 270, 137, 325, 137); inductor(sctx, 355, 137, `${(L*1e6).toFixed(0)}ÂµH`);
+    boxNode(sctx, 175, 110, 95, 55, "Half-Bridge", `±${Vcc} V Switch`);
+    wire(sctx, 270, 137, 325, 137); inductor(sctx, 355, 137, `${(L*1e6).toFixed(0)}µH`);
     wire(sctx, 385, 137, 470, 137);
     wire(sctx, 420, 137, 420, 180, false); capacitor(sctx, 420, 190, false, `${(C*1e9).toFixed(0)}nF`); wire(sctx, 420, 200, 420, 235, false); gnd(sctx, 420, 235);
-    wire(sctx, 470, 137, 470, 165); resistor(sctx, 470, 195, false, `${RL}Î©`); gnd(sctx, 470, 228);
+    wire(sctx, 470, 137, 470, 165); resistor(sctx, 470, 195, false, `${RL}Ω`); gnd(sctx, 470, 228);
 
     plotGrid(octx, ow, oh, "1 Audio Cycle", "PWM & Vout");
     const N = 320, xs = [...Array(N).keys()];
@@ -508,17 +508,17 @@ function drawAll() {
     const out = xs.map(i => M * Vcc * Math.sin(2 * Math.PI * i / N));
     drawTrace(octx, xs, pwm, -Vcc * 1.2, Vcc * 1.2, getCss("--accent2"), ow, oh);
     drawTrace(octx, xs, out, -Vcc * 1.2, Vcc * 1.2, getCss("--accent"), ow, oh);
-    setMetrics([["Filter L", `${(L*1e6).toFixed(1)} ÂµH`], ["Filter C", `${(C*1e9).toFixed(0)} nF`], ["Peak Output", `${(M*Vcc).toFixed(2)} V`], ["Load Power", `${((M*Vcc)**2/(2*RL)).toFixed(2)} W`]]);
+    setMetrics([["Filter L", `${(L*1e6).toFixed(1)} µH`], ["Filter C", `${(C*1e9).toFixed(0)} nF`], ["Peak Output", `${(M*Vcc).toFixed(2)} V`], ["Load Power", `${((M*Vcc)**2/(2*RL)).toFixed(2)} W`]]);
   }
   else if (current === "lmatch") {
     const Rs = 50, RL = state.RL, f0 = state.f0 * 1e6, tune = 1 + state.tune / 100;
     const w0 = 2 * Math.PI * f0, Q = Math.sqrt(RL / Rs - 1);
     const L = ((Q * Rs) / w0) * tune, C = (1 / (w0 * (RL / Q))) * tune;
-    boxNode(sctx, 35, 105, 85, 55, "RF Source", `50 Î© @ ${state.f0}MHz`);
-    wire(sctx, 120, 132, 215, 132); inductor(sctx, 245, 132, `${(L*1e6).toFixed(2)}ÂµH`);
+    boxNode(sctx, 35, 105, 85, 55, "RF Source", `50 Ω @ ${state.f0}MHz`);
+    wire(sctx, 120, 132, 215, 132); inductor(sctx, 245, 132, `${(L*1e6).toFixed(2)}µH`);
     wire(sctx, 275, 132, 420, 132);
     wire(sctx, 350, 132, 350, 175, false); capacitor(sctx, 350, 185, false, `${(C*1e12).toFixed(1)}pF`); wire(sctx, 350, 195, 350, 235, false); gnd(sctx, 350, 235);
-    wire(sctx, 420, 132, 420, 160); resistor(sctx, 420, 190, false, `${RL}Î©`); gnd(sctx, 420, 225);
+    wire(sctx, 420, 132, 420, 160); resistor(sctx, 420, 190, false, `${RL}Ω`); gnd(sctx, 420, 225);
 
     plotGrid(octx, ow, oh, "Freq (0.2f0 .. 3f0)", "S11 / S21 (dB)");
     const N = 220, xs = [...Array(N).keys()];
@@ -538,7 +538,7 @@ function drawAll() {
     });
     drawTrace(octx, xs, s11, -45, 2, getCss("--accent"), ow, oh);
     drawTrace(octx, xs, s21, -20, 2, getCss("--accent2"), ow, oh);
-    setMetrics([["Loaded Q", Q.toFixed(3)], ["Series L", `${(L*1e6).toFixed(2)} ÂµH`], ["Shunt C", `${(C*1e12).toFixed(1)} pF`], ["S11 @ f0", `${s11AtF0.toFixed(1)} dB`]]);
+    setMetrics([["Loaded Q", Q.toFixed(3)], ["Series L", `${(L*1e6).toFixed(2)} µH`], ["Shunt C", `${(C*1e12).toFixed(1)} pF`], ["S11 @ f0", `${s11AtF0.toFixed(1)} dB`]]);
   }
   else if (current === "colpitts") {
     const L = state.L * 1e-6, C1 = state.C1 * 1e-12, C2 = state.C2 * 1e-12;
@@ -546,11 +546,11 @@ function drawAll() {
     boxNode(sctx, 195, 40, 125, 48, "BJT Gain Stage", "Common-Emitter");
     wire(sctx, 320, 64, 410, 64); wire(sctx, 410, 64, 410, 150);
     wire(sctx, 110, 64, 195, 64); wire(sctx, 110, 150, 110, 64);
-    wire(sctx, 110, 150, 225, 150); inductor(sctx, 255, 150, `${state.L}ÂµH`); wire(sctx, 285, 150, 410, 150);
+    wire(sctx, 110, 150, 225, 150); inductor(sctx, 255, 150, `${state.L}µH`); wire(sctx, 285, 150, 410, 150);
     wire(sctx, 160, 150, 160, 195, false); capacitor(sctx, 160, 205, false, `C2:${state.C2}p`); wire(sctx, 160, 215, 160, 250, false); gnd(sctx, 160, 250);
     wire(sctx, 360, 150, 360, 195, false); capacitor(sctx, 360, 205, false, `C1:${state.C1}p`); wire(sctx, 360, 215, 360, 250, false); gnd(sctx, 360, 250);
 
-    plotGrid(octx, ow, oh, "Freq (0.5f0 .. 1.5f0)", "|Î²| dB / Phase");
+    plotGrid(octx, ow, oh, "Freq (0.5f0 .. 1.5f0)", "|β| dB / Phase");
     const N = 220, xs = [...Array(N).keys()];
     const mag = [], ph = [];
     xs.forEach(i => {
@@ -565,7 +565,7 @@ function drawAll() {
     });
     drawTrace(octx, xs, mag, -30, 25, getCss("--accent"), ow, oh);
     drawTrace(octx, xs, ph, -190, 10, getCss("--accent2"), ow, oh);
-    setMetrics([["Resonant f0", `${(f0/1e6).toFixed(2)} MHz`], ["Tank Ceq", `${(Ceq*1e12).toFixed(1)} pF`], ["Min Gain C1/C2", (C1/C2).toFixed(2)], ["Feedback Î²", (C2/C1).toFixed(2)]]);
+    setMetrics([["Resonant f0", `${(f0/1e6).toFixed(2)} MHz`], ["Tank Ceq", `${(Ceq*1e12).toFixed(1)} pF`], ["Min Gain C1/C2", (C1/C2).toFixed(2)], ["Feedback β", (C2/C1).toFixed(2)]]);
   }
 }
 
