@@ -19,7 +19,7 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -122,7 +122,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -227,7 +227,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -335,7 +335,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -452,7 +452,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -562,7 +562,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -666,7 +666,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -770,7 +770,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -875,3 +875,134 @@ plt.tight_layout(); plt.show()
    *Answer:* They appear in parallel with C<sub>1</sub> and C<sub>2</sub>, increasing C<sub>eq</sub> and pulling the actual oscillation frequency **slightly lower** than the ideal f<sub>0</sub>.
 5. **Amplitude Limiting Mechanism:** If a Colpitts oscillator starts with loop gain |A<sub>v</sub> β| = 2 > 1, why doesn't the output voltage grow to infinity?  
    *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance G<sub>m</sub> until |A<sub>v</sub> β| = 1 in steady state.
+
+## 9. Sallen-Key 2nd-Order Low-Pass Filter
+
+### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+### Theory
+
+The **Sallen-Key** unity-gain topology implements a 2nd-order active low-pass filter with a single op-amp buffer and a **−40 dB/decade** roll-off above f<sub>0</sub>. With equal resistors R<sub>1</sub> = R<sub>2</sub> = R:
+
+$$
+\begin{aligned}
+f_0 &= \frac{1}{2\pi R\sqrt{C_1 C_2}} \\
+Q &= \frac{1}{2}\sqrt{\frac{C_1}{C_2}}
+\end{aligned}
+$$
+
+Setting C<sub>1</sub> = 2 C<sub>2</sub> gives Q = 0.707 (**Butterworth** maximally flat magnitude response).
+
+### LTspice Netlist (`.cir`)
+
+```spice
+* Sallen-Key 2nd-Order Butterworth Low-Pass Filter
+V1 in 0 AC 1
+R1 in n1 10k
+R2 n1 n2 10k
+C1 n1 out 22n
+C2 n2 0 11n
+X1 n2 out out opamp
+.ac dec 100 100 100k
+.end
+```
+
+### Practice Problem
+
+1. For R = 10 kΩ, C<sub>1</sub> = 22 nF, C<sub>2</sub> = 11 nF, find f<sub>0</sub> and Q.
+   *Answer:* f<sub>0</sub> = 1 / (2π × 10<sup>4</sup> × √(22×11)×10<sup>−9</sup>) ≈ **1.02 kHz**, Q = 0.5√2 ≈ **0.707** (Butterworth).
+
+
+## 10. Wien-Bridge Sine Oscillator
+
+### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+### Theory
+
+A **Wien-bridge oscillator** pairs a frequency-selective RC lead-lag network on the non-inverting input with a non-inverting op-amp amplifier on the inverting input. At resonance, the bridge has **0° phase shift** and attenuation β = 1/3:
+
+$$
+\begin{aligned}
+f_0 &= \frac{1}{2\pi R C} \\
+A_v &= 1 + \frac{R_f}{R_g} \ge 3
+\end{aligned}
+$$
+
+### LTspice Netlist (`.cir`)
+
+```spice
+* Wien-Bridge Audio Oscillator (~1.06 kHz)
+R1 out n1 10k
+C1 n1 vp 15n
+R2 vp 0 10k
+C2 vp 0 15n
+Rf out vn 21k
+Rg vn 0 10k
+E1 out 0 vp vn 1e5
+.tran 0 20m 0 10u
+.end
+```
+
+### Practice Problem
+
+1. Why must the non-inverting gain exceed 3 slightly at start-up?
+   *Answer:* Because the RC bridge attenuates the signal to 1/3 at f<sub>0</sub>; starting with A<sub>v</sub> ≈ 3.1 ensures |Aβ| > 1 so noise grows into a sustained sine wave before amplitude limiting settles |Aβ| = 1.
+
+
+## 11. 555 Timer Astable Multivibrator
+
+### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+### Theory
+
+In astable mode, the **NE555** oscillates between V<sub>CC</sub>/3 and 2V<sub>CC</sub>/3 as C<sub>T</sub> charges through R<sub>A</sub> + R<sub>B</sub> and discharges through R<sub>B</sub>:
+
+$$
+\begin{aligned}
+t_{\text{HIGH}} &= 0.693\,(R_A + R_B)\,C_T \\
+t_{\text{LOW}} &= 0.693\,R_B\,C_T \\
+f &= \frac{1.44}{(R_A + 2 R_B)\,C_T}
+\end{aligned}
+$$
+
+### Practice Problem
+
+1. Compute the frequency and duty cycle for R<sub>A</sub> = 4.7 kΩ, R<sub>B</sub> = 10 kΩ, C<sub>T</sub> = 0.1 µF.
+   *Answer:* f ≈ **583 Hz**, duty cycle = (4.7 + 10) / (4.7 + 20) ≈ **59.5%**.
+
+
+## 12. Boost DC-DC Step-Up Converter
+
+### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+### Theory
+
+The **boost converter** steps a lower DC input voltage up to a higher regulated output by storing energy in L<sub>1</sub> while Q<sub>1</sub> is ON, then releasing it in series with V<sub>in</sub> through Schottky diode D<sub>1</sub> while Q<sub>1</sub> is OFF (in CCM):
+
+$$
+\begin{aligned}
+V_{out} &= \frac{V_{in}}{1 - D} \\
+\Delta I_L &= \frac{V_{in}\,D}{L\,f_{sw}}
+\end{aligned}
+$$
+
+### Practice Problem
+
+1. A boost converter steps V<sub>in</sub> = 5 V to V<sub>out</sub> = 12 V in CCM. Find the ideal duty cycle D.
+   *Answer:* D = 1 − (V<sub>in</sub> / V<sub>out</sub>) = 1 − 5/12 = **58.3%**.
