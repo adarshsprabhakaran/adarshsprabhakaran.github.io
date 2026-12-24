@@ -6,6 +6,8 @@ summary: "Interactive circuit simulation workbench and study guide covering Fund
 tags: ["Electronics", "Circuits", "LTspice", "TechLab"]
 showTableOfContents: true
 showZenMode: true
+heroStyle: "background"
+layoutBackgroundBlur: true
 ---
 
 {{< katex >}}
@@ -705,7 +707,7 @@ Rload out  0   200
 .end
 ```
 
-### Python Simulation (Input Impedance, Return Loss S₁₁ & Insertion Loss)
+### Python Simulation (Input Impedance, Return Loss S<sub>11</sub> & Insertion Loss)
 
 ```python
 import numpy as np
