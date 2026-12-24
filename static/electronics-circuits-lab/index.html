@@ -1092,7 +1092,7 @@ function drawSchematic(id, p, tNorm, ph) {
     } else {
       drawCurrentFlow(ctx, [[xR, yB], [xR, yM], [xSw, yM], [xSw, yBot]], ph, Math.max(0.25, Math.abs(rate)), C_NEG);
     }
-    vBadge(ctx, swHigh ? "Vsw +12 V" : "Vsw −12 V", xSw + 12, yM + 26, vSw, "left");
+    vBadge(ctx, swHigh ? "Vsw +12 V" : "Vsw −12 V", xSw + 8, yM + 48, vSw, "left");
     vBadge(ctx, `${aud.toFixed(1)} V`, xR, yM - 18, aud, "center");
 
     workingMsg = `Comparator encodes audio (${aud.toFixed(1)} V) into ±12 V PWM pulses; the 2nd-order Butterworth LC filter averages out the 100 kHz carrier, leaving clean audio across the 8 Ω speaker.`;
@@ -1177,7 +1177,9 @@ function drawSchematic(id, p, tNorm, ph) {
   } else if (id === "wienbridge") {
     const R = p.R * 1e3, C = p.C * 1e-9;
     const f0 = 1 / (2 * Math.PI * R * C);
-    const vo = 6.0 * Math.sin(2 * Math.PI * 2 * tNorm);
+    const _grow = Math.min(1.5, Math.max(-0.8, (p.Av - 3.0) * 1.6));
+    const _env = p.Av >= 3.0 ? Math.min(6.0, 2.2 * Math.exp(_grow * tNorm * 2.2)) : 6.0 * Math.exp(_grow * tNorm * 2.5);
+    const vo = _env * Math.sin(2 * Math.PI * 3 * tNorm);
 
     const xOp = cx + 10, xOut = cx + 108, xN = cx - 44, yTop = 52, yMid = 104, yB = 186;
     S.opamp(ctx, xOp, yMid, "U1");
@@ -1197,8 +1199,8 @@ function drawSchematic(id, p, tNorm, ph) {
     S.capV(ctx, xN-42, yB-34, yB, `C`, "right"); S.gnd(ctx, xN-42, yB);
     S.wire(ctx, xN-64, yB-34, xN-42, yB-34);
 
-    drawCurrentFlow(ctx, [[xOut-14, yMid], [xOut-14, yB-34], [xN-42, yB-34], [xN-42, yMid+10]], ph, vo / 6.0, C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xOut, yMid - 20, vo, "center");
+    drawCurrentFlow(ctx, [[xOut-14, yMid], [xOut-14, yB-34], [xN-42, yB-34], [xN-42, yMid+10], [xOp-24, yMid+10]], ph, vo / 6.0, C_CUR);
+    vBadge(ctx, `${vo.toFixed(1)} V`, xOut + 2, yMid - 28, vo, "center");
 
     workingMsg = p.Av >= 3.0
       ? `Loop gain = ${(p.Av/3).toFixed(2)} ≥ 1: the Wien RC bridge selects f₀ = ${(f0/1e3).toFixed(2)} kHz with 0° phase shift, sustaining a pure sinusoidal oscillation.`
@@ -1238,7 +1240,7 @@ function drawSchematic(id, p, tNorm, ph) {
     } else {
       drawCurrentFlow(ctx, [[xR, 130], [xR, 74], [xIC-42, 74]], ph, 0.9, C_NEG);
     }
-    vBadge(ctx, `vC = ${vC.toFixed(1)} V`, xR - 18, 158, vC, "right");
+    vBadge(ctx, `vC = ${vC.toFixed(1)} V`, xR - 26, 158, vC, "right");
     vBadge(ctx, isHigh ? "OUT +9 V" : "OUT 0 V", xOut, 84, isHigh ? 9 : 0, "center");
 
     workingMsg = isHigh
@@ -1362,8 +1364,8 @@ function drawSchematic(id, p, tNorm, ph) {
     S.resV(ctx, xN, yM+10, yB, `R₁=${p.R1}k`, "left"); S.gnd(ctx, xN, yB);
 
     drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xN, yFb], [xN, yB]], ph, outHigh ? 0.8 : -0.8, outHigh ? C_CUR : C_NEG);
-    vBadge(ctx, `±Vth = ±${vth.toFixed(2)} V`, xN, yM + 34, vth, "center");
-    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
+    vBadge(ctx, `±Vth = ±${vth.toFixed(2)} V`, xN - 18, yM + 58, vth, "right");
+    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 28, vo, "center");
 
     workingMsg = `Positive feedback sets hysteresis thresholds ±Vth = ±${vth.toFixed(2)} V (window ${(2*vth).toFixed(2)} V), eliminating chatter near zero crossings as output snaps between ±10.5 V.`;
   } else if (id === "ina") {
@@ -1436,8 +1438,9 @@ function drawSchematic(id, p, tNorm, ph) {
       ? `Switch ON (Q₁ closed): +${p.Vin} V ramps current downward through L₁ (${iL.toFixed(2)} A); D₁ is reverse-biased.`
       : `Switch OFF (Q₁ open): L₁ reverses polarity, pulling current through LEFT-pointing D₁ to produce negative Vout = ${Vout.toFixed(1)} V.`;
   } else if (id === "linreg") {
-    const Iload = p.Vref / p.RL;
-    const vDrop = Math.max(0, p.Vin - p.Vref);
+    const vout = Math.max(0, p.Vref - 0.6);
+    const Iload = vout / p.RL;
+    const vDrop = Math.max(0, p.Vin - vout);
     const pDiss = vDrop * Iload;
 
     const x0 = cx - 122, xQ = cx - 10, xZ = cx - 64, xR = cx + 108, yT = 72, yB = 182;
@@ -1452,7 +1455,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xQ+9, yT+38, xR, yT+38); S.term(ctx, xR, yT+38);
     S.resV(ctx, xR, yT+38, yB, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yB);
 
-    drawCurrentFlow(ctx, [[x0, 113], [x0, yT], [xQ+9, yT+38], [xR, yT+38], [xR, yB]], ph, Math.min(1, Iload / 0.8), C_CUR);
+    drawCurrentFlow(ctx, [[x0, 113], [x0, yT], [xQ+9, yT], [xQ+9, yT+38], [xR, yT+38], [xR, yB]], ph, Math.min(1, Iload / 0.8), C_CUR);
     vBadge(ctx, `${(p.Vref-0.6).toFixed(1)} V`, xR, yT + 18, p.Vref, "center");
 
     workingMsg = `Zener reference (${p.Vref} V) clamps the base of emitter-follower pass BJT Q₁, holding Vout ≈ ${(p.Vref-0.6).toFixed(1)} V while Q₁ dissipates ${pDiss.toFixed(2)} W as heat.`;
@@ -1483,7 +1486,10 @@ function drawSchematic(id, p, tNorm, ph) {
 
     const x0 = cx - 122, xOp = cx + 8, xN = cx - 44, xOut = cx + 106, yM = 104, yFb = 48, yB = 180;
     S.vsrc(ctx, x0, 134, `${vi.toFixed(2)} V`, "ac");
-    S.wire(ctx, x0, 120, x0, yM+10); S.wire(ctx, x0, yM+10, xOp-24, yM+10);
+    S.wire(ctx, x0, 120, x0, yM+10);
+    S.wire(ctx, x0, yM+10, xN-6, yM+10);
+    ctx.strokeStyle = WIRE; ctx.lineWidth = 1.35; ctx.beginPath(); ctx.arc(xN, yM+10, 6, Math.PI, 0, false); ctx.stroke();
+    S.wire(ctx, xN+6, yM+10, xOp-24, yM+10);
     S.wire(ctx, x0, 148, x0, yB); S.gnd(ctx, x0, yB);
     S.opamp(ctx, xOp, yM, "U1");
     S.wire(ctx, xOp+26, yM, xOut, yM); S.dot(ctx, xOut-14, yM); S.term(ctx, xOut, yM);
@@ -1575,7 +1581,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.txt(ctx, `β = ${p.beta}`, xOp + 26, yDiv + 18, "center", 9.6, MUTED);
 
     drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xC, yFb], [xC, yB]], ph, isH ? 0.85 : -0.85, isH ? C_CUR : C_NEG);
-    vBadge(ctx, `vC = ${vc.toFixed(1)} V`, xC, yM + 36, vc, "center");
+    vBadge(ctx, `vC = ${vc.toFixed(1)} V`, xC - 16, yM + 64, vc, "right");
     vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
 
     workingMsg = `R₁–R₂ positive-feedback divider sets β = R₁/(R₁+R₂) = ${p.beta} (±Vth = ±${vth.toFixed(2)} V); C charges/discharges through R, snapping U₁ cleanly between ±10.5 V.`;
@@ -1671,7 +1677,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xQ+9, yQ2-22, xQ+74, yQ2-22); S.term(ctx, xQ+74, yQ2-22);
 
     drawCurrentFlow(ctx, [[xQ+9, yTop], [xQ+9, yB]], ph, 0.55 + 0.35 * Math.sin(2*Math.PI*2*tNorm), C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+78, yQ2-4, vo, "left");
+    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+74, yQ2-40, vo, "center");
 
     workingMsg = `Cascode stacks common-base Q₂ atop common-emitter Q₁, suppressing Miller capacitance for wide bandwidth while maintaining gain Av ≈ −gm·Rc = ${Av.toFixed(1)}×.`;
   } else if (id === "integrator") {
@@ -1732,7 +1738,9 @@ function drawSchematic(id, p, tNorm, ph) {
       : `Primary OFF (Q₁ open, D₁ forward): isolated secondary releases stored energy to Vout ≈ ${Vout.toFixed(1)} V (separate isolated return).`;
   } else if (id === "phaseshift") {
     const f0 = 1 / (2 * Math.PI * Math.sqrt(6) * p.R * 1e3 * p.C * 1e-9);
-    const vo = 5 * Math.sin(2 * Math.PI * 2 * tNorm);
+    const _g = (p.Av - 29) * 0.14;
+    const _env = p.Av >= 29 ? Math.min(5, 2.0 * Math.exp(_g * tNorm * 2)) : 5 * Math.exp(_g * tNorm * 2.5);
+    const vo = _env * Math.sin(2 * Math.PI * 3 * tNorm);
 
     const x1 = cx - 110, x2 = cx - 68, x3 = cx - 26, xIn = cx + 16, xOp = cx + 60, xOut = cx + 116;
     const yM = 102, yFb = 44, yGnd = 158, yRet = 196;
@@ -2115,7 +2123,7 @@ function computeSim(id, p) {
     return {
       title: `Differential Output (Av = ${Av.toFixed(1)}×)`, xUnit: "ms", yUnit: "V", xs, timeDomain: true,
       traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.85 }, { name: "10× vdiff", ys: y2, col: c2, lw: 1.2, dash: [4,4] }],
-      yMin: -11.5, yMax: 11.5,
+      yMin: -Math.max(1.2, Math.min(11.5, Math.max(Av*p.vdiff*1e-3, p.vdiff*1e-2) * 1.35)), yMax: Math.max(1.2, Math.min(11.5, Math.max(Av*p.vdiff*1e-3, p.vdiff*1e-2) * 1.35)),
       kpis: [
         { k: "Av", v: `${Av.toFixed(1)}×` },
         { k: "RG", v: `${p.Rg} kΩ` },
@@ -2215,7 +2223,7 @@ function computeSim(id, p) {
       kpis: [
         { k: "ITAIL", v: `${p.Itail.toFixed(1)} mA` },
         { k: "gm (each)", v: `${((p.Itail/2)/25.85*1e3).toFixed(1)} mS` },
-        { k: "Adiff", v: `${(((p.Itail/2)/25.85)*p.Rc).toFixed(1)}×` },
+        { k: "Adiff", v: `${(((p.Itail/2)/25.85)*1e3*p.Rc).toFixed(1)}×` },
         { k: "Linear", v: "±50 mV" }
       ]
     };
@@ -2305,7 +2313,7 @@ function computeSim(id, p) {
     return {
       title: "Mirror Output Current vs VCE", xUnit: "V", yUnit: "mA", xs, timeDomain: false,
       traces: [{ name: "Iout (mA)", ys: y1, col: c1, lw: 1.9 }], yMin: 0, yMax: Iref * 1.4,
-      kpis: [{ k: "IREF", v: `${Iref.toFixed(2)} mA` }, { k: "Iout", v: `${Iref.toFixed(2)} mA` }, { k: "VCE,min", v: "0.3 V" }, { k: "Rout", v: "≈ 60 kΩ/I" }]
+      kpis: [{ k: "IREF", v: `${Iref.toFixed(2)} mA` }, { k: "Iout", v: `${Iref.toFixed(2)} mA` }, { k: "VCE,min", v: "0.3 V" }, { k: "Rout", v: "60 kΩ / I(mA)" }]
     };
   }
   if (id === "cascode") {
@@ -2321,7 +2329,7 @@ function computeSim(id, p) {
       title: "Bandwidth: Cascode vs Single CE", xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
       traces: [{ name: "Cascode", ys: y1, col: c1, lw: 1.9 }, { name: "Single CE", ys: y2, col: muted, lw: 1.2, dash: [4,4] }],
       yMin: 0, yMax: 20 * Math.log10(Av) + 6,
-      kpis: [{ k: "|Av|", v: `${Av.toFixed(1)}×` }, { k: "gm", v: `${(gm*1e3).toFixed(1)} mS` }, { k: "BW gain", v: "≈ 10×" }, { k: "Miller", v: "Suppressed" }]
+      kpis: [{ k: "|Av|", v: `${Av.toFixed(1)}×` }, { k: "gm", v: `${(gm*1e3).toFixed(1)} mS` }, { k: "BW gain", v: "10× (est.)" }, { k: "Miller", v: "Suppressed" }]
     };
   }
   if (id === "integrator") {
@@ -2348,7 +2356,7 @@ function computeSim(id, p) {
     }
     return {
       title: `Isolated Output vs Duty (${p.n}:1)`, xUnit: "%", yUnit: "V", xs, timeDomain: false,
-      vMarker: p.D, traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.9 }], yMin: 0, yMax: Math.max(15, Vout * 2.2),
+      vMarker: p.D, traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.9 }], yMin: 0, yMax: Math.ceil(Math.max(15, ...y1) * 1.12),
       kpis: [{ k: "Vout", v: `${Vout.toFixed(2)} V` }, { k: "Turns", v: `${p.n}:1` }, { k: "Vds,pk", v: `${(p.Vin + p.n*Vout).toFixed(1)} V` }, { k: "Iso", v: "Galvanic" }]
     };
   }
