@@ -345,6 +345,38 @@ const CIRCUITS = [
     { key: "Vin", label: "Vᵢₙ (V)", min: 6, max: 18, step: 0.5, val: 12 },
     { key: "Vref", label: "Vz Ref (V)", min: 2.5, max: 6.2, step: 0.1, val: 5.1 },
     { key: "RL", label: "Load RL (Ω)", min: 10, max: 100, step: 5, val: 25 }
+  ]},
+  { id: "vdiv", name: "Loaded Voltage Divider", controls: [
+    { key: "Vin", label: "Vᵢₙ (V)", min: 3, max: 24, step: 1, val: 12 },
+    { key: "R1", label: "R₁ (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "R2", label: "R₂ (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "RL", label: "Load RL (kΩ)", min: 1, max: 100, step: 1, val: 20 }
+  ]},
+  { id: "noninv", name: "Non-Inverting Op-Amp", controls: [
+    { key: "R1", label: "R₁ (kΩ)", min: 0.5, max: 10, step: 0.5, val: 2.0 },
+    { key: "Rf", label: "Rf (kΩ)", min: 1, max: 30, step: 1, val: 8 },
+    { key: "Vin", label: "Vᵢₙ peak (V)", min: 0.2, max: 3.0, step: 0.1, val: 1.5 }
+  ]},
+  { id: "diffpair", name: "BJT Differential Pair", controls: [
+    { key: "Itail", label: "ITAIL (mA)", min: 0.5, max: 4.0, step: 0.1, val: 2.0 },
+    { key: "Rc", label: "Rc (kΩ)", min: 1, max: 6.8, step: 0.2, val: 3.0 },
+    { key: "vid", label: "vid (mVpk)", min: 10, max: 100, step: 5, val: 40 }
+  ]},
+  { id: "zener", name: "Zener Shunt Regulator", controls: [
+    { key: "Vin", label: "Vᵢₙ (V)", min: 6, max: 20, step: 0.5, val: 12 },
+    { key: "Rs", label: "Rs (Ω)", min: 50, max: 500, step: 25, val: 150 },
+    { key: "Vz", label: "Vz (V)", min: 3.3, max: 9.1, step: 0.1, val: 5.1 },
+    { key: "RL", label: "Load RL (Ω)", min: 100, max: 1000, step: 50, val: 300 }
+  ]},
+  { id: "relaxosc", name: "Op-Amp Relaxation Osc", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 10, max: 220, step: 10, val: 100 },
+    { key: "beta", label: "Divider β", min: 0.2, max: 0.8, step: 0.05, val: 0.5 }
+  ]},
+  { id: "hartley", name: "Hartley LC Oscillator", controls: [
+    { key: "L1", label: "L₁ (µH)", min: 0.5, max: 5.0, step: 0.1, val: 2.0 },
+    { key: "L2", label: "L₂ (µH)", min: 0.5, max: 5.0, step: 0.1, val: 1.0 },
+    { key: "C", label: "C (pF)", min: 50, max: 470, step: 10, val: 100 }
   ]}
 ];
 
@@ -1250,6 +1282,145 @@ function drawSchematic(id, p, tNorm, ph) {
     vBadge(ctx, `${(p.Vref-0.6).toFixed(1)} V`, xR, yT + 18, p.Vref, "center");
 
     workingMsg = `Zener reference (${p.Vref} V) clamps the base of emitter-follower pass BJT Q₁, holding Vout ≈ ${(p.Vref-0.6).toFixed(1)} V while Q₁ dissipates ${pDiss.toFixed(2)} W as heat.`;
+  } else if (id === "vdiv") {
+    const Req = (p.R2 * p.RL) / (p.R2 + p.RL);
+    const Vout = p.Vin * Req / (p.R1 + Req);
+    const Iin = (p.Vin / ((p.R1 + Req) * 1e3)) * 1e3; // mA
+    const Vth = p.Vin * p.R2 / (p.R1 + p.R2);
+
+    const x0 = cx - 118, x1 = cx + 10, xR = cx + 88, yT = 56, yM = 122, yB = 186;
+    S.vsrc(ctx, x0, 121, `${p.Vin} V`, "dc");
+    S.wire(ctx, x0, 107, x0, yT); S.wire(ctx, x0, 135, x0, yB); S.gnd(ctx, x0, yB);
+    S.wire(ctx, x0, yT, x1, yT);
+    S.resV(ctx, x1, yT, yM, `R₁ = ${p.R1} kΩ`, "left"); S.dot(ctx, x1, yM);
+    S.resV(ctx, x1, yM, yB, `R₂ = ${p.R2} kΩ`, "left"); S.gnd(ctx, x1, yB);
+    S.wire(ctx, x1, yM, xR, yM); S.term(ctx, xR, yM);
+    S.resV(ctx, xR, yM, yB, `RL = ${p.RL} kΩ`, "right"); S.gnd(ctx, xR, yB);
+
+    drawCurrentFlow(ctx, [[x0, 107], [x0, yT], [x1, yT], [x1, yB]], ph, Math.min(1, Iin / 2), C_CUR);
+    drawCurrentFlow(ctx, [[x1, yM], [xR, yM], [xR, yB]], ph, Math.min(1, (Vout / p.RL) / 2), C_NEG);
+    vBadge(ctx, `Vout = ${Vout.toFixed(2)} V`, xR, yM - 20, Vout, "center");
+
+    workingMsg = `Unloaded Thévenin voltage is ${Vth.toFixed(2)} V; loading by RL = ${p.RL} kΩ pulls Vout down to ${Vout.toFixed(2)} V (total current ${Iin.toFixed(2)} mA).`;
+  } else if (id === "noninv") {
+    const Av = 1 + p.Rf / p.R1;
+    const vi = p.Vin * Math.sin(2 * Math.PI * 2 * tNorm);
+    const vo = Math.max(-10.5, Math.min(10.5, Av * vi));
+
+    const x0 = cx - 122, xOp = cx + 8, xN = cx - 44, xOut = cx + 106, yM = 104, yFb = 48, yB = 180;
+    S.vsrc(ctx, x0, 134, `${vi.toFixed(2)} V`, "ac");
+    S.wire(ctx, x0, 120, x0, yM+10); S.wire(ctx, x0, yM+10, xOp-24, yM+10);
+    S.wire(ctx, x0, 148, x0, yB); S.gnd(ctx, x0, yB);
+    S.opamp(ctx, xOp, yM, "U1");
+    S.wire(ctx, xOp+26, yM, xOut, yM); S.dot(ctx, xOut-14, yM); S.term(ctx, xOut, yM);
+    S.wire(ctx, xOut-14, yM, xOut-14, yFb);
+    S.resH(ctx, xN, xOut-14, yFb, `Rf = ${p.Rf} kΩ`);
+    S.wire(ctx, xN, yFb, xN, yM-9); S.dot(ctx, xN, yM-9); S.wire(ctx, xN, yM-9, xOp-24, yM-9);
+    S.resV(ctx, xN, yM-9, yB, `R₁ = ${p.R1} kΩ`, "left"); S.gnd(ctx, xN, yB);
+
+    drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xN, yFb], [xN, yB]], ph, vo / 10.5, C_CUR);
+    vBadge(ctx, `Vout = ${vo.toFixed(2)} V`, xOut, yM + 22, vo, "center");
+
+    workingMsg = `In-phase gain Av = 1 + Rf/R₁ = ${Av.toFixed(2)}×: the feedback divider forces the (−) node to track Vin = ${vi.toFixed(2)} V, driving Vout = ${vo.toFixed(2)} V.`;
+  } else if (id === "diffpair") {
+    const vid = (p.vid * 1e-3) * Math.sin(2 * Math.PI * 2 * tNorm);
+    const Vt = 0.02585;
+    const f1 = 1 / (1 + Math.exp(-vid / Vt));
+    const i1 = p.Itail * f1, i2 = p.Itail * (1 - f1);
+    const vo1 = 9 - i1 * p.Rc, vo2 = 9 - i2 * p.Rc;
+
+    const x1 = cx - 54, x2 = cx + 54, yTop = 22, yQ = 104, yTail = 148, yB = 190;
+    S.wire(ctx, x1-18, yTop, x2+18, yTop, 1.5); S.txt(ctx, "+9 V", cx, yTop-11, "center", 10, C_POS);
+    S.resV(ctx, x1+9, yTop, yQ-22, `Rc`, "left");
+    S.resV(ctx, x2+9, yTop, yQ-22, `Rc`, "right");
+    S.bjt(ctx, x1, yQ, "Q₁", false, f1 > 0.3);
+    S.bjt(ctx, x2, yQ, "Q₂", false, f1 < 0.7);
+    S.wire(ctx, x1-20, yQ, x1-40, yQ); S.txt(ctx, "vin+", x1-44, yQ, "right", 9.8);
+    S.wire(ctx, x2-20, yQ, x2-40, yQ); S.txt(ctx, "vin−", x2-44, yQ, "right", 9.8);
+    S.wire(ctx, x1+9, yQ+22, x1+9, yTail); S.wire(ctx, x2+9, yQ+22, x2+9, yTail);
+    S.wire(ctx, x1+9, yTail, x2+9, yTail); S.dot(ctx, cx+9, yTail);
+    S.wire(ctx, cx+9, yTail, cx+9, yB); S.gnd(ctx, cx+9, yB);
+    S.txt(ctx, `ITAIL = ${p.Itail} mA`, cx+9, yTail + 18, "center", 9.8, C_CUR);
+
+    drawCurrentFlow(ctx, [[x1+9, yTop], [x1+9, yTail]], ph, f1, C_CUR);
+    drawCurrentFlow(ctx, [[x2+9, yTop], [x2+9, yTail]], ph, 1 - f1, C_NEG);
+    vBadge(ctx, `${(vo1-vo2).toFixed(2)} V`, cx+9, yQ - 44, vo1 - vo2, "center");
+
+    workingMsg = `Tail current (${p.Itail} mA) steers smoothly between Q₁ (${i1.toFixed(2)} mA) and Q₂ (${i2.toFixed(2)} mA) according to tanh(vid / 2VT), producing differential output ${(vo1-vo2).toFixed(2)} V.`;
+  } else if (id === "zener") {
+    const Iin = ((p.Vin - p.Vz) / p.Rs) * 1e3;
+    const Iload = (p.Vz / p.RL) * 1e3;
+    const Iz = Math.max(0, Iin - Iload);
+    const inReg = p.Vin > p.Vz && Iin > Iload;
+    const Vout = inReg ? p.Vz : p.Vin * (p.RL / (p.Rs + p.RL));
+
+    const x0 = cx - 122, xZ = cx + 10, xR = cx + 96, yT = 66, yB = 180;
+    S.vsrc(ctx, x0, 123, `${p.Vin} V`, "dc");
+    S.wire(ctx, x0, 109, x0, yT); S.wire(ctx, x0, 137, x0, yB); S.gnd(ctx, x0, yB);
+    S.resH(ctx, x0, xZ, yT, `Rs = ${p.Rs} Ω`); S.dot(ctx, xZ, yT);
+    S.wire(ctx, xZ, yT, xZ, 114);
+    S.diodeV(ctx, xZ, 122, true, true, `Vz=${p.Vz}V`, inReg);
+    S.wire(ctx, xZ, 130, xZ, yB); S.gnd(ctx, xZ, yB);
+    S.wire(ctx, xZ, yT, xR, yT); S.term(ctx, xR, yT);
+    S.resV(ctx, xR, yT, yB, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yB);
+
+    drawCurrentFlow(ctx, [[x0, 109], [x0, yT], [xR, yT], [xR, yB]], ph, Math.min(1, Iload / 50), C_CUR);
+    if (inReg) drawCurrentFlow(ctx, [[xZ, yT], [xZ, yB]], ph, Math.min(1, Iz / 50), C_NEG);
+    vBadge(ctx, `${Vout.toFixed(2)} V`, xR, yT - 20, Vout, "center");
+
+    workingMsg = inReg
+      ? `Regulating: Zener conducts Iz = ${Iz.toFixed(1)} mA to shunt excess current, clamping Vout at ${p.Vz} V (IL = ${Iload.toFixed(1)} mA).`
+      : `Dropout (out of regulation): Vin/Rs cannot supply both Vz and IL, so Zener turns OFF and Vout follows the divider (${Vout.toFixed(2)} V).`;
+  } else if (id === "relaxosc") {
+    const vth = 10.5 * p.beta;
+    const cyc = (tNorm * 2) % 1;
+    const isH = cyc < 0.5;
+    const vo = isH ? 10.5 : -10.5;
+    const vc = isH ? (-vth + 2 * vth * (cyc * 2)) : (vth - 2 * vth * ((cyc - 0.5) * 2));
+
+    const xC = cx - 80, xOp = cx + 8, xOut = cx + 106, yM = 108, yFb = 48, yB = 186;
+    S.opamp(ctx, xOp, yM, "U1");
+    S.wire(ctx, xOp+26, yM, xOut, yM); S.dot(ctx, xOut-14, yM); S.term(ctx, xOut, yM);
+    S.wire(ctx, xOut-14, yM, xOut-14, yFb);
+    S.resH(ctx, xC, xOut-14, yFb, `R = ${p.R} kΩ`);
+    S.wire(ctx, xC, yFb, xC, yM-9); S.dot(ctx, xC, yM-9); S.wire(ctx, xC, yM-9, xOp-24, yM-9);
+    S.capV(ctx, xC, yM-9, yB, `C = ${p.C} nF`, "left"); S.gnd(ctx, xC, yB);
+    // Positive feedback divider β
+    S.wire(ctx, xOut-14, yM, xOut-14, yB-28);
+    S.wire(ctx, xOut-14, yB-28, xOp-30, yB-28);
+    S.wire(ctx, xOp-30, yB-28, xOp-30, yM+10); S.wire(ctx, xOp-30, yM+10, xOp-24, yM+10);
+    S.txt(ctx, `β = ${p.beta}`, xOp + 26, yB - 40, "center", 9.8, MUTED);
+
+    drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xC, yFb], [xC, yB]], ph, isH ? 0.85 : -0.85, isH ? C_CUR : C_NEG);
+    vBadge(ctx, `vC = ${vc.toFixed(1)} V`, xC, yM + 38, vc, "center");
+    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
+
+    workingMsg = `C charges/discharges through R toward ${vo > 0 ? "+10.5" : "−10.5"} V; each time vC crosses ±${vth.toFixed(2)} V (±β·Vsat), the comparator snaps polarity for continuous square/triangle oscillation.`;
+  } else if (id === "hartley") {
+    const Leq = (p.L1 + p.L2) * 1e-6, C = p.C * 1e-12;
+    const f0MHz = 1 / (2 * Math.PI * Math.sqrt(Leq * C)) / 1e6;
+    const tankI = Math.sin(2 * Math.PI * 3 * tNorm);
+
+    const xQ = cx, yQ = 76, yTop = 18, yTank = 148, yB = 192;
+    S.bjt(ctx, xQ, yQ, "2N3904", false, true);
+    S.resV(ctx, xQ+9, yTop, yQ-22, "Rc", "right");
+    S.wire(ctx, xQ-12, yTop, xQ+30, yTop, 1.5); S.txt(ctx, "+9 V", xQ+35, yTop, "left", 10, C_POS);
+    S.dot(ctx, xQ+9, yQ-22);
+    S.wire(ctx, xQ+9, yQ+22, xQ+9, yQ+28); S.gnd(ctx, xQ+9, yQ+28);
+    // Tapped L1-L2 inductor tank + parallel C
+    S.wire(ctx, xQ-20, yQ, cx-100, yQ); S.wire(ctx, cx-100, yQ, cx-100, yTank);
+    S.wire(ctx, xQ+9, yQ-22, cx+100, yQ-22); S.wire(ctx, cx+100, yQ-22, cx+100, yTank);
+    S.indH(ctx, cx-100, cx, yTank, `L₂=${p.L2}µH`); S.dot(ctx, cx, yTank);
+    S.indH(ctx, cx, cx+100, yTank, `L₁=${p.L1}µH`);
+    S.wire(ctx, cx, yTank, cx, yB); S.gnd(ctx, cx, yB);
+    S.wire(ctx, cx-100, yTank, cx-100, yB-16); S.wire(ctx, cx+100, yTank, cx+100, yB-16);
+    S.capH(ctx, cx-100, cx+100, yB-16, `C = ${p.C} pF`);
+
+    drawCurrentFlow(ctx, [[cx-100, yTank], [cx+100, yTank]], ph, tankI, C_CUR);
+    drawCurrentFlow(ctx, [[cx-100, yTank], [cx-100, yQ], [xQ-20, yQ]], ph, tankI*0.65, C_POS);
+    vBadge(ctx, `f₀ = ${f0MHz.toFixed(2)} MHz`, cx, yTank - 30, 1, "center");
+
+    workingMsg = `Tapped inductors L₁ + L₂ = ${(p.L1+p.L2).toFixed(1)} µH resonate with C = ${p.C} pF at f₀ = ${f0MHz.toFixed(2)} MHz, providing 180° tank inversion for Barkhausen oscillation.`;
   }
 
   document.getElementById("workingText").textContent = workingMsg;
@@ -1645,6 +1816,125 @@ function computeSim(id, p) {
         { k: "Iload", v: `${(Iload*1e3).toFixed(0)} mA` },
         { k: "Pdiss", v: `${((p.Vin - vout)*Iload).toFixed(2)} W` },
         { k: "Eff", v: `${((vout / p.Vin)*100).toFixed(0)}%` }
+      ]
+    };
+  }
+  if (id === "vdiv") {
+    const Req = (p.R2 * p.RL) / (p.R2 + p.RL), Vout = p.Vin * Req / (p.R1 + Req);
+    const Vth = p.Vin * p.R2 / (p.R1 + p.R2);
+    const xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const rl = 1 + (i / (N - 1)) * 99;
+      const re = (p.R2 * rl) / (p.R2 + rl);
+      xs.push(rl); y1.push(p.Vin * re / (p.R1 + re)); y2.push(Vth);
+    }
+    return {
+      title: "Output Voltage vs Load RL", xUnit: "kΩ", yUnit: "V", xs, timeDomain: false,
+      vMarker: p.RL, traces: [{ name: "Vout (loaded)", ys: y1, col: c1, lw: 1.9 }, { name: "Vth (open)", ys: y2, col: muted, lw: 1.1, dash: [4,4] }],
+      yMin: 0, yMax: p.Vin,
+      kpis: [
+        { k: "Vout", v: `${Vout.toFixed(2)} V` },
+        { k: "Vth", v: `${Vth.toFixed(2)} V` },
+        { k: "Rth", v: `${((p.R1*p.R2)/(p.R1+p.R2)).toFixed(2)} kΩ` },
+        { k: "Drop", v: `${(Vth - Vout).toFixed(2)} V` }
+      ]
+    };
+  }
+  if (id === "noninv") {
+    const Av = 1 + p.Rf / p.R1, xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const tms = (i / (N - 1)) * 2.0, vi = p.Vin * Math.sin(2 * Math.PI * 1 * tms);
+      xs.push(tms); y1.push(Math.max(-10.5, Math.min(10.5, Av * vi))); y2.push(vi);
+    }
+    return {
+      title: `Non-Inverting Output (Av = ${Av.toFixed(2)}×)`, xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.9 }, { name: "Vin (V)", ys: y2, col: c2, lw: 1.3 }],
+      yMin: -11.5, yMax: 11.5,
+      kpis: [
+        { k: "Av", v: `${Av.toFixed(2)}×` },
+        { k: "f−3dB", v: `${(10e3 / Av).toFixed(0)} kHz` },
+        { k: "Phase", v: "0°" },
+        { k: "Clip", v: Math.abs(Av * p.Vin) > 10.5 ? "Yes (±10.5 V)" : "No" }
+      ]
+    };
+  }
+  if (id === "diffpair") {
+    const Vt = 0.02585, xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const mv = -150 + (i / (N - 1)) * 300;
+      const f1 = 1 / (1 + Math.exp(-(mv * 1e-3) / Vt));
+      xs.push(mv); y1.push(p.Itail * f1); y2.push(p.Itail * (1 - f1));
+    }
+    return {
+      title: "Current Steering Transfer Curve", xUnit: "mV", yUnit: "mA", xs, timeDomain: false,
+      traces: [{ name: "IC1 (mA)", ys: y1, col: c1, lw: 1.9 }, { name: "IC2 (mA)", ys: y2, col: c3, lw: 1.7 }],
+      yMin: 0, yMax: p.Itail * 1.12,
+      kpis: [
+        { k: "ITAIL", v: `${p.Itail.toFixed(1)} mA` },
+        { k: "gm (each)", v: `${((p.Itail/2)/25.85*1e3).toFixed(1)} mS` },
+        { k: "Adiff", v: `${(((p.Itail/2)/25.85)*p.Rc).toFixed(1)}×` },
+        { k: "Linear", v: "±50 mV" }
+      ]
+    };
+  }
+  if (id === "zener") {
+    const xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const vin = 2 + (i / (N - 1)) * 20;
+      const Iin = ((vin - p.Vz) / p.Rs) * 1e3, Il = (p.Vz / p.RL) * 1e3;
+      const inR = vin > p.Vz && Iin > Il;
+      xs.push(vin); y1.push(inR ? p.Vz : vin * p.RL / (p.Rs + p.RL)); y2.push(inR ? Iin - Il : 0);
+    }
+    const Iin0 = ((p.Vin - p.Vz) / p.Rs) * 1e3, Il0 = (p.Vz / p.RL) * 1e3;
+    return {
+      title: "Zener Regulation vs Vin", xUnit: "V", yUnit: "V", xs, timeDomain: false,
+      vMarker: p.Vin, traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.9 }],
+      yMin: 0, yMax: Math.max(10, p.Vz * 1.6),
+      kpis: [
+        { k: "Vz", v: `${p.Vz.toFixed(1)} V` },
+        { k: "IL", v: `${Il0.toFixed(1)} mA` },
+        { k: "Iz", v: `${Math.max(0, Iin0 - Il0).toFixed(1)} mA` },
+        { k: "Status", v: (p.Vin > p.Vz && Iin0 > Il0) ? "Regulated" : "Dropout" }
+      ]
+    };
+  }
+  if (id === "relaxosc") {
+    const R = p.R * 1e3, C = p.C * 1e-9, b = p.beta;
+    const T = 2 * R * C * Math.log((1 + b) / (1 - b));
+    const f = 1 / T, vth = 10.5 * b, xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const tms = (i / (N - 1)) * (2 * T * 1e3), cyc = ((tms * 1e-3) / T) % 1;
+      const isH = cyc < 0.5;
+      xs.push(tms); y1.push(isH ? 10.5 : -10.5); y2.push(isH ? (-vth + 2 * vth * (cyc * 2)) : (vth - 2 * vth * ((cyc - 0.5) * 2)));
+    }
+    return {
+      title: `Square & Triangle Output (${(f).toFixed(0)} Hz)`, xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.7 }, { name: "vC (V)", ys: y2, col: c2, lw: 1.65 }],
+      yMin: -12, yMax: 12,
+      kpis: [
+        { k: "f", v: f >= 1000 ? `${(f/1e3).toFixed(2)} kHz` : `${f.toFixed(0)} Hz` },
+        { k: "±Vth", v: `±${vth.toFixed(2)} V` },
+        { k: "Duty", v: "50.0%" },
+        { k: "β", v: b.toFixed(2) }
+      ]
+    };
+  }
+  if (id === "hartley") {
+    const Leq = (p.L1 + p.L2) * 1e-6, C = p.C * 1e-12;
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(Leq * C)) / 1e6;
+    const fMin = f0 * 0.5, fMax = f0 * 1.5, xs = [], y1 = [];
+    for (let i = 0; i < N; i++) {
+      const f = fMin + (i / (N - 1)) * (fMax - fMin), d = (f - f0) / (f0 * 0.08);
+      xs.push(f); y1.push(-10 * Math.log10(1 + d * d));
+    }
+    return {
+      title: `Tapped Tank Response (f₀ = ${f0.toFixed(2)} MHz)`, xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
+      vMarker: f0, traces: [{ name: "|H(f)| (dB)", ys: y1, col: c1, lw: 1.9 }], yMin: -24, yMax: 2,
+      kpis: [
+        { k: "f₀", v: `${f0.toFixed(2)} MHz` },
+        { k: "Leq", v: `${(p.L1+p.L2).toFixed(1)} µH` },
+        { k: "L₂/L₁", v: `${(p.L2/p.L1).toFixed(2)}` },
+        { k: "∠Loop", v: "360°" }
       ]
     };
   }

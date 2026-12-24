@@ -16,12 +16,26 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 
 ## Fundamentals & Passive Networks
 
-### 1. RC Low-Pass Filter & Transient Response
+### 1. Loaded Voltage Divider & Thévenin Equivalent
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+V_{\text{th}} = V_{in}\frac{R_2}{R_1 + R_2}, \qquad R_{\text{th}} = R_1 \parallel R_2, \qquad V_{out} = V_{\text{th}}\frac{R_L}{R_{\text{th}} + R_L}
+$$
+
+### 2. RC Low-Pass Filter & Transient Response
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -119,12 +133,12 @@ plt.tight_layout(); plt.show()
 
 ---
 
-### 2. Series RLC Band-Pass Filter
+### 3. Series RLC Band-Pass Filter
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -133,12 +147,12 @@ $$
 f_0 = \frac{1}{2\pi\sqrt{L C}}, \qquad Q = \frac{1}{R}\sqrt{\frac{L}{C}}, \qquad \text{BW} = \frac{f_0}{Q}
 $$
 
-### 3. Full-Wave Bridge Rectifier
+### 4. Full-Wave Bridge Rectifier
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -149,12 +163,12 @@ $$
 
 ## Analog & Active Circuits
 
-### 4. Inverting Op-Amp Amplifier (Gain −10)
+### 5. Inverting Op-Amp Amplifier (Gain −10)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -254,12 +268,26 @@ plt.tight_layout(); plt.show()
 
 ---
 
-### 5. Sallen-Key 2nd-Order Low-Pass Filter
+### 6. Non-Inverting Op-Amp Amplifier
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+A_v = 1 + \frac{R_f}{R_1}, \qquad f_{-3\text{dB}} = \frac{\text{GBW}}{A_v}
+$$
+
+### 7. Sallen-Key 2nd-Order Low-Pass Filter
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -294,12 +322,12 @@ X1 n2 out out opamp
 1. For R = 10 kΩ, C<sub>1</sub> = 22 nF, C<sub>2</sub> = 11 nF, find f<sub>0</sub> and Q.
    *Answer:* f<sub>0</sub> = 1 / (2π × 10<sup>4</sup> × √(22×11)×10<sup>−9</sup>) ≈ **1.02 kHz**, Q = 0.5√2 ≈ **0.707** (Butterworth).
 
-### 6. Common-Emitter BJT Amplifier (2N3904)
+### 8. Common-Emitter BJT Amplifier (2N3904)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -411,12 +439,26 @@ plt.tight_layout(); plt.show()
 
 ---
 
-### 7. Inverting Schmitt Trigger (Hysteresis Comparator)
+### 9. BJT Differential Pair (Long-Tailed Pair)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+I_{C1} - I_{C2} = I_{\text{TAIL}}\tanh\!\left(\frac{v_{id}}{2 V_T}\right), \qquad A_d = g_m R_C
+$$
+
+### 10. Inverting Schmitt Trigger (Hysteresis Comparator)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -425,12 +467,12 @@ $$
 \beta = \frac{R_1}{R_1 + R_2}, \qquad V_{TH\pm} = \pm \beta\,V_{\text{sat}}
 $$
 
-### 8. 3-Op-Amp Instrumentation Amplifier
+### 11. 3-Op-Amp Instrumentation Amplifier
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -439,12 +481,12 @@ $$
 A_v = \left(1 + \frac{2 R_1}{R_G}\right)\frac{R_3}{R_2}
 $$
 
-### 9. Wien-Bridge Sine Oscillator
+### 12. Wien-Bridge Sine Oscillator
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -480,12 +522,12 @@ E1 out 0 vp vn 1e5
 
 ## Power Electronics
 
-### 10. Buck DC-DC Converter (12 V → 5 V, 1 A)
+### 13. Buck DC-DC Converter (12 V → 5 V, 1 A)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -588,12 +630,12 @@ plt.tight_layout(); plt.show()
 
 ---
 
-### 11. Boost DC-DC Step-Up Converter
+### 14. Boost DC-DC Step-Up Converter
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -612,12 +654,12 @@ $$
 1. A boost converter steps V<sub>in</sub> = 5 V to V<sub>out</sub> = 12 V in CCM. Find the ideal duty cycle D.
    *Answer:* D = 1 − (V<sub>in</sub> / V<sub>out</sub>) = 1 − 5/12 = **58.3%**.
 
-### 12. Inverting Buck-Boost DC-DC Converter
+### 15. Inverting Buck-Boost DC-DC Converter
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -626,12 +668,26 @@ $$
 V_{out} = -V_{in}\,\frac{D}{1 - D}, \qquad \Delta I_L = \frac{V_{in}\,D}{L\,f_{sw}}
 $$
 
-### 13. Series Linear Voltage Regulator
+### 16. Zener Shunt Voltage Regulator
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+I_Z = \frac{V_{in} - V_Z}{R_S} - \frac{V_Z}{R_L} \ge I_{Z,\min}
+$$
+
+### 17. Series Linear Voltage Regulator
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -642,12 +698,12 @@ $$
 
 ## Audio Amplifiers
 
-### 14. Class-AB Push-Pull Audio Output Stage
+### 18. Class-AB Push-Pull Audio Output Stage
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -752,12 +808,12 @@ plt.tight_layout(); plt.show()
 
 ---
 
-### 15. Class-D Audio Amplifier (PWM + LC Filter)
+### 19. Class-D Audio Amplifier (PWM + LC Filter)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -858,12 +914,12 @@ plt.tight_layout(); plt.show()
 
 ## Timing & Mixed-Signal
 
-### 16. 555 Timer Astable Multivibrator
+### 20. 555 Timer Astable Multivibrator
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -883,14 +939,28 @@ $$
 1. Compute the frequency and duty cycle for R<sub>A</sub> = 4.7 kΩ, R<sub>B</sub> = 10 kΩ, C<sub>T</sub> = 0.1 µF.
    *Answer:* f ≈ **583 Hz**, duty cycle = (4.7 + 10) / (4.7 + 20) ≈ **59.5%**.
 
-## RF & Oscillators
-
-### 17. L-Network Impedance Match (50 Ω → 200 Ω at 10 MHz)
+### 21. Op-Amp Relaxation Oscillator (Square & Triangle)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+T = 2 R C \ln\!\left(\frac{1 + \beta}{1 - \beta}\right), \qquad f = \frac{1}{T}
+$$
+
+## RF & Oscillators
+
+### 22. L-Network Impedance Match (50 Ω → 200 Ω at 10 MHz)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -989,12 +1059,12 @@ plt.tight_layout(); plt.show()
 
 ---
 
-### 18. 10 MHz Colpitts LC Oscillator (BJT)
+### 23. 10 MHz Colpitts LC Oscillator (BJT)
 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1099,3 +1169,17 @@ plt.tight_layout(); plt.show()
    *Answer:* They appear in parallel with C<sub>1</sub> and C<sub>2</sub>, increasing C<sub>eq</sub> and pulling the actual oscillation frequency **slightly lower** than the ideal f<sub>0</sub>.
 5. **Amplitude Limiting Mechanism:** If a Colpitts oscillator starts with loop gain |A<sub>v</sub> β| = 2 > 1, why doesn't the output voltage grow to infinity?  
    *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance G<sub>m</sub> until |A<sub>v</sub> β| = 1 in steady state.
+
+### 24. Hartley LC Oscillator (Tapped Inductor)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=9" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+f_0 = \frac{1}{2\pi\sqrt{(L_1 + L_2)\,C}}
+$$
