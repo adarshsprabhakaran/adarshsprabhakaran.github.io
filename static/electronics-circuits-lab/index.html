@@ -8,35 +8,37 @@
 <style>
   :root {
     --latex: "KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif;
-    --ink: #111111;
-    --muted: #334155;
-    --rule: rgba(17, 24, 39, 0.16);
+    --ink: #000000;
+    --muted: #111827;
+    --rule: rgba(0, 0, 0, 0.18);
     --trace1: #003f88;
     --trace2: #b91c1c;
     --trace3: #15803d;
-    --wk-bg: rgba(255, 255, 255, 0.34);
-    --btn-bg: rgba(255, 255, 255, 0.48);
-    --btn-bg-hover: rgba(255, 255, 255, 0.82);
-    --slider-track: rgba(17, 24, 39, 0.32);
+    --card-bg: rgba(255, 255, 255, 0.76);
+    --wk-bg: rgba(0, 0, 0, 0.045);
+    --btn-bg: rgba(255, 255, 255, 0.72);
+    --btn-bg-hover: rgba(255, 255, 255, 0.96);
+    --slider-track: rgba(0, 0, 0, 0.34);
     color-scheme: light;
   }
   html.is-dark {
-    --ink: #f1f5f9;
-    --muted: #cbd5e1;
-    --rule: rgba(203, 213, 225, 0.24);
+    --ink: #ffffff;
+    --muted: #f1f5f9;
+    --rule: rgba(255, 255, 255, 0.22);
     --trace1: #60a5fa;
     --trace2: #f87171;
     --trace3: #4ade80;
-    --wk-bg: rgba(15, 23, 42, 0.38);
-    --btn-bg: rgba(255, 255, 255, 0.08);
-    --btn-bg-hover: rgba(255, 255, 255, 0.18);
-    --slider-track: rgba(226, 232, 240, 0.38);
+    --card-bg: rgba(15, 23, 42, 0.74);
+    --wk-bg: rgba(255, 255, 255, 0.07);
+    --btn-bg: rgba(255, 255, 255, 0.10);
+    --btn-bg-hover: rgba(255, 255, 255, 0.22);
+    --slider-track: rgba(255, 255, 255, 0.42);
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0;
-    background: transparent;
+    background: var(--card-bg);
     color: var(--ink);
     font-family: var(--latex);
     font-size: 14px;
@@ -44,35 +46,35 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  .wrap { padding: 12px 16px 12px; background: transparent; }
+  .wrap { padding: 12px 16px 14px; background: transparent; }
   .tabs { display: flex; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 10px; align-items: center; }
   .tabs.hidden { display: none; }
   .tabs select { font-family: var(--latex); font-size: 13px; background: var(--btn-bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; max-width: 100%; }
-  .fig-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start; }
-  @media (max-width: 680px) { .fig-grid { grid-template-columns: 1fr; gap: 10px; } }
-  .fig-cap { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink); margin-bottom: 4px; gap: 8px; }
-  .fig-cap .sub { font-size: 12px; color: var(--muted); }
-  .anim-controls { display: inline-flex; align-items: center; gap: 4px; }
-  .anim-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 22px; padding: 0; background: var(--btn-bg); border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+  .fig-grid { display: grid; grid-template-columns: 1.18fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 560px) { .fig-grid { grid-template-columns: 1fr; gap: 12px; } }
+  .fig-cap { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 5px; gap: 8px; }
+  .fig-cap .sub { font-size: 11.8px; font-weight: 400; color: var(--muted); }
+  .anim-controls { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .anim-btn { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 23px; padding: 0; background: var(--btn-bg); border: 1px solid var(--rule); border-radius: 5px; color: var(--ink); cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
   .anim-btn:hover { border-color: var(--ink); background: var(--btn-bg-hover); }
   .anim-btn svg { width: 11px; height: 11px; fill: currentColor; display: block; }
   canvas { width: 100%; display: block; background: transparent; }
-  #schCanvas { height: 268px; }
-  #plotCanvas { height: 268px; cursor: crosshair; }
+  #schCanvas { height: 276px; }
+  #plotCanvas { height: 276px; cursor: crosshair; }
   html.is-fullscreen, html.is-fullscreen body { height: 100%; }
   html.is-fullscreen .wrap { min-height: 100vh; padding: 20px 28px; display: flex; flex-direction: column; justify-content: center; }
   html.is-fullscreen #schCanvas, html.is-fullscreen #plotCanvas { height: min(48vh, 440px); }
   html.is-fullscreen .fig-grid { gap: 24px; }
-  .working-box { margin-top: 8px; padding: 7px 10px; border-left: 2px solid var(--trace1); background: var(--wk-bg); font-family: var(--latex); font-size: 12.6px; color: var(--ink); }
+  .working-box { margin-top: 8px; padding: 7px 10px; border-left: 2.5px solid var(--trace1); background: var(--wk-bg); font-family: var(--latex); font-size: 12.6px; color: var(--ink); border-radius: 0 4px 4px 0; }
   .working-box .wk-label { color: var(--trace1); font-weight: 700; margin-right: 4px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px 18px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
-  .ctrl label { display: flex; justify-content: space-between; font-family: var(--latex); font-size: 12.5px; color: var(--muted); margin-bottom: 3px; }
-  .ctrl label strong { font-weight: 400; color: var(--ink); }
-  .ctrl input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 1px; background: var(--slider-track); outline: none; margin: 6px 0 2px; cursor: pointer; }
-  .ctrl input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: none; cursor: pointer; }
-  .ctrl input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: none; cursor: pointer; }
+  .ctrl label { display: flex; justify-content: space-between; font-family: var(--latex); font-size: 12.5px; color: var(--ink); margin-bottom: 3px; }
+  .ctrl label strong { font-weight: 700; color: var(--ink); }
+  .ctrl input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: var(--slider-track); outline: none; margin: 6px 0 2px; cursor: pointer; }
+  .ctrl input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: none; cursor: pointer; }
+  .ctrl input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: none; cursor: pointer; }
   .readout-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); font-family: var(--latex); font-size: 12.6px; color: var(--muted); }
-  .readout-strip span strong { color: var(--ink); font-weight: 400; }
+  .readout-strip span strong { color: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -162,24 +164,28 @@ function partValText(part, liveParams) {
     case "vpulse": { const v2 = gp("v2"); return v2 !== undefined ? fmtEng(v2, "V") : "PULSE"; }
     case "vsquare": { const vh = gp("vhi"); return vh !== undefined ? fmtEng(vh, "V") : "SQ"; }
     case "idc": case "isin": { const iv = gp("i"); return iv !== undefined ? fmtEng(iv, "A") : ""; }
-    case "diode": return part.v === "zener" && gp("bv") ? fmtEng(gp("bv"), "V") : (part.v === "schottky" ? "Schottky" : "");
+    case "diode": return part.v === "zener" && gp("bv") ? fmtEng(gp("bv"), "V") : (part.v === "schottky" ? "Sch" : "");
     case "pot": { const r = gp("r"); return r !== undefined ? fmtEng(r, "Ω") : ""; }
     case "ldo": { const vs = gp("vset"); return vs !== undefined ? fmtEng(vs, "V") : "LDO"; }
     default: return "";
   }
 }
 
-function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
-  const INK = dark ? "#f1f5f9" : "#0f172a";
-  const WIRE = dark ? "#cbd5e1" : "#1e293b";
-  const ACC = dark ? "#60a5fa" : "#1d4ed8";
-  const GRN = dark ? "#4ade80" : "#15803d";
-  const RED = dark ? "#f87171" : "#dc2626";
-  const MUT = dark ? "#94a3b8" : "#475569";
-  const BGFILL = dark ? "rgba(15,23,42,0.88)" : "rgba(255,255,255,0.92)";
+// 2D Bounding-Box Collision Avoidance + Exact IEEE/IEC Schematic Renderer + Physics-Oriented Current Glow
+function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark, auditBoxes) {
+  // Strict high-contrast theme colors: dark mode = pure white text; light mode = pure black text
+  const INK = dark ? "#ffffff" : "#000000";
+  const VALINK = dark ? "#e2e8f0" : "#111827";
+  const WIRE = dark ? "#e2e8f0" : "#111827";
+  const ACC = dark ? "#93c5fd" : "#1d4ed8";
+  const GRN = dark ? "#86efac" : "#15803d";
+  const RED = dark ? "#fca5a5" : "#dc2626";
+  const BGFILL = dark ? "#0f172a" : "#ffffff";
+  const FLOW_CORE = dark ? "#fde047" : "#2563eb";
+  const FLOW_GLOW = dark ? "rgba(250, 204, 21, 0.36)" : "rgba(37, 99, 235, 0.28)";
 
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = dark ? "rgba(148,163,184,0.12)" : "rgba(100,116,139,0.14)";
+  ctx.fillStyle = dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
   for (let gx = 16; gx < W; gx += 20) for (let gy = 16; gy < H; gy += 20) ctx.fillRect(gx, gy, 1.1, 1.1);
 
   let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
@@ -189,7 +195,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
   for (const l of (bsc.labels || [])) { expand(l[1], l[2]); }
   if (minX > maxX) return;
 
-  const padX = 52, padY = 30;
+  const padX = 56, padY = 34;
   const spanX = Math.max(4, maxX - minX);
   const spanY = Math.max(4, maxY - minY);
   const scale = Math.min((W - 2 * padX) / spanX, (H - 2 * padY) / spanY, 24);
@@ -198,13 +204,59 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
   const X = gx => offX + gx * scale;
   const Y = gy => offY + gy * scale;
 
+  // Obstacle & label collision registry
+  const obsBoxes = [];   // component bodies & wires
+  const lblBoxes = [];   // placed text & badges
+  const addObs = (x1, y1, x2, y2) => obsBoxes.push([Math.min(x1,x2), Math.min(y1,y2), Math.max(x1,x2), Math.max(y1,y2)]);
+  const ovArea = (a, b) => {
+    const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
+    const iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    return ix * iy;
+  };
+  const scoreBox = (box) => {
+    let pen = 0;
+    if (box[0] < 3) pen += (3 - box[0]) * 50;
+    if (box[1] < 3) pen += (3 - box[1]) * 50;
+    if (box[2] > W - 3) pen += (box[2] - (W - 3)) * 50;
+    if (box[3] > H - 3) pen += (box[3] - (H - 3)) * 50;
+    for (const lb of lblBoxes) pen += ovArea(box, lb) * 12;
+    for (const ob of obsBoxes) pen += ovArea(box, ob) * 2.5;
+    return pen;
+  };
+  const pickBestSlot = (candidates) => {
+    let best = candidates[0], bestScore = Infinity;
+    for (const c of candidates) {
+      const s = scoreBox(c.box);
+      if (s < bestScore) { bestScore = s; best = c; if (s === 0) break; }
+    }
+    lblBoxes.push(best.box);
+    if (auditBoxes) auditBoxes.push({ box: best.box, text: best.text || '' });
+    return best;
+  };
+
+  // Register wire segments as slim obstacles so labels avoid crossing wires
+  for (const w of (bsc.wires || [])) {
+    const x1 = X(w[0]), y1 = Y(w[1]), x2 = X(w[2]), y2 = Y(w[3]);
+    addObs(x1 - 2.5, y1 - 2.5, x2 + 2.5, y2 + 2.5);
+  }
+  // Pre-register component body bounding boxes BEFORE placing any text
+  for (const part of (bsc.parts || [])) {
+    const ps = part.pins || [];
+    if (!ps.length) continue;
+    let bx1 = 1e9, bx2 = -1e9, by1 = 1e9, by2 = -1e9;
+    for (const q of ps) { const px = X(q[0]), py = Y(q[1]); if (px < bx1) bx1 = px; if (px > bx2) bx2 = px; if (py < by1) by1 = py; if (py > by2) by2 = py; }
+    const pad = (part.t === "opamp" || part.t === "comparator") ? 10 : (part.t === "gnd" ? 10 : 7);
+    addObs(bx1 - pad, by1 - pad, bx2 + pad, by2 + pad);
+  }
+
   const deg = new Map();
   const addNode = (gx, gy) => { const k = gx + "," + gy; deg.set(k, (deg.get(k) || 0) + 1); };
   for (const w of (bsc.wires || [])) { addNode(w[0], w[1]); addNode(w[2], w[3]); }
   for (const p of (bsc.parts || [])) { for (const pin of (p.pins || [])) addNode(pin[0], pin[1]); }
 
+  // 1. Wires
   ctx.strokeStyle = WIRE;
-  ctx.lineWidth = 1.55;
+  ctx.lineWidth = 1.6;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   ctx.beginPath();
@@ -214,22 +266,52 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
   }
   ctx.stroke();
 
+  // 2. Physically-oriented glowing current flow along topological wire paths (only when playing!)
   if (playing) {
-    ctx.fillStyle = ACC;
+    const isAc = bsc.ac === 1 || bsc.mode === "oscillator" || bsc.mode === "class_ab" || bsc.mode === "lowpass" || bsc.mode === "highpass" || bsc.mode === "bandpass";
+    // Smooth sinusoidal direction for AC circuits, steady forward flow for DC circuits
+    const flowDir = isAc ? Math.sin(phase * 2.2) : 1;
+    const flowMag = isAc ? (0.35 + 0.65 * Math.abs(flowDir)) : 1.0;
+    const flowPhase = isAc ? (phase * 0.45 * (flowDir >= 0 ? 1 : -1)) : (phase * 0.55);
+
+    ctx.save();
+    // Subtle energized wire glow
+    ctx.strokeStyle = FLOW_GLOW;
+    ctx.lineWidth = 4.2 * flowMag;
+    ctx.beginPath();
+    for (const w of (bsc.wires || [])) {
+      ctx.moveTo(X(w[0]), Y(w[1]));
+      ctx.lineTo(X(w[2]), Y(w[3]));
+    }
+    ctx.stroke();
+
+    // Flowing glowing charge pulses aligned consistently along oriented wires
     for (const w of (bsc.wires || [])) {
       const x1 = X(w[0]), y1 = Y(w[1]), x2 = X(w[2]), y2 = Y(w[3]);
       const len = Math.hypot(x2 - x1, y2 - y1);
-      if (len < 14) continue;
-      const nDots = Math.max(1, Math.floor(len / 34));
+      if (len < 16) continue;
+      const nDots = Math.max(1, Math.floor(len / 38));
       for (let i = 0; i < nDots; i++) {
-        const u = ((i / nDots) + (phase * 0.35)) % 1;
+        let u = ((i / nDots) + flowPhase) % 1;
+        if (u < 0) u += 1;
+        const px = x1 + (x2 - x1) * u;
+        const py = y1 + (y2 - y1) * u;
+        // Soft outer halo
+        ctx.fillStyle = FLOW_GLOW;
         ctx.beginPath();
-        ctx.arc(x1 + (x2 - x1) * u, y1 + (y2 - y1) * u, 2.1, 0, Math.PI * 2);
+        ctx.arc(px, py, 4.4 * flowMag, 0, Math.PI * 2);
+        ctx.fill();
+        // Crisp bright core
+        ctx.fillStyle = FLOW_CORE;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.0, 0, Math.PI * 2);
         ctx.fill();
       }
     }
+    ctx.restore();
   }
 
+  // Junction dots
   ctx.fillStyle = INK;
   for (const [k, c] of deg.entries()) {
     if (c >= 3) {
@@ -240,25 +322,6 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
     }
   }
 
-  const partCenters = (bsc.parts || []).map(p => {
-    const ps = p.pins || [];
-    if (!ps.length) return [0, 0];
-    let sx = 0, sy = 0;
-    for (const q of ps) { sx += X(q[0]); sy += Y(q[1]); }
-    return [sx / ps.length, sy / ps.length];
-  });
-
-  function chooseVertSide(mx, my) {
-    let rc = 0, lc = 0;
-    for (const [cx, cy] of partCenters) {
-      const dx = cx - mx, dy = Math.abs(cy - my);
-      if (dy < 30 && Math.abs(dx) > 4 && Math.abs(dx) < 62) {
-        if (dx > 0) rc++; else lc++;
-      }
-    }
-    return rc > lc ? "left" : "right";
-  }
-
   function withTwoPin(p1, p2, fn) {
     const x1 = X(p1[0]), y1 = Y(p1[1]), x2 = X(p2[0]), y2 = Y(p2[1]);
     const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
@@ -267,25 +330,50 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
     return { mx: (x1 + x2) / 2, my: (y1 + y2) / 2, horiz: Math.abs(dx) >= Math.abs(dy), L };
   }
 
-  function drawLabelNear(mx, my, horiz, id, val, offset = 13) {
+  // Collision-free component label placement
+  function placePartLabel(mx, my, horiz, id, val, offset = 12) {
+    const txt = val ? (id + " " + val) : id;
     ctx.save();
-    ctx.font = "600 10px 'KaTeX_Main', Georgia, serif";
-    ctx.fillStyle = INK;
-    ctx.textBaseline = "middle";
+    ctx.font = "600 9.5px 'KaTeX_Main', Georgia, serif";
+    const tw1 = ctx.measureText(id).width;
+    const tw2 = val ? ctx.measureText(val).width : 0;
+    const twInline = ctx.measureText(txt).width;
+    const h1 = 11, h2 = val ? 21 : 11;
+
+    const cands = [];
     if (horiz) {
-      ctx.textAlign = "center";
-      ctx.fillText(id, mx, my - offset);
-      if (val) { ctx.font = "9px 'KaTeX_Main', Georgia, serif"; ctx.fillStyle = MUT; ctx.fillText(val, mx, my + offset); }
+      // Single compact line above or below (prevents vertical collisions like RF2/D2!)
+      cands.push({ mode: "inline", x: mx, y: my - offset, align: "center", text: txt, box: [mx - twInline/2 - 2, my - offset - 6, mx + twInline/2 + 2, my - offset + 5] });
+      cands.push({ mode: "inline", x: mx, y: my + offset + 2, align: "center", text: txt, box: [mx - twInline/2 - 2, my + offset - 4, mx + twInline/2 + 2, my + offset + 7] });
+      cands.push({ mode: "inline", x: mx, y: my - offset - 10, align: "center", text: txt, box: [mx - twInline/2 - 2, my - offset - 16, mx + twInline/2 + 2, my - offset - 5] });
+      cands.push({ mode: "inline", x: mx, y: my + offset + 12, align: "center", text: txt, box: [mx - twInline/2 - 2, my + offset + 6, mx + twInline/2 + 2, my + offset + 17] });
     } else {
-      const side = chooseVertSide(mx, my);
-      const sx = side === "left" ? mx - offset : mx + offset;
-      ctx.textAlign = side === "left" ? "right" : "left";
-      ctx.fillText(id, sx, val ? my - 5 : my);
-      if (val) { ctx.font = "9px 'KaTeX_Main', Georgia, serif"; ctx.fillStyle = MUT; ctx.fillText(val, sx, my + 6); }
+      const mw = Math.max(tw1, tw2);
+      // Right stacked, Left stacked, Right nudged, Left nudged
+      cands.push({ mode: "stack", x: mx + offset, y: my, align: "left", text: txt, box: [mx + offset - 1, my - h2/2, mx + offset + mw + 2, my + h2/2] });
+      cands.push({ mode: "stack", x: mx - offset, y: my, align: "right", text: txt, box: [mx - offset - mw - 2, my - h2/2, mx - offset + 1, my + h2/2] });
+      cands.push({ mode: "stack", x: mx + offset + 8, y: my - 8, align: "left", text: txt, box: [mx + offset + 7, my - 8 - h2/2, mx + offset + 8 + mw + 2, my - 8 + h2/2] });
+      cands.push({ mode: "stack", x: mx - offset - 8, y: my - 8, align: "right", text: txt, box: [mx - offset - 8 - mw - 2, my - 8 - h2/2, mx - offset - 7, my - 8 + h2/2] });
+    }
+    const chosen = pickBestSlot(cands);
+    ctx.textAlign = chosen.align;
+    ctx.textBaseline = "middle";
+    if (chosen.mode === "inline") {
+      ctx.fillStyle = INK;
+      ctx.fillText(txt, chosen.x, chosen.y);
+    } else {
+      ctx.fillStyle = INK;
+      ctx.fillText(id, chosen.x, val ? chosen.y - 5 : chosen.y);
+      if (val) {
+        ctx.font = "9px 'KaTeX_Main', Georgia, serif";
+        ctx.fillStyle = VALINK;
+        ctx.fillText(val, chosen.x, chosen.y + 5.5);
+      }
     }
     ctx.restore();
   }
 
+  // 3. Draw all parts
   for (const part of (bsc.parts || [])) {
     const pins = part.pins || [];
     const tp = part.t;
@@ -311,7 +399,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         for (let i = 0; i < 6; i++) ctx.lineTo(s + step * (i + 0.5), i % 2 === 0 ? -amp : amp);
         ctx.lineTo(s + bw, 0); ctx.lineTo(L, 0); ctx.stroke();
       });
-      drawLabelNear(info.mx, info.my, info.horiz, part.id, val, 11);
+      placePartLabel(info.mx, info.my, info.horiz, part.id, val, 11);
       continue;
     }
 
@@ -326,7 +414,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         ctx.moveTo(m + gap / 2, 0); ctx.lineTo(L, 0);
         ctx.stroke();
       });
-      drawLabelNear(info.mx, info.my, info.horiz, part.id, val, 13);
+      placePartLabel(info.mx, info.my, info.horiz, part.id, val, 13);
       continue;
     }
 
@@ -338,7 +426,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         for (let i = 0; i < 4; i++) ctx.arc(s + r * (2 * i + 1), 0, r, Math.PI, 0, false);
         ctx.lineTo(L, 0); ctx.stroke();
       });
-      drawLabelNear(info.mx, info.my, info.horiz, part.id, val, 13);
+      placePartLabel(info.mx, info.my, info.horiz, part.id, val, 13);
       continue;
     }
 
@@ -358,7 +446,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         }
         ctx.stroke();
       });
-      drawLabelNear(info.mx, info.my, info.horiz, part.id, val, 12);
+      placePartLabel(info.mx, info.my, info.horiz, part.id, val, 12);
       continue;
     }
 
@@ -369,7 +457,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(mx - ux * r, my - uy * r); ctx.moveTo(mx + ux * r, my + uy * r); ctx.lineTo(x2, y2); ctx.stroke();
       ctx.fillStyle = BGFILL; ctx.beginPath(); ctx.arc(mx, my, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+      ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
       if (tp === "vsin" || tp === "isin") {
         ctx.beginPath();
         for (let i = -8; i <= 8; i++) {
@@ -388,7 +476,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         ctx.fillText("+", mx - ux * (r * 0.42), my - uy * (r * 0.42));
         ctx.fillText("−", mx + ux * (r * 0.42), my + uy * (r * 0.42));
       }
-      drawLabelNear(mx, my, Math.abs(x2 - x1) >= Math.abs(y2 - y1), part.id, val, r + 5);
+      placePartLabel(mx, my, Math.abs(x2 - x1) >= Math.abs(y2 - y1), part.id, val, r + 5);
       continue;
     }
 
@@ -421,8 +509,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       ctx.lineTo(tipX - dir * eux * ah - euy * aw, tipY - dir * euy * ah + eux * aw);
       ctx.lineTo(tipX - dir * eux * ah + euy * aw, tipY - dir * euy * ah - eux * aw);
       ctx.closePath(); ctx.fill();
-      ctx.font = "600 10px 'KaTeX_Main', Georgia, serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-      ctx.fillText(part.id, cx + cr + 4, cy);
+      placePartLabel(cx, cy, false, part.id, "", cr + 4);
       continue;
     }
 
@@ -452,8 +539,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       ctx.moveTo(pD[0], pD[1]); ctx.lineTo(dConnX + ux * (vL * 0.3), dConnY + uy * (vL * 0.3)); ctx.lineTo(dConnX, dConnY);
       ctx.moveTo(pS[0], pS[1]); ctx.lineTo(sConnX + ux * (vL * 0.3), sConnY + uy * (vL * 0.3)); ctx.lineTo(sConnX, sConnY);
       ctx.stroke();
-      ctx.font = "600 10px 'KaTeX_Main', Georgia, serif"; ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(part.id, midX + ux * 13, midY + uy * 13);
+      placePartLabel(midX, midY, Math.abs(dsx) >= Math.abs(dsy), part.id, "", 13);
       continue;
     }
 
@@ -468,8 +554,8 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       const b1x = bx + ux * lead, b1y = by + uy * lead;
       const tipX = pO[0] - ux * lead, tipY = pO[1] - uy * lead;
       const halfH = inSep * 0.9;
-      ctx.strokeStyle = INK; ctx.fillStyle = BGFILL; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(b1x + px * halfH, b1y + py * halfH); ctx.lineTo(b1x - px * halfH, b1y - py * halfH); ctx.lineTo(tipX, tipY); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Draw ALL leads (including 5-pin supply leads) BEFORE filling the triangle so they stop cleanly at the triangle edge!
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(pP[0], pP[1]); ctx.lineTo(pP[0] + ux * lead, pP[1] + uy * lead);
       ctx.moveTo(pM[0], pM[1]); ctx.lineTo(pM[0] + ux * lead, pM[1] + uy * lead);
@@ -479,6 +565,9 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         ctx.moveTo(sp[0], sp[1]); ctx.lineTo(b1x + ux * (vL * 0.35), b1y + uy * (vL * 0.35));
       }
       ctx.stroke();
+      // Now fill & stroke triangle cleanly on top of supply stubs
+      ctx.fillStyle = BGFILL; ctx.lineWidth = 1.65;
+      ctx.beginPath(); ctx.moveTo(b1x + px * halfH, b1y + py * halfH); ctx.lineTo(b1x - px * halfH, b1y - py * halfH); ctx.lineTo(tipX, tipY); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = INK; ctx.font = "bold 10.5px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("+", pP[0] + ux * (lead + 7), pP[1] + uy * (lead + 7));
       ctx.fillText("−", pM[0] + ux * (lead + 7), pM[1] + uy * (lead + 7));
@@ -505,8 +594,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       ctx.moveTo(midX - 2.2, Math.min(p1[1], p2[1])); ctx.lineTo(midX - 2.2, Math.max(p1[1], p2[1]));
       ctx.moveTo(midX + 2.2, Math.min(p1[1], p2[1])); ctx.lineTo(midX + 2.2, Math.max(p1[1], p2[1]));
       ctx.stroke();
-      ctx.fillStyle = INK; ctx.font = "600 10px 'KaTeX_Main', Georgia, serif"; ctx.textAlign = "center";
-      ctx.fillText(part.id, midX, Math.min(p1[1], p2[1]) - 9);
+      placePartLabel(midX, Math.min(p1[1], p2[1]) - 3, true, part.id, "", 7);
       continue;
     }
 
@@ -545,7 +633,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       const wp = [X(pins[2][0]), Y(pins[2][1])];
       ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(wp[0], wp[1]); ctx.lineTo(info.mx, info.my); ctx.stroke();
-      drawLabelNear(info.mx, info.my, info.horiz, part.id, val, 13);
+      placePartLabel(info.mx, info.my, info.horiz, part.id, val, 13);
       continue;
     }
 
@@ -555,7 +643,7 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
         ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(m1, 0); ctx.moveTo(m1, 0); ctx.lineTo(m2, -8); ctx.moveTo(m2, 0); ctx.lineTo(L, 0); ctx.stroke();
       });
-      drawLabelNear(info.mx, info.my, info.horiz, part.id, "", 13);
+      placePartLabel(info.mx, info.my, info.horiz, part.id, "", 13);
       continue;
     }
 
@@ -573,11 +661,12 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
       ctx.fillStyle = BGFILL; ctx.beginPath(); ctx.roundRect(rx, ry, bw, bh, 3); ctx.fill(); ctx.stroke();
       ctx.fillStyle = INK; ctx.font = "600 9.5px 'KaTeX_Main', Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(part.id, cx, cy - 4);
-      ctx.font = "8.5px 'KaTeX_Main', Georgia, serif"; ctx.fillStyle = MUT;
+      ctx.font = "8.5px 'KaTeX_Main', Georgia, serif"; ctx.fillStyle = VALINK;
       ctx.fillText((val || tp).toUpperCase().slice(0, 8), cx, cy + 6);
     }
   }
 
+  // 4. Net Labels with full 2D collision avoidance (top / bottom / left / right)
   const seenLbl = new Set();
   for (const l of (bsc.labels || [])) {
     const name = l[0], gx = l[1], gy = l[2];
@@ -585,20 +674,27 @@ function drawBscSchematic(ctx, W, H, bsc, liveParams, phase, playing, dark) {
     if (seenLbl.has(key)) continue;
     seenLbl.add(key);
     const lx = X(gx), ly = Y(gy);
-    const isNegRail = /^(VN|VEE|VSS|-)/i.test(name) || gy >= maxY - 1;
     const isRail = /^(VP|VN|VCC|VDD|VEE|VSS|\+|-)/i.test(name);
     ctx.save();
-    ctx.font = "bold 9px 'KaTeX_Main', Georgia, serif";
+    ctx.font = "bold 8.8px 'KaTeX_Main', Georgia, serif";
     const tw = ctx.measureText(name).width;
-    ctx.fillStyle = isRail ? (dark ? "rgba(96,165,250,0.18)" : "rgba(37,99,235,0.12)") : (dark ? "rgba(74,222,128,0.16)" : "rgba(5,150,105,0.12)");
+    const bw = tw + 7, bh = 12;
+    const cands = [
+      { bx: lx - bw/2, by: ly - bh - 5, text: name, box: [lx - bw/2, ly - bh - 5, lx + bw/2, ly - 5] },
+      { bx: lx - bw/2, by: ly + 5,      text: name, box: [lx - bw/2, ly + 5,      lx + bw/2, ly + 5 + bh] },
+      { bx: lx + 6,    by: ly - bh/2,   text: name, box: [lx + 6,    ly - bh/2,   lx + 6 + bw, ly + bh/2] },
+      { bx: lx - bw - 6, by: ly - bh/2, text: name, box: [lx - bw - 6, ly - bh/2, lx - 6, ly + bh/2] },
+      { bx: lx - bw/2, by: ly - bh - 15, text: name, box: [lx - bw/2, ly - bh - 15, lx + bw/2, ly - 15] },
+      { bx: lx - bw/2, by: ly + 15,      text: name, box: [lx - bw/2, ly + 15,      lx + bw/2, ly + 15 + bh] }
+    ];
+    const chosen = pickBestSlot(cands);
+    ctx.fillStyle = isRail ? (dark ? "rgba(30, 58, 138, 0.85)" : "rgba(219, 234, 254, 0.94)") : (dark ? "rgba(20, 83, 45, 0.85)" : "rgba(220, 252, 231, 0.94)");
     ctx.strokeStyle = isRail ? ACC : GRN;
-    ctx.lineWidth = 0.9;
-    const bx = lx - tw / 2 - 3.5;
-    const by = isNegRail ? (ly + 4) : (ly - 16);
-    ctx.beginPath(); ctx.roundRect(bx, by, tw + 7, 12, 2.5); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = isRail ? ACC : GRN;
+    ctx.lineWidth = 0.95;
+    ctx.beginPath(); ctx.roundRect(chosen.bx, chosen.by, bw, bh, 2.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = dark ? "#ffffff" : (isRail ? "#1e3a8a" : "#14532d");
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(name, lx, by + 6.3);
+    ctx.fillText(name, chosen.bx + bw / 2, chosen.by + bh / 2 + 0.4);
     ctx.restore();
   }
 }
@@ -723,7 +819,9 @@ function evalBscCircuit(bsc, liveParams, phase) {
       y1.push(vin * 5); y2.push(Math.tanh(vin * gain * 0.3) * (vdcVal * 0.35)); y3.push(-Math.tanh(vin * gain * 0.3) * (vdcVal * 0.35));
     } else if (mode === "oscillator") {
       const fScale = 1 / Math.max(0.35, Math.sqrt(s0Ratio)), amp = Math.max(2, vRange * 0.4);
-      y1.push(amp * Math.sin(th * fScale)); y2.push(amp * 0.7 * (Math.sin(th * fScale) >= 0 ? 1 : -1));
+      const isSine = /wien|phase|colpitts|hartley|pierce|crystal|bubba|quadrature/i.test(bsc.name);
+      y1.push(amp * Math.sin(th * fScale));
+      y2.push(isSine ? (amp * 0.33 * Math.sin(th * fScale)) : (amp * 0.7 * (Math.sin(th * fScale) >= 0 ? 1 : -1)));
     } else if (mode === "lowpass" || mode === "highpass" || mode === "bandpass" || mode === "notch") {
       const fc = 1 / (2 * Math.PI * Math.max(1e-9, rFirst * cFirst));
       const ratio = Math.max(0.1, (vsinFreq / Math.max(1, fc)) * s0Ratio);
@@ -778,9 +876,9 @@ function evalBscCircuit(bsc, liveParams, phase) {
 }
 
 function drawPlot(ctx, W, H, sim, dark, hoverIdx) {
-  const INK = dark ? "#f1f5f9" : "#0f172a";
-  const MUT = dark ? "#94a3b8" : "#475569";
-  const GRID = dark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.10)";
+  const INK = dark ? "#ffffff" : "#000000";
+  const TICK = dark ? "#f1f5f9" : "#111827";
+  const GRID = dark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)";
   const COLS = { trace1: dark ? "#60a5fa" : "#003f88", trace2: dark ? "#f87171" : "#b91c1c", trace3: dark ? "#4ade80" : "#15803d" };
   ctx.clearRect(0, 0, W, H);
   const mL = 44, mR = 14, mT = 22, mB = 26, pw = W - mL - mR, ph = H - mT - mB;
@@ -797,18 +895,18 @@ function drawPlot(ctx, W, H, sim, dark, hoverIdx) {
   ctx.stroke();
 
   if (yMin < 0 && yMax > 0) {
-    ctx.strokeStyle = dark ? "rgba(226,232,240,0.3)" : "rgba(15,23,42,0.25)";
+    ctx.strokeStyle = dark ? "rgba(255,255,255,0.34)" : "rgba(0,0,0,0.28)";
     ctx.beginPath(); ctx.moveTo(mL, py(0)); ctx.lineTo(W - mR, py(0)); ctx.stroke();
   }
 
-  ctx.fillStyle = MUT; ctx.font = "10px 'KaTeX_Main', Georgia, serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  ctx.fillStyle = TICK; ctx.font = "10.5px 'KaTeX_Main', Georgia, serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (let k = 0; k <= 4; k++) {
     const val = yMax - ((yMax - yMin) * k) / 4;
     ctx.fillText(val.toFixed(Math.abs(val) < 10 ? 1 : 0), mL - 6, mT + (ph * k) / 4);
   }
 
   for (const tr of sim.traces) {
-    ctx.strokeStyle = COLS[tr.color] || INK; ctx.lineWidth = 1.75; ctx.beginPath();
+    ctx.strokeStyle = COLS[tr.color] || INK; ctx.lineWidth = 1.85; ctx.beginPath();
     for (let i = 0; i < tr.y.length; i++) { const x = px(i), y = py(tr.y[i]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
     ctx.stroke();
   }
@@ -824,7 +922,7 @@ function drawPlot(ctx, W, H, sim, dark, hoverIdx) {
 
   if (hoverIdx >= 0 && hoverIdx < sim.xs.length) {
     const hx = px(hoverIdx);
-    ctx.strokeStyle = MUT; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = TICK; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(hx, mT); ctx.lineTo(hx, H - mB); ctx.stroke(); ctx.setLineDash([]);
     for (const tr of sim.traces) {
       ctx.fillStyle = COLS[tr.color] || INK;
@@ -855,6 +953,14 @@ const fsBtn = document.getElementById("fsBtn");
 const PLAY_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>';
 const PAUSE_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg>';
 
+function postHeight() {
+  if (!isEmbed || !window.parent || window.parent === window) return;
+  try {
+    const h = Math.ceil(document.getElementById("appWrap").scrollHeight) + 6;
+    window.parent.postMessage({ type: "ec-lab-resize", slug: reqSlug, height: h }, "*");
+  } catch (e) {}
+}
+
 function syncPlayBtn() {
   playBtn.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
   playBtn.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
@@ -865,7 +971,7 @@ function sizeCanvas(c) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = c.getBoundingClientRect();
   const w = Math.max(260, Math.round(rect.width || 420));
-  const h = Math.max(180, Math.round(rect.height || 268));
+  const h = Math.max(180, Math.round(rect.height || 276));
   if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
   const ctx = c.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -957,6 +1063,8 @@ function selectCircuit(c) {
     div.appendChild(lbl); div.appendChild(inp); ctrls.appendChild(div);
   }
   stopAnim(true);
+  postHeight();
+  setTimeout(postHeight, 120);
 }
 
 function loadScript(src, cb) {
@@ -972,7 +1080,7 @@ function loadChapterAndSelect(chId, slug) {
     if (found) selectCircuit(found);
   };
   if (window.__LAB_CH && window.__LAB_CH[chId]) done();
-  else loadScript("db_" + chId + ".js?v=28", done);
+  else loadScript("db_" + chId + ".js?v=29", done);
 }
 
 const tabsEl = document.getElementById("tabs");
@@ -980,7 +1088,7 @@ if (isEmbed) {
   tabsEl.classList.add("hidden");
   loadChapterAndSelect(reqCh, reqSlug);
 } else {
-  loadScript("db_manifest.js?v=28", () => {
+  loadScript("db_manifest.js?v=29", () => {
     const mf = window.__LAB_MANIFEST || [];
     const sel = document.createElement("select");
     let initCh = reqCh, initSlug = reqSlug;
@@ -999,7 +1107,7 @@ if (isEmbed) {
     loadChapterAndSelect(initCh, initSlug);
   });
 }
-window.addEventListener("resize", () => { if (!isPlaying) renderOnce(); });
+window.addEventListener("resize", () => { if (!isPlaying) renderOnce(); postHeight(); });
 </script>
 </body>
 </html>
