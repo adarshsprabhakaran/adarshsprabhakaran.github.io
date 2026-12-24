@@ -377,6 +377,36 @@ const CIRCUITS = [
     { key: "L1", label: "L₁ (µH)", min: 0.5, max: 5.0, step: 0.1, val: 2.0 },
     { key: "L2", label: "L₂ (µH)", min: 0.5, max: 5.0, step: 0.1, val: 1.0 },
     { key: "C", label: "C (pF)", min: 50, max: 470, step: 10, val: 100 }
+  ]},
+  { id: "rchp", name: "RC High-Pass Filter", controls: [
+    { key: "R", label: "R₁ (kΩ)", min: 0.2, max: 10, step: 0.1, val: 1.0 },
+    { key: "C", label: "C₁ (nF)", min: 10, max: 500, step: 10, val: 100 },
+    { key: "Vin", label: "Vᵢₙ step (V)", min: 1, max: 12, step: 0.5, val: 5 }
+  ]},
+  { id: "curmirror", name: "BJT Current Mirror", controls: [
+    { key: "Vcc", label: "VCC (V)", min: 5, max: 15, step: 1, val: 9 },
+    { key: "Rref", label: "RREF (kΩ)", min: 1, max: 20, step: 0.5, val: 4.7 },
+    { key: "RL", label: "Load RL (kΩ)", min: 0.5, max: 6, step: 0.5, val: 2.0 }
+  ]},
+  { id: "cascode", name: "Cascode BJT Amplifier", controls: [
+    { key: "Rc", label: "Rc (kΩ)", min: 1, max: 6.8, step: 0.2, val: 3.3 },
+    { key: "Ic", label: "Ic bias (mA)", min: 0.5, max: 3.0, step: 0.1, val: 1.5 },
+    { key: "vin", label: "vᵢₙ (mVpk)", min: 5, max: 50, step: 5, val: 20 }
+  ]},
+  { id: "integrator", name: "Op-Amp Integrator", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 10, max: 220, step: 10, val: 100 },
+    { key: "Vp", label: "Sq. Wave Vp (V)", min: 0.5, max: 5, step: 0.5, val: 2 }
+  ]},
+  { id: "flyback", name: "Flyback Isolated DC-DC", controls: [
+    { key: "Vin", label: "Vᵢₙ (V)", min: 12, max: 48, step: 4, val: 24 },
+    { key: "D", label: "Duty D (%)", min: 15, max: 65, step: 1, val: 35 },
+    { key: "n", label: "Turns Np/Ns", min: 1, max: 6, step: 0.5, val: 2.5 }
+  ]},
+  { id: "phaseshift", name: "RC Phase-Shift Oscillator", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 1, max: 47, step: 1, val: 10 },
+    { key: "Av", label: "Gain |Av|", min: 20, max: 40, step: 1, val: 30 }
   ]}
 ];
 
@@ -1421,6 +1451,152 @@ function drawSchematic(id, p, tNorm, ph) {
     vBadge(ctx, `f₀ = ${f0MHz.toFixed(2)} MHz`, cx, yTank - 30, 1, "center");
 
     workingMsg = `Tapped inductors L₁ + L₂ = ${(p.L1+p.L2).toFixed(1)} µH resonate with C = ${p.C} pF at f₀ = ${f0MHz.toFixed(2)} MHz, providing 180° tank inversion for Barkhausen oscillation.`;
+  } else if (id === "rchp") {
+    const tau = p.R * 1e3 * p.C * 1e-9;
+    const t = tNorm * 6 * tau;
+    const vout = p.Vin * Math.exp(-t / tau);
+    const iMa = (vout / (p.R * 1e3)) * 1e3;
+
+    const x0 = cx - 104, x1 = cx + 38, x2 = cx + 98, yT = 66, yB = 172;
+    S.vsrc(ctx, x0, 119, `${p.Vin} V`, "step");
+    S.wire(ctx, x0, 105, x0, yT); S.wire(ctx, x0, 133, x0, yB); S.gnd(ctx, x0, yB);
+    S.capH(ctx, x0, x1, yT, `C₁ = ${p.C} nF`);
+    S.wire(ctx, x1, yT, x2, yT); S.dot(ctx, x1, yT); S.term(ctx, x2, yT);
+    S.resV(ctx, x1, yT, yB, `R₁ = ${p.R} kΩ`, "right"); S.gnd(ctx, x1, yB);
+
+    drawCurrentFlow(ctx, [[x0, 105], [x0, yT], [x1, yT], [x1, yB]], ph, Math.exp(-t / tau), C_CUR);
+    vBadge(ctx, `Vout = ${vout.toFixed(2)} V`, x2, yT - 18, vout, "center");
+    vBadge(ctx, `i(t) = ${iMa.toFixed(2)} mA`, (x0+x1)/2, yT + 20, iMa, "center");
+
+    workingMsg = t < tau
+      ? `Initial edge (t < 1τ): C₁ acts as a short circuit, passing the full +${p.Vin} V step straight to R₁ (${iMa.toFixed(2)} mA).`
+      : `Decay phase: as C₁ charges toward Vin, output voltage decays exponentially to ${vout.toFixed(2)} V, blocking DC steady state.`;
+  } else if (id === "curmirror") {
+    const Iref = ((p.Vcc - 0.7) / p.Rref); // mA
+    const Iout = Iref; // ideal matched mirror
+    const Vout = Math.max(0.2, p.Vcc - Iout * p.RL);
+
+    const x1 = cx - 44, x2 = cx + 52, yTop = 26, yQ = 128, yB = 186;
+    S.wire(ctx, x1-18, yTop, x2+24, yTop, 1.5); S.txt(ctx, `VCC = +${p.Vcc} V`, cx, yTop-11, "center", 10, C_POS);
+    S.resV(ctx, x1-9, yTop, yQ-22, `RREF`, "left");
+    S.resV(ctx, x2+9, yTop, yQ-22, `RL`, "right");
+    S.bjt(ctx, x1, yQ, "Q₁", false, true);
+    S.bjt(ctx, x2, yQ, "Q₂", false, true);
+    // Diode-connect Q1 collector to common base line
+    S.wire(ctx, x1+9, yQ-22, x1+9, yQ-30); S.dot(ctx, x1+9, yQ-30);
+    S.wire(ctx, x1+9, yQ-30, x1-24, yQ-30); S.wire(ctx, x1-24, yQ-30, x1-24, yQ);
+    S.wire(ctx, x1-24, yQ, x2-20, yQ); S.dot(ctx, x1-20, yQ);
+    S.wire(ctx, x1+9, yQ+22, x1+9, yB); S.gnd(ctx, x1+9, yB);
+    S.wire(ctx, x2+9, yQ+22, x2+9, yB); S.gnd(ctx, x2+9, yB);
+
+    drawCurrentFlow(ctx, [[x1-9, yTop], [x1-9, yB]], ph, Math.min(1, Iref / 3), C_CUR);
+    drawCurrentFlow(ctx, [[x2+9, yTop], [x2+9, yB]], ph, Math.min(1, Iout / 3), C_NEG);
+    vBadge(ctx, `IREF = ${Iref.toFixed(2)} mA`, x1 - 14, 68, Iref, "right");
+    vBadge(ctx, `Iout = ${Iout.toFixed(2)} mA`, x2 + 14, 68, Iout, "left");
+
+    workingMsg = `Diode-connected Q₁ sets VBE from IREF = ${Iref.toFixed(2)} mA; matched Q₂ shares the same VBE, mirroring ${Iout.toFixed(2)} mA into RL (Vout = ${Vout.toFixed(2)} V).`;
+  } else if (id === "cascode") {
+    const gm = p.Ic / 25.85; // S
+    const Av = -gm * (p.Rc * 1e3);
+    const vi = (p.vin * 1e-3) * Math.sin(2 * Math.PI * 2 * tNorm);
+    const vo = Av * vi;
+
+    const xQ = cx - 4, yTop = 20, yQ2 = 76, yQ1 = 140, yB = 192;
+    S.wire(ctx, xQ-22, yTop, xQ+40, yTop, 1.5); S.txt(ctx, "+12 V", xQ+46, yTop, "left", 10, C_POS);
+    S.resV(ctx, xQ+9, yTop, yQ2-22, `Rc = ${p.Rc} kΩ`, "right"); S.dot(ctx, xQ+9, yQ2-22);
+    S.bjt(ctx, xQ, yQ2, "Q₂ (CB)", false, true);
+    S.wire(ctx, xQ-20, yQ2, xQ-46, yQ2); S.txt(ctx, "VBias", xQ-50, yQ2, "right", 9.8, MUTED);
+    S.wire(ctx, xQ+9, yQ2+22, xQ+9, yQ1-22);
+    S.bjt(ctx, xQ, yQ1, "Q₁ (CE)", false, true);
+    S.wire(ctx, xQ-20, yQ1, xQ-48, yQ1); S.txt(ctx, "vin", xQ-52, yQ1, "right", 9.8);
+    S.wire(ctx, xQ+9, yQ1+22, xQ+9, yB); S.gnd(ctx, xQ+9, yB);
+    S.wire(ctx, xQ+9, yQ2-22, xQ+74, yQ2-22); S.term(ctx, xQ+74, yQ2-22);
+
+    drawCurrentFlow(ctx, [[xQ+9, yTop], [xQ+9, yB]], ph, 0.55 + 0.35 * Math.sin(2*Math.PI*2*tNorm), C_CUR);
+    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+74, yQ2-40, vo, "center");
+
+    workingMsg = `Cascode stacks common-base Q₂ atop common-emitter Q₁, suppressing Miller capacitance for wide bandwidth while maintaining gain Av ≈ −gm·Rc = ${Av.toFixed(1)}×.`;
+  } else if (id === "integrator") {
+    const cyc = (tNorm * 2) % 1;
+    const isH = cyc < 0.5;
+    const vin = isH ? p.Vp : -p.Vp;
+    const slope = -vin / (p.R * 1e3 * p.C * 1e-9); // V/s
+    const vout = isH ? (p.Vp - 2 * p.Vp * (cyc * 2)) : (-p.Vp + 2 * p.Vp * ((cyc - 0.5) * 2));
+
+    const x0 = cx - 122, xN = cx - 38, xOp = cx + 12, xOut = cx + 104, yM = 110, yFb = 48, yB = 180;
+    S.vsrc(ctx, x0, 134, `${vin.toFixed(1)} V`, "step");
+    S.wire(ctx, x0, 120, x0, yM-9); S.wire(ctx, x0, 148, x0, yB); S.gnd(ctx, x0, yB);
+    S.resH(ctx, x0, xN, yM-9, `R = ${p.R} kΩ`); S.dot(ctx, xN, yM-9);
+    S.wire(ctx, xN, yM-9, xOp-24, yM-9);
+    S.opamp(ctx, xOp, yM, "U1");
+    S.wire(ctx, xN, yM-9, xN, yFb); S.capH(ctx, xN, xOut-14, yFb, `C = ${p.C} nF`);
+    S.wire(ctx, xOut-14, yFb, xOut-14, yM); S.dot(ctx, xOut-14, yM);
+    S.wire(ctx, xOp+26, yM, xOut, yM); S.term(ctx, xOut, yM);
+    S.wire(ctx, xOp-24, yM+10, xN-12, yM+10); S.wire(ctx, xN-12, yM+10, xN-12, yB); S.gnd(ctx, xN-12, yB);
+
+    drawCurrentFlow(ctx, [[x0, yM-9], [xN, yM-9], [xN, yFb], [xOut-14, yFb], [xOut-14, yM]], ph, isH ? 0.85 : -0.85, isH ? C_CUR : C_NEG);
+    vBadge(ctx, `Vout = ${vout.toFixed(2)} V`, xOut, yM + 22, vout, "center");
+
+    workingMsg = `Constant input current (${(vin/p.R).toFixed(2)} mA) charges feedback capacitor C linearly, producing a triangle ramp at slope dVout/dt = ${(slope/1e3).toFixed(2)} V/ms.`;
+  } else if (id === "flyback") {
+    const D = p.D / 100, Vout = (p.Vin / p.n) * (D / (1 - D));
+    const cyc = (tNorm * 4) % 1, isOn = cyc < D;
+
+    const x0 = cx - 122, xT = cx - 16, xC = cx + 72, xR = cx + 118, yT = 66, yB = 180;
+    S.vsrc(ctx, x0, 123, `${p.Vin} V`, "dc");
+    S.wire(ctx, x0, 109, x0, yT); S.wire(ctx, x0, 137, x0, yB); S.gnd(ctx, x0, yB);
+    // Coupled transformer symbol (primary + core bars + secondary)
+    S.wire(ctx, x0, yT, xT-16, yT);
+    for (let i=0; i<3; i++) { ctx.strokeStyle = INK; ctx.lineWidth = 1.45; ctx.beginPath(); ctx.arc(xT-16, 86+i*14, 7, -Math.PI/2, Math.PI/2); ctx.stroke(); }
+    S.wire(ctx, xT-2, 76, xT-2, 126, 1.3, MUTED); S.wire(ctx, xT+2, 76, xT+2, 126, 1.3, MUTED);
+    for (let i=0; i<3; i++) { ctx.strokeStyle = INK; ctx.lineWidth = 1.45; ctx.beginPath(); ctx.arc(xT+16, 86+i*14, 7, Math.PI/2, -Math.PI/2); ctx.stroke(); }
+    S.wire(ctx, xT-16, 121, xT-16, 136);
+    S.mosfetV(ctx, xT-22, 154, "Q₁", isOn, "left");
+    S.wire(ctx, xT-16, 172, xT-16, yB); S.gnd(ctx, xT-16, yB);
+    // Secondary diode, cap, load
+    S.wire(ctx, xT+16, yT, xC-24, yT);
+    ctx.fillStyle = !isOn ? COMP_ACTIVE : COMP_FILL;
+    ctx.strokeStyle = !isOn ? C_CUR : INK; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(xC-24, yT-8); ctx.lineTo(xC-24, yT+8); ctx.lineTo(xC-8, yT); ctx.closePath(); ctx.fill(); ctx.stroke();
+    S.wire(ctx, xC-8, yT-9, xC-8, yT+9, 1.5, !isOn ? C_CUR : INK);
+    S.txt(ctx, "D₁", xC-16, yT-18, "center", 10);
+    S.wire(ctx, xC-8, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
+    S.capV(ctx, xC, yT, yB, "100 µF", "left"); S.gnd(ctx, xC, yB);
+    S.resV(ctx, xR, yT, yB, "10 Ω", "right"); S.gnd(ctx, xR, yB);
+    S.wire(ctx, xT+16, 121, xT+16, yB); S.gnd(ctx, xT+16, yB);
+
+    if (isOn) drawCurrentFlow(ctx, [[x0, yT], [xT-16, yT], [xT-16, yB]], ph, 0.85, C_CUR);
+    else drawCurrentFlow(ctx, [[xT+16, yT], [xR, yT], [xR, yB]], ph, 0.85, C_NEG);
+    vBadge(ctx, `${Vout.toFixed(1)} V`, xR, yT - 20, Vout, "center");
+    S.txt(ctx, `${p.n}:1`, xT, 140, "center", 9.6, MUTED);
+
+    workingMsg = isOn
+      ? `Primary ON (Q₁ closed, D₁ off): magnetic energy stores in coupled inductor core (turns ${p.n}:1) from ${p.Vin} V input.`
+      : `Primary OFF (Q₁ open, D₁ forward): core reverses polarity and transfers isolated energy to secondary at Vout ≈ ${Vout.toFixed(1)} V.`;
+  } else if (id === "phaseshift") {
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(6) * p.R * 1e3 * p.C * 1e-9);
+    const vo = 5 * Math.sin(2 * Math.PI * 2 * tNorm);
+
+    const x1 = cx - 96, x2 = cx - 44, x3 = cx + 8, xOp = cx + 56, xOut = cx + 114, yM = 104, yB = 180;
+    S.opamp(ctx, xOp, yM, "U1");
+    S.wire(ctx, xOp+26, yM, xOut, yM); S.term(ctx, xOut, yM); S.dot(ctx, xOut-12, yM);
+    S.wire(ctx, xOut-12, yM, xOut-12, yB);
+    // 3-stage RC ladder feedback (-180° at f0)
+    S.capH(ctx, x1, x2, yM-9, "C"); S.dot(ctx, x2, yM-9);
+    S.capH(ctx, x2, x3, yM-9, "C"); S.dot(ctx, x3, yM-9);
+    S.capH(ctx, x3, xOp-24, yM-9, "C");
+    S.resV(ctx, x1, yM-9, yB, "R", "left"); S.gnd(ctx, x1, yB);
+    S.resV(ctx, x2, yM-9, yB, "R", "left"); S.gnd(ctx, x2, yB);
+    S.resV(ctx, x3, yM-9, yB, "R", "left"); S.gnd(ctx, x3, yB);
+    S.wire(ctx, xOp-24, yM+10, xOp-36, yM+10); S.wire(ctx, xOp-36, yM+10, xOp-36, yB-20); S.gnd(ctx, xOp-36, yB-20);
+    S.wire(ctx, xOut-12, yB-8, x1, yB-8); S.wire(ctx, x1, yB-8, x1, yM-9);
+
+    drawCurrentFlow(ctx, [[x1, yM-9], [xOp-24, yM-9]], ph, vo / 5, C_CUR);
+    vBadge(ctx, `${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
+
+    workingMsg = p.Av >= 29
+      ? `3-stage RC ladder provides −180° shift at f₀ = ${(f0/1e3).toFixed(2)} kHz (attenuation 1/29); gain |Av| = ${p.Av} ≥ 29 sustains clean sine oscillation.`
+      : `Gain |Av| = ${p.Av} < 29 is below Barkhausen threshold for the 3-stage RC ladder, so oscillations decay toward 0 V.`;
   }
 
   document.getElementById("workingText").textContent = workingMsg;
@@ -1936,6 +2112,92 @@ function computeSim(id, p) {
         { k: "L₂/L₁", v: `${(p.L2/p.L1).toFixed(2)}` },
         { k: "∠Loop", v: "360°" }
       ]
+    };
+  }
+  if (id === "rchp") {
+    const tau = p.R*1e3 * p.C*1e-9, fc = 1/(2*Math.PI*tau), tMax = 6*tau*1e6;
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tus = (i/(N-1))*tMax;
+      xs.push(tus); y1.push(p.Vin*Math.exp(-(tus*1e-6)/tau)); y2.push(p.Vin);
+    }
+    return {
+      title: "High-Pass Step Response vR(t)", xUnit: "µs", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "vOut(t)", ys: y1, col: c1, lw: 1.85 }, { name: "Vin", ys: y2, col: muted, lw: 1.1, dash: [4,4] }],
+      yMin: 0, yMax: p.Vin*1.12,
+      kpis: [{ k: "τ", v: `${(tau*1e6).toFixed(1)} µs` }, { k: "fc", v: `${(fc/1e3).toFixed(2)} kHz` }, { k: "vOut(1τ)", v: `${(p.Vin*0.3679).toFixed(2)} V` }, { k: "5τ", v: `${(5*tau*1e6).toFixed(0)} µs` }]
+    };
+  }
+  if (id === "curmirror") {
+    const Iref = (p.Vcc - 0.7) / p.Rref, xs = [], y1 = [];
+    for (let i=0; i<N; i++) {
+      const vce = (i/(N-1))*p.Vcc;
+      const ic = vce < 0.3 ? Iref * (vce / 0.3) : Iref * (1 + vce / 60);
+      xs.push(vce); y1.push(ic);
+    }
+    return {
+      title: "Mirror Output Current vs VCE", xUnit: "V", yUnit: "mA", xs, timeDomain: false,
+      traces: [{ name: "Iout (mA)", ys: y1, col: c1, lw: 1.9 }], yMin: 0, yMax: Iref * 1.4,
+      kpis: [{ k: "IREF", v: `${Iref.toFixed(2)} mA` }, { k: "Iout", v: `${Iref.toFixed(2)} mA` }, { k: "VCE,min", v: "0.3 V" }, { k: "Rout", v: "≈ 60 kΩ/I" }]
+    };
+  }
+  if (id === "cascode") {
+    const gm = p.Ic / 25.85, Av = gm * p.Rc * 1e3;
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const f = 1e4 * Math.pow(1e3, i/(N-1));
+      const mag = Av / Math.sqrt(1 + Math.pow(f / 8e6, 2));
+      const ceMag = Av / Math.sqrt(1 + Math.pow(f / 0.8e6, 2));
+      xs.push(f / 1e6); y1.push(20 * Math.log10(Math.max(1, mag))); y2.push(20 * Math.log10(Math.max(1, ceMag)));
+    }
+    return {
+      title: "Bandwidth: Cascode vs Single CE", xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
+      traces: [{ name: "Cascode", ys: y1, col: c1, lw: 1.9 }, { name: "Single CE", ys: y2, col: muted, lw: 1.2, dash: [4,4] }],
+      yMin: 0, yMax: 20 * Math.log10(Av) + 6,
+      kpis: [{ k: "|Av|", v: `${Av.toFixed(1)}×` }, { k: "gm", v: `${(gm*1e3).toFixed(1)} mS` }, { k: "BW gain", v: "≈ 10×" }, { k: "Miller", v: "Suppressed" }]
+    };
+  }
+  if (id === "integrator") {
+    const tau = p.R*1e3 * p.C*1e-9, Tms = 2 * tau * 1e3;
+    const xs = [], y1 = [], y2 = [];
+    for (let i=0; i<N; i++) {
+      const tms = (i/(N-1)) * 2 * Tms, cyc = (tms / Tms) % 1;
+      const isH = cyc < 0.5;
+      xs.push(tms); y1.push(isH ? (p.Vp - 2*p.Vp*(cyc*2)) : (-p.Vp + 2*p.Vp*((cyc-0.5)*2))); y2.push(isH ? p.Vp : -p.Vp);
+    }
+    return {
+      title: "Triangle Wave Integration", xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "Vout (tri)", ys: y1, col: c1, lw: 1.9 }, { name: "Vin (sq)", ys: y2, col: c2, lw: 1.3 }],
+      yMin: -p.Vp * 1.4, yMax: p.Vp * 1.4,
+      kpis: [{ k: "RC", v: `${(tau*1e3).toFixed(2)} ms` }, { k: "Slope", v: `${(p.Vp/(tau*1e3)).toFixed(2)} V/ms` }, { k: "Shift", v: "−90°" }, { k: "Output", v: "Triangle" }]
+    };
+  }
+  if (id === "flyback") {
+    const D = p.D/100, Vout = (p.Vin/p.n)*(D/(1-D));
+    const xs = [], y1 = [];
+    for (let i=0; i<N; i++) {
+      const d = 0.05 + (i/(N-1))*0.70;
+      xs.push(d*100); y1.push((p.Vin/p.n)*(d/(1-d)));
+    }
+    return {
+      title: `Isolated Output vs Duty (${p.n}:1)`, xUnit: "%", yUnit: "V", xs, timeDomain: false,
+      vMarker: p.D, traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.9 }], yMin: 0, yMax: Math.max(15, Vout * 2.2),
+      kpis: [{ k: "Vout", v: `${Vout.toFixed(2)} V` }, { k: "Turns", v: `${p.n}:1` }, { k: "Vds,pk", v: `${(p.Vin + p.n*Vout).toFixed(1)} V` }, { k: "Iso", v: "Galvanic" }]
+    };
+  }
+  if (id === "phaseshift") {
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(6) * p.R * 1e3 * p.C * 1e-9);
+    const Tms = (3 / f0) * 1e3, g = (p.Av - 29) * 0.14;
+    const xs = [], y1 = [];
+    for (let i=0; i<N; i++) {
+      const t = (i/(N-1)) * Tms;
+      const env = p.Av >= 29 ? Math.min(5, 2.0 * Math.exp(g * (t / Tms) * 2)) : 5 * Math.exp(g * (t / Tms) * 2.5);
+      xs.push(t); y1.push(env * Math.sin(2 * Math.PI * 3 * (i/(N-1))));
+    }
+    return {
+      title: `Phase-Shift Output (${(f0/1e3).toFixed(2)} kHz)`, xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 1.9 }], yMin: -6, yMax: 6,
+      kpis: [{ k: "f₀", v: `${(f0/1e3).toFixed(2)} kHz` }, { k: "|Aβ|", v: (p.Av/29).toFixed(2) }, { k: "Min |Av|", v: "29" }, { k: "Status", v: p.Av >= 29 ? "Sustained" : "Decaying" }]
     };
   }
   const L = p.L*1e-6, C1 = p.C1*1e-12, C2 = p.C2*1e-12;
