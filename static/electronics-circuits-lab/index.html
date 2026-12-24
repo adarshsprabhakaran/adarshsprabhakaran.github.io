@@ -561,10 +561,34 @@ function vColor(v) {
 
 // Draw animated current-flow charge dots along a polyline path [[x,y], ...]
 // rate: signed magnitude (-1..+1) controlling direction and opacity
+function conductionColors(color) {
+  if (color === C_NEG) {
+    return IS_DARK
+      ? { halo: "rgba(52, 211, 153, 0.72)", core: "#34d399", chev: "#6ee7b7" }
+      : { halo: "rgba(16, 185, 129, 0.50)", core: "#059669", chev: "#047857" };
+  }
+  if (color === C_POS) {
+    return IS_DARK
+      ? { halo: "rgba(248, 113, 113, 0.65)", core: "#f87171", chev: "#fca5a5" }
+      : { halo: "rgba(220, 38, 38, 0.42)", core: "#dc2626", chev: "#b91c1c" };
+  }
+  if (color === MUTED) {
+    return IS_DARK
+      ? { halo: "rgba(148, 163, 184, 0.35)", core: "#94a3b8", chev: "#cbd5e1" }
+      : { halo: "rgba(100, 116, 139, 0.25)", core: "#64748b", chev: "#475569" };
+  }
+  // Primary active conduction path: warm luminous yellow/gold matching active components
+  return IS_DARK
+    ? { halo: "rgba(250, 204, 21, 0.78)", core: "#fde047", chev: "#fef08a" }
+    : { halo: "rgba(234, 179, 8, 0.58)", core: "#ca8a04", chev: "#854d0e" };
+}
+
 function drawCurrentFlow(ctx, pts, phase, rate, color=C_CUR) {
   const mag = Math.abs(rate);
-  if (mag < 0.04) return;
+  if (mag < 0.04 || pts.length < 2) return;
   const dir = rate >= 0 ? 1 : -1;
+  const cc = conductionColors(color);
+
   // Compute cumulative segment lengths
   const segs = [];
   let total = 0;
@@ -577,11 +601,37 @@ function drawCurrentFlow(ctx, pts, phase, rate, color=C_CUR) {
     }
   }
   if (total < 6) return;
+
+  // Highlight the ENTIRE conduction path with a soft outer halo + bright core wire
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+
+  // Outer luminous halo
+  ctx.shadowColor = cc.halo;
+  ctx.shadowBlur = 10 + 4 * mag;
+  ctx.strokeStyle = cc.halo;
+  ctx.lineWidth = 4.6 + 2.4 * mag;
+  ctx.globalAlpha = Math.min(0.46, 0.16 + 0.30 * mag);
+  ctx.stroke();
+
+  // Bright core conduction wire highlight
+  ctx.shadowBlur = 4;
+  ctx.strokeStyle = cc.core;
+  ctx.lineWidth = 2.1 + 0.6 * mag;
+  ctx.globalAlpha = Math.min(0.95, 0.42 + 0.53 * mag);
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw crisp directional animated chevrons along the highlighted path
   const spacing = 22;
   const offset = (((phase * dir) % spacing) + spacing) % spacing;
   ctx.save();
-  ctx.globalAlpha = Math.min(0.95, 0.28 + 0.72 * mag);
-  ctx.fillStyle = color;
+  ctx.globalAlpha = Math.min(0.98, 0.45 + 0.53 * mag);
+  ctx.fillStyle = cc.chev;
   for (let d = offset; d < total; d += spacing) {
     let seg = segs[segs.length - 1];
     for (let s of segs) {
@@ -591,15 +641,14 @@ function drawCurrentFlow(ctx, pts, phase, rate, color=C_CUR) {
     const px = seg.x1 + seg.dx * f;
     const py = seg.y1 + seg.dy * f;
     const ang = Math.atan2(seg.dy * dir, seg.dx * dir);
-    // Tiny crisp directional chevron/dot
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(ang);
     ctx.beginPath();
-    ctx.moveTo(3.6, 0);
-    ctx.lineTo(-2.2, -2.3);
+    ctx.moveTo(3.8, 0);
+    ctx.lineTo(-2.3, -2.5);
     ctx.lineTo(-1.2, 0);
-    ctx.lineTo(-2.2, 2.3);
+    ctx.lineTo(-2.3, 2.5);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -2429,6 +2478,7 @@ function renderStaticMeta() {
   document.getElementById("metrics").innerHTML = sim.kpis.map(k =>
     `<span>${k.k} = <strong>${k.v}</strong></span>`
   ).join("");
+  notifyHeight();
 }
 
 function renderFrame() {
@@ -2437,7 +2487,6 @@ function renderFrame() {
   const effectiveNorm = (hoverNormX !== null && lastPlotData.timeDomain) ? hoverNormX : animNorm;
   drawSchematic(activeId, p, effectiveNorm, chargePhase);
   drawPlot(lastPlotData, effectiveNorm);
-  notifyHeight();
 }
 
 function tick(ts) {
