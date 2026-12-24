@@ -161,7 +161,7 @@
 
   .controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 10px 18px;
     margin-top: 10px;
     padding-top: 8px;
@@ -722,7 +722,7 @@ function drawSchematic(id, p, tNorm, ph) {
     // Current flows through Rin -> feedback node -> Rf -> Vout (zero into op-amp input!)
     drawCurrentFlow(ctx, [[x0, 120], [x0, 100], [xNode, 100], [xNode, 50], [xOut-20, 50], [xOut-20, 109]], ph, iRate);
     vBadge(ctx, "0 V (VGND)", xNode + 8, 152, 0, "left");
-    vBadge(ctx, `Vout = ${vo.toFixed(1)} V`, xOut - 2, 134, vo, "center");
+    vBadge(ctx, `Vout = ${vo.toFixed(2)} V`, xOut - 2, 134, vo, "center");
 
     const clipped = Math.abs(Av * vi) > 10.5;
     workingMsg = clipped
@@ -775,8 +775,8 @@ function drawSchematic(id, p, tNorm, ph) {
     S.resV(ctx, xB, 104, yGnd, "10 kΩ", "left"); S.gnd(ctx, xB, yGnd); S.dot(ctx, xB, 104);
     S.capH(ctx, xB-56, xB, 104, "Cin"); S.txt(ctx, "vin", xB-64, 104, "right", 10.5);
     S.wire(ctx, xB, 104, xQ-20, 104); S.bjt(ctx, xQ, 104, "2N3904", false, true);
-    S.resV(ctx, xQ+9, yVcc, 82, `Rc = ${p.Rc}k`, "left");
-    S.resV(ctx, xQ+9, 126, yGnd, `Re = ${p.Re}k`, "right"); S.gnd(ctx, xQ+9, yGnd);
+    S.resV(ctx, xQ+9, yVcc, 82, `Rc = ${p.Rc} kΩ`, "left");
+    S.resV(ctx, xQ+9, 126, yGnd, `Re = ${p.Re} kΩ`, "right"); S.gnd(ctx, xQ+9, yGnd);
     S.dot(ctx, xQ+9, 76);
     S.capH(ctx, xQ+9, xQ+82, 76, "Cout"); S.term(ctx, xQ+82, 76);
 
@@ -887,7 +887,7 @@ function drawSchematic(id, p, tNorm, ph) {
 
     const xQ = cx, yQ = 58, yTank = 128, yB = 178;
     S.bjt(ctx, xQ, yQ, "2N3904", false, true);
-    S.resV(ctx, xQ+9, 14, yQ-22, "Rc", "right"); S.wire(ctx, xQ-10, 14, xQ+28, 14, 1.5); S.txt(ctx, "+9 V", xQ+33, 14, "left", 10, C_POS); S.dot(ctx, xQ+9, yQ-22);
+    S.resV(ctx, xQ+9, 20, yQ-22, "Rc", "right"); S.wire(ctx, xQ-10, 20, xQ+28, 20, 1.5); S.txt(ctx, "+9 V", xQ+33, 20, "left", 10, C_POS); S.dot(ctx, xQ+9, yQ-22);
     S.wire(ctx, xQ+9, yQ+22, xQ+9, yQ+30); S.gnd(ctx, xQ+9, yQ+30);
     S.wire(ctx, xQ-20, yQ, cx-100, yQ); S.wire(ctx, cx-100, yQ, cx-100, yTank);
     S.wire(ctx, xQ+9, yQ-18, cx+100, yQ-18); S.wire(ctx, cx+100, yQ-18, cx+100, yTank);
@@ -1077,7 +1077,7 @@ function computeSim(id, p) {
         { k: "Q", v: Q.toFixed(3) },
         { k: "L", v: `${(L*1e6).toFixed(2)} µH` },
         { k: "C", v: `${(C*1e12).toFixed(1)} pF` },
-        { k: "S₁₁(f₀)", v: "< −40 dB" }
+        { k: "S₁₁(f₀)", v: "−40 dB max" }
       ]
     };
   }

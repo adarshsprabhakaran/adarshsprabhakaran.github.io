@@ -19,7 +19,7 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -122,7 +122,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -214,7 +214,7 @@ plt.tight_layout(); plt.show()
 2. **Closed-Loop Bandwidth vs. Noise Gain (TI Analog Interview):** An op-amp with GBW = 11 MHz is configured as an inverting amplifier with R<sub>in</sub> = 1 kΩ and R<sub>f</sub> = 10 kΩ. What is its −3 dB bandwidth?  
    *Answer:* Noise gain is 1 + R<sub>f</sub>/R<sub>in</sub> = 11, so f<sub>-3dB</sub> = 11 MHz/11 = <strong>1 MHz</strong> (not 1.1 MHz).
 3. **Finite Open-Loop Gain Error (GATE ECE Pattern):** If the op-amp in Problem 1 has a finite DC open-loop gain A<sub>OL</sub> = 1000, calculate the actual closed-loop gain.  
-   *Answer:* A<sub>CL</sub> = \frac-R<sub>f</sub>/R<sub>in</sub>1 + (1 + R<sub>f</sub>/R<sub>in</sub>)/A<sub>OL</sub> = (−10)/(1 + 11/1000) = <strong>-9.891</strong> (1.09% gain error).
+   *Answer:* A<sub>CL</sub> = (−R<sub>f</sub>/R<sub>in</sub>) / [1 + (1 + R<sub>f</sub>/R<sub>in</sub>)/A<sub>OL</sub>] = (−10) / (1 + 11/1000) = <strong>−9.891</strong> (1.09% gain error).
 4. **Input Bias Current Offset Cancellation:** An inverting amplifier uses R<sub>in</sub> = 10 kΩ and R<sub>f</sub> = 90 kΩ. What compensation resistor R<sub>c</sub> should be placed between the non-inverting pin and ground to minimize bias-current offset?  
    *Answer:* R<sub>c</sub> = R<sub>in</sub> ∥ R<sub>f</sub> = (10k× 90k)/(100k) = <strong>9 kΩ</strong>.
 5. **Slew-Rate Limiting:** An op-amp with slew rate SR = 0.5 V/µs outputs a 5 V<sub>peak</sub> sine wave. What is the maximum distortion-free full-power bandwidth f<sub>max</sub>?  
@@ -227,7 +227,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -324,7 +324,7 @@ plt.tight_layout(); plt.show()
 3. **Inductor Ripple & CCM Boundary:** A 12 V → 5 V buck converter operates at f<sub>sw</sub> = 100 kHz with L = 100 µH. Find Δ I<sub>L</sub> and the minimum load current to remain in CCM.  
    *Answer:* D = 5/12 = 0.4167 ⇒ Δ I<sub>L</sub> = (5(1 - 0.4167))/(100× 10<sup>-6)× 10<sup>5</sup></sup> = <strong>0.292 A</strong>; I<sub>out,crit</sub> = Δ I<sub>L</sub>/2 = <strong>0.146 A</strong>.
 4. **Output Capacitor Sizing (TI SLVA477C):** For the converter in Problem 3, find the minimum ideal capacitance C to keep peak-to-peak output voltage ripple Δ V<sub>out</sub> ≤ 10 mV.  
-   *Answer:* C = (Δ I<sub>L</sub>)/(8 f<sub>sw) Δ V_out</sub> = (0.292)/(8 × 10<sup>5</sup> × 0.01) = <strong>36.5 µF</strong> (neglecting ESR).
+   *Answer:* C = ΔI<sub>L</sub> / (8 f<sub>sw</sub> ΔV<sub>out</sub>) = 0.292 / (8 × 10<sup>5</sup> × 0.01) = <strong>36.5 µF</strong> (neglecting ESR).
 5. **Diode vs. Synchronous MOSFET Conduction Loss:** At I<sub>out</sub> = 2 A, D = 0.417, compare freewheeling conduction loss between a Schottky diode (V<sub>F</sub> = 0.45 V) and a synchronous MOSFET (R<sub>DS,on</sub> = 20 mΩ).  
    *Answer:* Diode: P<sub>D</sub> = (1-D) V<sub>F</sub> I<sub>out</sub> = 0.583 × 0.45 × 2 = <strong>0.525 W</strong>. Sync MOSFET: P<sub>M</sub> = (1-D) I<sub>out</sub><sup>2</sup> R<sub>DS,on</sub> = 0.583 × 4 × 0.02 = <strong>0.047 W</strong> (>11× lower loss).
 
@@ -335,7 +335,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -443,7 +443,7 @@ plt.tight_layout(); plt.show()
 4. **DC Load-Line Limits:** For Problem 1, find the cutoff voltage V<sub>CE,cutoff</sub> and ideal saturation current I<sub>C,sat</sub>.  
    *Answer:* V<sub>CE,cutoff</sub> = V<sub>CC</sub> = <strong>9 V</strong>; I<sub>C,sat</sub> ≈ V<sub>CC</sub>/(R<sub>C</sub> + R<sub>E</sub>) = 9/4.3k = <strong>2.09 mA</strong>.
 5. **Low-Frequency Input Corner:** If C<sub>in</sub> = 1 µF feeds the base with R<sub>in,total</sub> = R<sub>s</sub> + (R<sub>TH</sub> ∥ (β+1)(R<sub>E</sub>+r<sub>e</sub>)) ≈ 12.3 kΩ, calculate the lower −3 dB cutoff frequency f<sub>L</sub>.  
-   *Answer:* f<sub>L</sub> = (1)/(2π R<sub>in,total) C_in</sub> = (1)/(2π × 12.3× 10<sup>3</sup> × 10<sup>-6)</sup> ≈ <strong>12.9 Hz</strong>.
+   *Answer:* f<sub>L</sub> = 1 / (2π R<sub>in,total</sub> C<sub>in</sub>) = 1 / (2π × 12.3 × 10<sup>3</sup> × 10<sup>−6</sup>) ≈ <strong>12.9 Hz</strong>.
 
 ---
 
@@ -452,7 +452,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -549,11 +549,11 @@ plt.tight_layout(); plt.show()
 2. **Maximum Load Power & Efficiency:** A Class-AB amplifier operates on ± 12 V rails driving an 8 Ω speaker with a maximum undistorted peak swing of 10 V. Find P<sub>L,max</sub> and ideal efficiency η at that swing.  
    *Answer:* P<sub>L,max</sub> = (10<sup>2</sup>)/(2 × 8) = <strong>6.25 W</strong>; η = (π)/(4)(V<sub>p</sub>)/(V<sub>CC)</sub> = 78.54% × (10)/(12) = <strong>65.45%</strong>.
 3. **Worst-Case Heatsink Sizing:** For the ± 12 V, 8 Ω stage in Problem 2, calculate the maximum power dissipated in **each** output transistor and the peak output voltage where it occurs.  
-   *Answer:* Occurs at V<sub>p</sub> = (2)/(π) V<sub>CC</sub> = <strong>7.64 V</strong>, with P<sub>D,each</sub> = \fracV<sub>CC</sub><sup>2</sup>π<sup>2</sup> R<sub>L</sub> = (144)/(9.87 × 8) = <strong>1.82 W</strong> per transistor.
+   *Answer:* Occurs at V<sub>p</sub> = (2/π) V<sub>CC</sub> = <strong>7.64 V</strong>, with P<sub>D,each</sub> = V<sub>CC</sub><sup>2</sup> / (π<sup>2</sup> R<sub>L</sub>) = 144 / (9.87 × 8) = <strong>1.82 W</strong> per transistor.
 4. **Thermal Tracking:** Why are the bias diodes (D<sub>1</sub>, D<sub>2</sub>) or a V<sub>BE</sub> multiplier thermally coupled to the output transistors' heatsink?  
-   *Answer:* Because V<sub>BE</sub> has a negative temperature coefficient (≈ −2 mV/^°C). As output BJTs heat up, thermally coupled diodes drop their forward voltage at the same rate, keeping quiescent bias current stable and preventing **thermal runaway**.
+   *Answer:* Because V<sub>BE</sub> has a negative temperature coefficient (≈ −2 mV/°C). As output BJTs heat up, thermally coupled diodes drop their forward voltage at the same rate, keeping quiescent bias current stable and preventing **thermal runaway**.
 5. **Conduction Angle Comparison:** State the conduction angle θ of each transistor for Class A, Class AB, Class B, and Class C amplifiers.  
-   *Answer:* Class A: 360^°; Class AB: 180^° < θ < 360^°; Class B: 180^°; Class C: < 180^°.
+   *Answer:* Class A: 360°; Class AB: 180° < θ < 360°; Class B: 180°; Class C: < 180°.
 
 ---
 
@@ -562,7 +562,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -666,7 +666,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -770,12 +770,12 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=5" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=6" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
 
-A **Colpitts oscillator** uses a capacitive voltage divider (C<sub>1</sub>, C<sub>2</sub>) in parallel with an inductor L to form a π-network resonant tank that supplies 180^° of phase shift at resonance (combining with the 180^° inversion of a common-emitter BJT to satisfy the **Barkhausen 360^° phase criterion**):
+A **Colpitts oscillator** uses a capacitive voltage divider (C<sub>1</sub>, C<sub>2</sub>) in parallel with an inductor L to form a π-network resonant tank that supplies 180° of phase shift at resonance (combining with the 180° inversion of a common-emitter BJT to satisfy the **Barkhausen 360° phase criterion**):
 
 $$
 \begin{aligned}
