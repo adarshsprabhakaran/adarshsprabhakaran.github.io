@@ -14,15 +14,17 @@ layoutBackgroundBlur: true
 
 Interactive circuit workbench and first-principles engineering reference. Every circuit below includes an embedded **live interactive schematic & oscilloscope**, a runnable **LTspice `.cir` netlist**, a **Python simulation script**, **practical industry applications**, and **5 curated GATE / interview problems**.
 
-## 1. RC Low-Pass Filter & Transient Response
+## Fundamentals & Passive Networks
 
-### Interactive Circuit Simulation
+### 1. RC Low-Pass Filter & Transient Response
+
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory & Key Equations
 
 A series resistor R and shunt capacitor C form a first-order low-pass network with time constant τ = RC and −3 dB corner frequency:
 
@@ -45,7 +47,7 @@ $$
 
 At t = τ, v<sub>C</sub> reaches **63.2%** of its final change; at t = 5τ, it reaches **99.3%**. Above f<sub>c</sub>, gain rolls off at **−20 dB/decade**.
 
-### LTspice Netlist (`rc_lowpass.cir`)
+#### LTspice Netlist (`rc_lowpass.cir`)
 
 
 ```spice
@@ -61,7 +63,7 @@ C1  out 0 100n
 .end
 ```
 
-### Python Simulation (Transient + Bode Plot)
+#### Python Simulation (Transient + Bode Plot)
 
 ```python
 import numpy as np
@@ -96,14 +98,14 @@ ax2.set_xlabel("Frequency (Hz)"); ax2.set_ylabel("Magnitude (dB)"); ax2.grid(Tru
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **Automotive & Embedded ADC Anti-Aliasing:** Placed ahead of MCU ADC pins (e.g., battery voltage dividers and NTC thermistor inputs) to suppress high-frequency switching noise and prevent aliasing.
 - **Switch Debouncing:** Paired with a Schmitt trigger on mechanical pushbuttons to filter 2–5 ms contact bounce before digital GPIO inputs.
 - **PWM-to-Analog DAC:** Averages a fixed-frequency microcontroller PWM signal into a smooth DC control voltage for dimmers, fans, and bias references.
 - **Audio & Power Rail Filtering:** Removes ultrasonic switching ripple on analog reference rails and sets low-frequency roll-off in passive tone networks.
 
-### Practice Problems (GATE & Analog Interview)
+#### Practice Problems (GATE & Analog Interview)
 
 1. **First-Order Charging Time (GATE Foundation):** An uncharged 10 µF capacitor is connected through a 10 kΩ resistor to a 12 V DC source at t = 0. Find v<sub>C</sub>(t) at t = 0.1 s and the time required to reach 9 V.  
    *Answer:* τ = 0.1 s ⇒ v<sub>C</sub>(0.1) = 12(1 - e<sup>-1</sup>) = <strong>7.58 V</strong>; t = -τ ln(1 - 9/12) = 0.1 ln 4 = <strong>0.1386 s</strong>.
@@ -117,15 +119,45 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 2. Inverting Op-Amp Amplifier (Gain −10)
+### 2. Series RLC Band-Pass Filter
 
-### Interactive Circuit Simulation
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory
+
+$$
+f_0 = \frac{1}{2\pi\sqrt{L C}}, \qquad Q = \frac{1}{R}\sqrt{\frac{L}{C}}, \qquad \text{BW} = \frac{f_0}{Q}
+$$
+
+### 3. Full-Wave Bridge Rectifier
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+V_{\text{DC,pk}} \approx V_p - 2 V_D, \qquad \Delta V_{\text{ripple}} \approx \frac{V_{\text{DC,pk}}}{2 f_{\text{line}} R_L C}
+$$
+
+## Analog & Active Circuits
+
+### 4. Inverting Op-Amp Amplifier (Gain −10)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory & Key Equations
 
 With negative feedback and the non-inverting terminal grounded, the inverting node sits at **virtual ground** (v_- ≈ 0 V). Since negligible current enters the op-amp input:
 
@@ -140,7 +172,7 @@ For a real op-amp with finite Gain-Bandwidth Product (GBW), the closed-loop −3
 
 $$f_{-3\text{dB}} = \frac{\text{GBW}}{1 + \frac{R_f}{R_{in}}}$$
 
-### LTspice Netlist (`inverting_opamp.cir`)
+#### LTspice Netlist (`inverting_opamp.cir`)
 
 ```spice
 * Inverting Op-Amp Amplifier (Gain = -10, Rin = 1k, Rf = 10k)
@@ -161,7 +193,7 @@ XU1 0 inv vcc vee out UniversalOpamp2 Avol=1Meg GBW=10Meg Slew=10Meg
 .end
 ```
 
-### Python Simulation (Finite GBW & Rail Clipping)
+#### Python Simulation (Finite GBW & Rail Clipping)
 
 ```python
 import numpy as np
@@ -200,14 +232,14 @@ ax2.set_xlabel("Frequency (Hz)"); ax2.set_ylabel("Gain (dB)"); ax2.grid(True, wh
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **Audio Summing Mixers:** Multiple input channels meet at the virtual ground without loading each other, enabling clean multi-channel automotive and studio audio mixing.
 - **Photodiode Transimpedance Amplifiers (TIA):** Removing R<sub>in</sub> turns the stage into a current-to-voltage converter for optical sensors and LiDAR receivers.
 - **Sensor Scaling & Attenuation:** Unlike non-inverting amplifiers (|A<sub>v</sub>| ≥ 1), inverting topologies support gains less than 1 to scale high-voltage sensors down to ADC input ranges.
 - **Active Integrators & Filters:** Replacing R<sub>f</sub> with a capacitor or parallel R<sub>f</sub> ∥ C<sub>f</sub> forms precision integrators and single-pole active low-pass filters.
 
-### Practice Problems (GATE & Analog Interview)
+#### Practice Problems (GATE & Analog Interview)
 
 1. **Basic Gain & Output (GATE Practice):** An ideal inverting op-amp has R<sub>in</sub> = 10 kΩ, R<sub>f</sub> = 100 kΩ, and V<sub>in</sub> = 0.2 V. Find V<sub>out</sub> and the input current I<sub>in</sub>.  
    *Answer:* A<sub>v</sub> = −10 ⇒ V<sub>out</sub> = <strong>-2 V</strong>; I<sub>in</sub> = 0.2 V/10 kΩ = <strong>20 µA</strong>.
@@ -222,15 +254,241 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 3. Buck DC-DC Converter (12 V → 5 V, 1 A)
+### 5. Sallen-Key 2nd-Order Low-Pass Filter
 
-### Interactive Circuit Simulation
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory
+
+The **Sallen-Key** unity-gain topology implements a 2nd-order active low-pass filter with a single op-amp buffer and a **−40 dB/decade** roll-off above f<sub>0</sub>. With equal resistors R<sub>1</sub> = R<sub>2</sub> = R:
+
+$$
+\begin{aligned}
+f_0 &= \frac{1}{2\pi R\sqrt{C_1 C_2}} \\
+Q &= \frac{1}{2}\sqrt{\frac{C_1}{C_2}}
+\end{aligned}
+$$
+
+Setting C<sub>1</sub> = 2 C<sub>2</sub> gives Q = 0.707 (**Butterworth** maximally flat magnitude response).
+
+#### LTspice Netlist (`.cir`)
+
+```spice
+* Sallen-Key 2nd-Order Butterworth Low-Pass Filter
+V1 in 0 AC 1
+R1 in n1 10k
+R2 n1 n2 10k
+C1 n1 out 22n
+C2 n2 0 11n
+X1 n2 out out opamp
+.ac dec 100 100 100k
+.end
+```
+
+#### Practice Problem
+
+1. For R = 10 kΩ, C<sub>1</sub> = 22 nF, C<sub>2</sub> = 11 nF, find f<sub>0</sub> and Q.
+   *Answer:* f<sub>0</sub> = 1 / (2π × 10<sup>4</sup> × √(22×11)×10<sup>−9</sup>) ≈ **1.02 kHz**, Q = 0.5√2 ≈ **0.707** (Butterworth).
+
+### 6. Common-Emitter BJT Amplifier (2N3904)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory & Key Equations
+
+Using Thévenin's equivalent for the base voltage divider (R<sub>1</sub>, R<sub>2</sub>):
+
+$$
+\begin{aligned}
+V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2} \\
+R_{TH} = R_1 \parallel R_2 \\
+I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}
+\end{aligned}
+$$
+
+With I<sub>C</sub> = β I<sub>B</sub> and V<sub>CE</sub> = V<sub>CC</sub> - I<sub>C</sub> R<sub>C</sub> - I<sub>E</sub> R<sub>E</sub>, the small-signal midband voltage gain (with AC load R<sub>L</sub> and thermal resistance r<sub>e</sub> = V<sub>T</sub> / I<sub>E</sub> ≈ 26 mV/I<sub>E</sub>) is:
+
+$$
+\begin{aligned}
+A_v \approx -\frac{R_C \parallel R_L}{R_E + r_e} \\
+(\text{unbypassed } R_E) \\
+A_v \approx -\frac{R_C \parallel R_L}{r_e} \\
+(\text{bypassed } R_E)
+\end{aligned}
+$$
+
+#### LTspice Netlist (`ce_bjt_amp.cir`)
+
+```spice
+* Common-Emitter BJT Amplifier (2N3904, VCC = 9 V, Unbypassed RE)
+Vcc  vcc 0   DC 9
+Vin  in  0   SIN(0 50m 1k) AC 1
+
+R1   vcc b   47k
+R2   b   0   10k
+Rc   vcc c   3.3k
+Re   e   0   1k
+Cin  in  b   1u
+Cout c   out 1u
+Rload out 0  10k
+
+Q1   c b e 2N3904
+.model 2N3904 NPN(Is=6.734f Bf=100 Vaf=74.03 Ikf=0.06678)
+
+.op
+.tran 0 3m 0 1u
+* .ac dec 100 1 10Meg
+.backanno
+.end
+```
+
+#### Python Simulation (Q-Point, Load Line & Midband Gain)
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vcc, R1, R2, Rc, Re, RL = 9.0, 47e3, 10e3, 3.3e3, 1e3, 10e3
+beta, Vbe, Vt = 100.0, 0.70, 26e-3
+
+# DC Q-point
+Vth = Vcc * R2 / (R1 + R2)
+Rth = (R1 * R2) / (R1 + R2)
+Ib = (Vth - Vbe) / (Rth + (beta + 1) * Re)
+Ic = beta * Ib
+Ie = (beta + 1) * Ib
+Ve = Ie * Re
+Vc = Vcc - Ic * Rc
+Vce = Vc - Ve
+
+# Small-signal midband gain
+re = Vt / Ie
+Rac = (Rc * RL) / (Rc + RL)
+Av_unbypassed = -Rac / (Re + re)
+Av_bypassed = -Rac / re
+
+print(f"Vth={Vth:.3f} V, Rth={Rth/1e3:.2f} kOhm")
+print(f"Q-Point: Ic={Ic*1e3:.3f} mA, Vce={Vce:.2f} V, re={re:.1f} Ohm")
+print(f"Gain (unbypassed RE) = {Av_unbypassed:.2f} V/V | (bypassed RE) = {Av_bypassed:.1f} V/V")
+
+# Plot DC Load Line
+vce_line = np.linspace(0, Vcc, 100)
+ic_line = (Vcc - vce_line) / (Rc + Re) * 1e3
+plt.figure(figsize=(7, 4.5))
+plt.plot(vce_line, ic_line, label="DC Load Line")
+plt.scatter([Vce], [Ic * 1e3], color="red", zorder=5, label=f"Q-Point ({Vce:.2f} V, {Ic*1e3:.2f} mA)")
+plt.title("Common-Emitter DC Load Line & Operating Point")
+plt.xlabel("Vce (V)"); plt.ylabel("Ic (mA)"); plt.grid(True); plt.legend()
+plt.tight_layout(); plt.show()
+```
+
+#### Practical Industry Applications
+
+- **Discrete Audio & Microphone Preamplifiers:** Low-noise voltage gain stages ahead of tone controls and power amplifiers.
+- **RF & IF Tuned Amplifiers:** Replacing R<sub>C</sub> with an LC tank (e.g., 10.7 MHz FM IF stage) creates narrowband high-gain RF stages.
+- **Sensor & Actuator Front Ends:** Amplifies millivolt transducer outputs or converts logic-level signals into higher-voltage drive swings.
+
+#### Practice Problems (Analog Design & GATE)
+
+1. **Q-Point Calculation:** For V<sub>CC</sub> = 9 V, R<sub>1</sub> = 47 kΩ, R<sub>2</sub> = 10 kΩ, R<sub>C</sub> = 3.3 kΩ, R<sub>E</sub> = 1 kΩ, β = 100, V<sub>BE</sub> = 0.7 V, compute I<sub>C</sub> and V<sub>CE</sub>.  
+   *Answer:* V<sub>TH</sub> = 1.58 V, R<sub>TH</sub> = 8.25 kΩ ⇒ I<sub>B</sub> = 8.05 µA, I<sub>C</sub> = <strong>0.805 mA</strong>, V<sub>CE</sub> = <strong>5.53 V</strong> (forward-active).
+2. **Effect of Emitter Bypass Capacitor:** In Problem 1 with R<sub>L</sub> = 10 kΩ, compare the midband voltage gain A<sub>v</sub> without and with a large bypass capacitor across R<sub>E</sub>.  
+   *Answer:* r<sub>e</sub> = 32 Ω, R<sub>C</sub> ∥ R<sub>L</sub> = 2.48 kΩ. Unbypassed: A<sub>v</sub> = −2480/(1000+32) = <strong>-2.40 V/V</strong>. Bypassed: A<sub>v</sub> = −2480/32 = <strong>-77.5 V/V</strong> (higher gain, lower linearity/input impedance).
+3. **Bias Stability Rule:** Why is R<sub>TH</sub> \ll (β + 1)R<sub>E</sub> required in voltage-divider biasing?  
+   *Answer:* It makes I<sub>C</sub> ≈ (V<sub>TH</sub> - V<sub>BE</sub>)/R<sub>E</sub>, rendering the Q-point nearly independent of device-to-device β variation and temperature drift.
+4. **DC Load-Line Limits:** For Problem 1, find the cutoff voltage V<sub>CE,cutoff</sub> and ideal saturation current I<sub>C,sat</sub>.  
+   *Answer:* V<sub>CE,cutoff</sub> = V<sub>CC</sub> = <strong>9 V</strong>; I<sub>C,sat</sub> ≈ V<sub>CC</sub>/(R<sub>C</sub> + R<sub>E</sub>) = 9/4.3k = <strong>2.09 mA</strong>.
+5. **Low-Frequency Input Corner:** If C<sub>in</sub> = 1 µF feeds the base with R<sub>in,total</sub> = R<sub>s</sub> + (R<sub>TH</sub> ∥ (β+1)(R<sub>E</sub>+r<sub>e</sub>)) ≈ 12.3 kΩ, calculate the lower −3 dB cutoff frequency f<sub>L</sub>.  
+   *Answer:* f<sub>L</sub> = 1 / (2π R<sub>in,total</sub> C<sub>in</sub>) = 1 / (2π × 12.3 × 10<sup>3</sup> × 10<sup>−6</sup>) ≈ <strong>12.9 Hz</strong>.
+
+---
+
+### 7. Inverting Schmitt Trigger (Hysteresis Comparator)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+\beta = \frac{R_1}{R_1 + R_2}, \qquad V_{TH\pm} = \pm \beta\,V_{\text{sat}}
+$$
+
+### 8. 3-Op-Amp Instrumentation Amplifier
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+A_v = \left(1 + \frac{2 R_1}{R_G}\right)\frac{R_3}{R_2}
+$$
+
+### 9. Wien-Bridge Sine Oscillator
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+A **Wien-bridge oscillator** pairs a frequency-selective RC lead-lag network on the non-inverting input with a non-inverting op-amp amplifier on the inverting input. At resonance, the bridge has **0° phase shift** and attenuation β = 1/3:
+
+$$
+\begin{aligned}
+f_0 &= \frac{1}{2\pi R C} \\
+A_v &= 1 + \frac{R_f}{R_g} \ge 3
+\end{aligned}
+$$
+
+#### LTspice Netlist (`.cir`)
+
+```spice
+* Wien-Bridge Audio Oscillator (~1.06 kHz)
+R1 out n1 10k
+C1 n1 vp 15n
+R2 vp 0 10k
+C2 vp 0 15n
+Rf out vn 21k
+Rg vn 0 10k
+E1 out 0 vp vn 1e5
+.tran 0 20m 0 10u
+.end
+```
+
+#### Practice Problem
+
+1. Why must the non-inverting gain exceed 3 slightly at start-up?
+   *Answer:* Because the RC bridge attenuates the signal to 1/3 at f<sub>0</sub>; starting with A<sub>v</sub> ≈ 3.1 ensures |Aβ| > 1 so noise grows into a sustained sine wave before amplitude limiting settles |Aβ| = 1.
+
+## Power Electronics
+
+### 10. Buck DC-DC Converter (12 V → 5 V, 1 A)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory & Key Equations
 
 In Continuous Conduction Mode (CCM), inductor volt-second balance over one switching period T<sub>s</sub> = 1/f<sub>sw</sub> gives:
 
@@ -245,7 +503,7 @@ $$
 - **CCM/DCM Boundary:** The converter enters Discontinuous Conduction Mode (DCM) when load current drops below I<sub>out,crit</sub> = (Δ I<sub>L</sub>)/(2).
 - **First-Pass Sizing (12 V → 5 V, 1 A, 100 kHz, 30% ripple):** D = 0.417, Δ I<sub>L</sub> = 0.3 A, L<sub>min</sub> = (5(12-5))/(0.3 × 10<sup>5</sup> × 12) = 97.2 µH → <strong>100 µH</strong>.
 
-### LTspice Netlist (`buck_12v_5v.cir`)
+#### LTspice Netlist (`buck_12v_5v.cir`)
 
 ```spice
 * Open-Loop Buck Converter: 12 V -> 5 V, 1 A, fsw = 100 kHz
@@ -267,7 +525,7 @@ Rload out 0   5
 .end
 ```
 
-### Python Simulation (Exact Switched ODE Solver)
+#### Python Simulation (Exact Switched ODE Solver)
 
 ```python
 import numpy as np
@@ -309,13 +567,13 @@ ax2.set_xlabel("Time (ms)"); ax2.set_ylabel("Vout (V)"); ax2.grid(True); ax2.leg
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **Data Center Power Delivery (Microsoft / Google):** 48 V → 12 V and 12 V → 0.8–1.8 V multi-phase synchronous buck Voltage Regulator Modules (VRMs) powering server CPUs, GPUs, and AI accelerators.
 - **Automotive ECU & IVI Power Trees:** Wide-input buck regulators stepping 12 V / 24 V battery rails down to 5 V, 3.3 V, and 1.1 V SoC/display rails (surviving load-dump and cold-crank transients).
 - **Consumer Electronics & USB-PD:** High-frequency (500 kHz – 2.2 MHz) synchronous buck converters inside laptops, smartphones, and fast chargers for >94% efficiency.
 
-### Practice Problems (GATE EE & TI SLVA477C)
+#### Practice Problems (GATE EE & TI SLVA477C)
 
 1. **Inductor Volt-Second Balance (GATE EE 2016 Shift 1):** In a steady-state ideal buck converter, the inductor voltage is +30 V during T<sub>on</sub> and −20 V during T<sub>off</sub>. Find the duty cycle D and input voltage V<sub>g</sub>.  
    *Answer:* V<sub>L,off</sub> = -V<sub>o</sub> = −20 V ⇒ V<sub>o</sub> = 20 V; V<sub>g</sub> - V<sub>o</sub> = 30 V ⇒ V<sub>g</sub> = <strong>50 V</strong>; D = 20/50 = <strong>0.4</strong>.
@@ -330,132 +588,69 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 4. Common-Emitter BJT Amplifier (2N3904)
+### 11. Boost DC-DC Step-Up Converter
 
-### Interactive Circuit Simulation
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory
 
-Using Thévenin's equivalent for the base voltage divider (R<sub>1</sub>, R<sub>2</sub>):
+The **boost converter** steps a lower DC input voltage up to a higher regulated output by storing energy in L<sub>1</sub> while Q<sub>1</sub> is ON, then releasing it in series with V<sub>in</sub> through Schottky diode D<sub>1</sub> while Q<sub>1</sub> is OFF (in CCM):
 
 $$
 \begin{aligned}
-V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2} \\
-R_{TH} = R_1 \parallel R_2 \\
-I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}
+V_{out} &= \frac{V_{in}}{1 - D} \\
+\Delta I_L &= \frac{V_{in}\,D}{L\,f_{sw}}
 \end{aligned}
 $$
 
-With I<sub>C</sub> = β I<sub>B</sub> and V<sub>CE</sub> = V<sub>CC</sub> - I<sub>C</sub> R<sub>C</sub> - I<sub>E</sub> R<sub>E</sub>, the small-signal midband voltage gain (with AC load R<sub>L</sub> and thermal resistance r<sub>e</sub> = V<sub>T</sub> / I<sub>E</sub> ≈ 26 mV/I<sub>E</sub>) is:
+#### Practice Problem
 
-$$
-\begin{aligned}
-A_v \approx -\frac{R_C \parallel R_L}{R_E + r_e} \\
-(\text{unbypassed } R_E) \\
-A_v \approx -\frac{R_C \parallel R_L}{r_e} \\
-(\text{bypassed } R_E)
-\end{aligned}
-$$
+1. A boost converter steps V<sub>in</sub> = 5 V to V<sub>out</sub> = 12 V in CCM. Find the ideal duty cycle D.
+   *Answer:* D = 1 − (V<sub>in</sub> / V<sub>out</sub>) = 1 − 5/12 = **58.3%**.
 
-### LTspice Netlist (`ce_bjt_amp.cir`)
+### 12. Inverting Buck-Boost DC-DC Converter
 
-```spice
-* Common-Emitter BJT Amplifier (2N3904, VCC = 9 V, Unbypassed RE)
-Vcc  vcc 0   DC 9
-Vin  in  0   SIN(0 50m 1k) AC 1
-
-R1   vcc b   47k
-R2   b   0   10k
-Rc   vcc c   3.3k
-Re   e   0   1k
-Cin  in  b   1u
-Cout c   out 1u
-Rload out 0  10k
-
-Q1   c b e 2N3904
-.model 2N3904 NPN(Is=6.734f Bf=100 Vaf=74.03 Ikf=0.06678)
-
-.op
-.tran 0 3m 0 1u
-* .ac dec 100 1 10Meg
-.backanno
-.end
-```
-
-### Python Simulation (Q-Point, Load Line & Midband Gain)
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-Vcc, R1, R2, Rc, Re, RL = 9.0, 47e3, 10e3, 3.3e3, 1e3, 10e3
-beta, Vbe, Vt = 100.0, 0.70, 26e-3
-
-# DC Q-point
-Vth = Vcc * R2 / (R1 + R2)
-Rth = (R1 * R2) / (R1 + R2)
-Ib = (Vth - Vbe) / (Rth + (beta + 1) * Re)
-Ic = beta * Ib
-Ie = (beta + 1) * Ib
-Ve = Ie * Re
-Vc = Vcc - Ic * Rc
-Vce = Vc - Ve
-
-# Small-signal midband gain
-re = Vt / Ie
-Rac = (Rc * RL) / (Rc + RL)
-Av_unbypassed = -Rac / (Re + re)
-Av_bypassed = -Rac / re
-
-print(f"Vth={Vth:.3f} V, Rth={Rth/1e3:.2f} kOhm")
-print(f"Q-Point: Ic={Ic*1e3:.3f} mA, Vce={Vce:.2f} V, re={re:.1f} Ohm")
-print(f"Gain (unbypassed RE) = {Av_unbypassed:.2f} V/V | (bypassed RE) = {Av_bypassed:.1f} V/V")
-
-# Plot DC Load Line
-vce_line = np.linspace(0, Vcc, 100)
-ic_line = (Vcc - vce_line) / (Rc + Re) * 1e3
-plt.figure(figsize=(7, 4.5))
-plt.plot(vce_line, ic_line, label="DC Load Line")
-plt.scatter([Vce], [Ic * 1e3], color="red", zorder=5, label=f"Q-Point ({Vce:.2f} V, {Ic*1e3:.2f} mA)")
-plt.title("Common-Emitter DC Load Line & Operating Point")
-plt.xlabel("Vce (V)"); plt.ylabel("Ic (mA)"); plt.grid(True); plt.legend()
-plt.tight_layout(); plt.show()
-```
-
-### Practical Industry Applications
-
-- **Discrete Audio & Microphone Preamplifiers:** Low-noise voltage gain stages ahead of tone controls and power amplifiers.
-- **RF & IF Tuned Amplifiers:** Replacing R<sub>C</sub> with an LC tank (e.g., 10.7 MHz FM IF stage) creates narrowband high-gain RF stages.
-- **Sensor & Actuator Front Ends:** Amplifies millivolt transducer outputs or converts logic-level signals into higher-voltage drive swings.
-
-### Practice Problems (Analog Design & GATE)
-
-1. **Q-Point Calculation:** For V<sub>CC</sub> = 9 V, R<sub>1</sub> = 47 kΩ, R<sub>2</sub> = 10 kΩ, R<sub>C</sub> = 3.3 kΩ, R<sub>E</sub> = 1 kΩ, β = 100, V<sub>BE</sub> = 0.7 V, compute I<sub>C</sub> and V<sub>CE</sub>.  
-   *Answer:* V<sub>TH</sub> = 1.58 V, R<sub>TH</sub> = 8.25 kΩ ⇒ I<sub>B</sub> = 8.05 µA, I<sub>C</sub> = <strong>0.805 mA</strong>, V<sub>CE</sub> = <strong>5.53 V</strong> (forward-active).
-2. **Effect of Emitter Bypass Capacitor:** In Problem 1 with R<sub>L</sub> = 10 kΩ, compare the midband voltage gain A<sub>v</sub> without and with a large bypass capacitor across R<sub>E</sub>.  
-   *Answer:* r<sub>e</sub> = 32 Ω, R<sub>C</sub> ∥ R<sub>L</sub> = 2.48 kΩ. Unbypassed: A<sub>v</sub> = −2480/(1000+32) = <strong>-2.40 V/V</strong>. Bypassed: A<sub>v</sub> = −2480/32 = <strong>-77.5 V/V</strong> (higher gain, lower linearity/input impedance).
-3. **Bias Stability Rule:** Why is R<sub>TH</sub> \ll (β + 1)R<sub>E</sub> required in voltage-divider biasing?  
-   *Answer:* It makes I<sub>C</sub> ≈ (V<sub>TH</sub> - V<sub>BE</sub>)/R<sub>E</sub>, rendering the Q-point nearly independent of device-to-device β variation and temperature drift.
-4. **DC Load-Line Limits:** For Problem 1, find the cutoff voltage V<sub>CE,cutoff</sub> and ideal saturation current I<sub>C,sat</sub>.  
-   *Answer:* V<sub>CE,cutoff</sub> = V<sub>CC</sub> = <strong>9 V</strong>; I<sub>C,sat</sub> ≈ V<sub>CC</sub>/(R<sub>C</sub> + R<sub>E</sub>) = 9/4.3k = <strong>2.09 mA</strong>.
-5. **Low-Frequency Input Corner:** If C<sub>in</sub> = 1 µF feeds the base with R<sub>in,total</sub> = R<sub>s</sub> + (R<sub>TH</sub> ∥ (β+1)(R<sub>E</sub>+r<sub>e</sub>)) ≈ 12.3 kΩ, calculate the lower −3 dB cutoff frequency f<sub>L</sub>.  
-   *Answer:* f<sub>L</sub> = 1 / (2π R<sub>in,total</sub> C<sub>in</sub>) = 1 / (2π × 12.3 × 10<sup>3</sup> × 10<sup>−6</sup>) ≈ <strong>12.9 Hz</strong>.
-
----
-
-## 5. Class-AB Push-Pull Audio Output Stage
-
-### Interactive Circuit Simulation
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory
+
+$$
+V_{out} = -V_{in}\,\frac{D}{1 - D}, \qquad \Delta I_L = \frac{V_{in}\,D}{L\,f_{sw}}
+$$
+
+### 13. Series Linear Voltage Regulator
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory
+
+$$
+V_{out} \approx V_Z - V_{BE}, \qquad P_{\text{diss}} = (V_{in} - V_{out})\,I_L
+$$
+
+## Audio Amplifiers
+
+### 14. Class-AB Push-Pull Audio Output Stage
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory & Key Equations
 
 In a pure Class-B push-pull stage, neither transistor conducts while |v<sub>in</sub>| < V<sub>BE</sub> ≈ 0.7 V, creating severe **crossover distortion**. Adding two forward-biased diodes (D<sub>1</sub>, D<sub>2</sub>) between the NPN and PNP bases pre-biases both transistors slightly above cutoff (≈ 2 V<sub>BE</sub> drop), eliminating the dead zone while retaining near-Class-B efficiency:
 
@@ -470,7 +665,7 @@ $$
 
 Worst-case transistor power dissipation occurs not at full swing, but at V<sub>p</sub> = (2)/(π) V<sub>CC</sub> ≈ 0.637 V<sub>CC</sub>. Small emitter ballast resistors (R<sub>e</sub> = 0.22--0.47 Ω) provide local negative feedback to prevent **thermal runaway**.
 
-### LTspice Netlist (`class_ab_output.cir`)
+#### LTspice Netlist (`class_ab_output.cir`)
 
 ```spice
 * Class-AB Complementary Push-Pull Output Stage (+/-12 V, 8 Ohm Load)
@@ -500,7 +695,7 @@ Rload out 0 8
 .end
 ```
 
-### Python Simulation (Class-B Crossover Distortion vs. Class-AB & Efficiency)
+#### Python Simulation (Class-B Crossover Distortion vs. Class-AB & Efficiency)
 
 ```python
 import numpy as np
@@ -536,13 +731,13 @@ ax2.set_xlabel("Peak Output Voltage Vp (V)"); ax2.set_ylabel("Power (W)"); ax2.g
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **Automotive Head-Unit & External Amplifiers:** Legacy and mid-power automotive speaker drivers (e.g., TDA7850 / TDA7388 quad-bridge Class-AB ICs) prized for zero EMI and low THD without output LC filters.
 - **Hi-Fi Studio Monitors & Headphone Amplifiers:** Linear output stages where ultra-low Total Harmonic Distortion (THD < 0.01%) and flat phase response matter more than battery life.
 - **Op-Amp Output Stages:** Almost every general-purpose and precision operational amplifier internally uses a Class-AB output stage to sink and source load current cleanly.
 
-### Practice Problems (GATE & Audio Engineering)
+#### Practice Problems (GATE & Audio Engineering)
 
 1. **Purpose of Class-AB Biasing (Standard EC Exam):** Why are two series diodes placed between the bases of a complementary push-pull output stage?  
    *Answer:* To bias both transistors slightly above cutoff (≈ 2 V<sub>BE</sub>), eliminating **crossover distortion** around zero crossings while maintaining higher efficiency than Class A.
@@ -557,15 +752,15 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 6. Class-D Audio Amplifier (PWM + LC Filter)
+### 15. Class-D Audio Amplifier (PWM + LC Filter)
 
-### Interactive Circuit Simulation
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory & Key Equations
 
 A Class-D amplifier compares the analog audio signal v<sub>audio</sub>(t) against a high-frequency triangle carrier (f<sub>sw</sub> = 100--500 kHz) to generate a **Pulse-Width Modulated (PWM)** signal driving a MOSFET half-bridge (or Bridge-Tied Load, BTL). Because the output MOSFETs operate strictly as switches (fully ON or fully OFF), theoretical efficiency approaches **100%** (practically **85–94%**).
 
@@ -581,7 +776,7 @@ $$
 
 For R<sub>L</sub> = 8 Ω and f<sub>c</sub> = 30 kHz: L = <strong>60.0 µH</strong> (use 56--68 µH) and C = <strong>470 nF</strong>.
 
-### LTspice Netlist (`class_d_amp.cir`)
+#### LTspice Netlist (`class_d_amp.cir`)
 
 ```spice
 * Class-D Half-Bridge Audio Amplifier (1 kHz Audio, 100 kHz PWM, 8 Ohm)
@@ -601,7 +796,7 @@ Rload  out  0   8
 .end
 ```
 
-### Python Simulation (PWM Modulation + LC Demodulation)
+#### Python Simulation (PWM Modulation + LC Demodulation)
 
 ```python
 import numpy as np
@@ -640,13 +835,13 @@ ax2.set_xlabel("Time (ms)"); ax2.set_ylabel("Voltage (V)"); ax2.grid(True); ax2.
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **Modern Automotive IVI & External Amplifiers (AAOS / Arkamys / Bose / Harman):** Standard architecture in modern cockpit and EV audio systems (e.g., TI TAS6424-Q1, ST FDA901) because >90% efficiency eliminates bulky heatsinks and saves EV battery power.
 - **Smartphones, Smart Speakers & Portable Bluetooth Audio:** Filterless BTL Class-D stages (e.g., MAX98357A) rely on the speaker voice-coil inductance to save PCB area.
 - **High-Power Subwoofers & PA Systems:** Delivers hundreds of watts into 2--4 Ω loads with compact thermal footprints.
 
-### Practice Problems (ADI / TI Class-D Design & Interview)
+#### Practice Problems (ADI / TI Class-D Design & Interview)
 
 1. **Butterworth LC Filter Sizing (Analog Devices):** Design a 2nd-order Butterworth LC demodulation filter for a single-ended Class-D amplifier driving an 8 Ω speaker with f<sub>c</sub> = 30 kHz.  
    *Answer:* L = (√(2)× 8)/(2π × 30× 10<sup>3</sup>) = <strong>60.0 µH</strong>; C = (1)/(2π × 30× 10<sup>3</sup> × √(2)× 8) = <strong>469.6 nF</strong>.
@@ -661,15 +856,44 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 7. L-Network Impedance Match (50 Ω → 200 Ω at 10 MHz)
+## Timing & Mixed-Signal
 
-### Interactive Circuit Simulation
+### 16. 555 Timer Astable Multivibrator
+
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory
+
+In astable mode, the **NE555** oscillates between V<sub>CC</sub>/3 and 2V<sub>CC</sub>/3 as C<sub>T</sub> charges through R<sub>A</sub> + R<sub>B</sub> and discharges through R<sub>B</sub>:
+
+$$
+\begin{aligned}
+t_{\text{HIGH}} &= 0.693\,(R_A + R_B)\,C_T \\
+t_{\text{LOW}} &= 0.693\,R_B\,C_T \\
+f &= \frac{1.44}{(R_A + 2 R_B)\,C_T}
+\end{aligned}
+$$
+
+#### Practice Problem
+
+1. Compute the frequency and duty cycle for R<sub>A</sub> = 4.7 kΩ, R<sub>B</sub> = 10 kΩ, C<sub>T</sub> = 0.1 µF.
+   *Answer:* f ≈ **583 Hz**, duty cycle = (4.7 + 10) / (4.7 + 20) ≈ **59.5%**.
+
+## RF & Oscillators
+
+### 17. L-Network Impedance Match (50 Ω → 200 Ω at 10 MHz)
+
+#### Interactive Circuit Simulation
+
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+</div>
+
+#### Theory & Key Equations
 
 To match a lower resistance R<sub>S</sub> to a higher resistance R<sub>L</sub> (R<sub>L</sub> > R<sub>S</sub>), place the **shunt** reactance across the larger resistance (R<sub>L</sub>) and the **series** reactance adjacent to the smaller resistance (R<sub>S</sub>). The required quality factor Q and reactances are:
 
@@ -691,7 +915,7 @@ C = \frac{1}{2\pi f_0 (R_L / Q)} = \mathbf{138\text{ pF}}
 \end{aligned}
 $$
 
-### LTspice Netlist (`rf_l_match_10mhz.cir`)
+#### LTspice Netlist (`rf_l_match_10mhz.cir`)
 
 ```spice
 * Low-Pass L-Network Match: 50 Ohm -> 200 Ohm at 10 MHz (Q = 1.732)
@@ -707,7 +931,7 @@ Rload out  0   200
 .end
 ```
 
-### Python Simulation (Input Impedance, Return Loss S<sub>11</sub> & Insertion Loss)
+#### Python Simulation (Input Impedance, Return Loss S<sub>11</sub> & Insertion Loss)
 
 ```python
 import numpy as np
@@ -744,13 +968,13 @@ ax2.grid(True, which="both"); ax2.legend()
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **RF Power Amplifier & LNA Front Ends:** Matches low-impedance PA outputs (5--15 Ω) to 50 Ω antennas while suppressing harmonics via the low-pass L-topology.
 - **Automotive GNSS, Cellular & Key-Fob (433/868 MHz) Antennas:** Tunes PCB trace/chip antennas to 50 Ω to maximize radiated power and minimize VSWR reflections.
 - **13.56 MHz NFC / RFID & ISM Transceivers:** Classic low-pass L/Pi matching between transceiver differential pins and loop antennas.
 
-### Practice Problems (RF Design & GATE)
+#### Practice Problems (RF Design & GATE)
 
 1. **50 Ω to 250 Ω Match at 50 MHz:** Design a low-pass L-network (DC-passing) to match R<sub>S</sub> = 50 Ω to R<sub>L</sub> = 250 Ω at f<sub>0</sub> = 50 MHz.  
    *Answer:* Q = √(250/50 - 1) = <strong>2</strong>; X<sub>S</sub> = 100 Ω ⇒ L = <strong>318.3 nH</strong>; X<sub>P</sub> = 250/2 = 125 Ω ⇒ C = <strong>25.46 pF</strong>.
@@ -765,15 +989,15 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 8. 10 MHz Colpitts LC Oscillator (BJT)
+### 18. 10 MHz Colpitts LC Oscillator (BJT)
 
-### Interactive Circuit Simulation
+#### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=8" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
-### Theory & Key Equations
+#### Theory & Key Equations
 
 A **Colpitts oscillator** uses a capacitive voltage divider (C<sub>1</sub>, C<sub>2</sub>) in parallel with an inductor L to form a π-network resonant tank that supplies 180° of phase shift at resonance (combining with the 180° inversion of a common-emitter BJT to satisfy the **Barkhausen 360° phase criterion**):
 
@@ -794,7 +1018,7 @@ $$
 
 For oscillation startup, the loop gain must satisfy |A<sub>v</sub> β| ≥ 1, requiring minimum BJT gain h<sub>fe</sub> ≥ (C<sub>1</sub>)/(C<sub>2</sub>) (or g<sub>m</sub> R<sub>tank</sub> ≥ (C<sub>1</sub>)/(C<sub>2</sub>)).
 
-### LTspice Netlist (`colpitts_10mhz.cir`)
+#### LTspice Netlist (`colpitts_10mhz.cir`)
 
 ```spice
 * 10.2 MHz Common-Emitter Colpitts Oscillator (2N3904)
@@ -822,7 +1046,7 @@ Cb   t2  b   10n
 .end
 ```
 
-### Python Simulation (Tank Resonance, Phase Shift & Startup Sweep)
+#### Python Simulation (Tank Resonance, Phase Shift & Startup Sweep)
 
 ```python
 import numpy as np
@@ -857,13 +1081,13 @@ ax2.set_xlabel("Frequency (MHz)"); ax2.set_ylabel("Phase (deg)"); ax2.grid(True)
 plt.tight_layout(); plt.show()
 ```
 
-### Practical Industry Applications
+#### Practical Industry Applications
 
 - **RF Local Oscillators (LO) & VCOs:** Core topology inside FM/VHF receivers, 433/868 MHz ISM transmitters, and varactor-tuned Voltage-Controlled Oscillators (VCOs).
 - **Quartz Crystal Oscillators (Pierce / Colpitts Crystal):** Replacing L with a quartz crystal operating in its inductive region yields ppm-level clock references for MCUs, Automotive Ethernet PHYs, and SoCs.
 - **RF Test & Signal Generators:** Preferred over Hartley oscillators above ~1 MHz because capacitors have lower parasitics and simpler tap ratios than tapped inductors.
 
-### Practice Problems (GATE ECE & RF Interview)
+#### Practice Problems (GATE ECE & RF Interview)
 
 1. **Oscillation Frequency (GATE ECE Pattern):** A Colpitts oscillator uses L = 2.2 µH, C<sub>1</sub> = 220 pF, and C<sub>2</sub> = 220 pF. Calculate the resonant frequency f<sub>0</sub>.  
    *Answer:* C<sub>eq</sub> = 110 pF ⇒ f<sub>0</sub> = (1)/(2π√(2.2× 10<sup>-6)× 110× 10^-12)</sup> = <strong>10.23 MHz</strong>.
@@ -875,134 +1099,3 @@ plt.tight_layout(); plt.show()
    *Answer:* They appear in parallel with C<sub>1</sub> and C<sub>2</sub>, increasing C<sub>eq</sub> and pulling the actual oscillation frequency **slightly lower** than the ideal f<sub>0</sub>.
 5. **Amplitude Limiting Mechanism:** If a Colpitts oscillator starts with loop gain |A<sub>v</sub> β| = 2 > 1, why doesn't the output voltage grow to infinity?  
    *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance G<sub>m</sub> until |A<sub>v</sub> β| = 1 in steady state.
-
-## 9. Sallen-Key 2nd-Order Low-Pass Filter
-
-### Interactive Circuit Simulation
-
-<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
-</div>
-
-### Theory
-
-The **Sallen-Key** unity-gain topology implements a 2nd-order active low-pass filter with a single op-amp buffer and a **−40 dB/decade** roll-off above f<sub>0</sub>. With equal resistors R<sub>1</sub> = R<sub>2</sub> = R:
-
-$$
-\begin{aligned}
-f_0 &= \frac{1}{2\pi R\sqrt{C_1 C_2}} \\
-Q &= \frac{1}{2}\sqrt{\frac{C_1}{C_2}}
-\end{aligned}
-$$
-
-Setting C<sub>1</sub> = 2 C<sub>2</sub> gives Q = 0.707 (**Butterworth** maximally flat magnitude response).
-
-### LTspice Netlist (`.cir`)
-
-```spice
-* Sallen-Key 2nd-Order Butterworth Low-Pass Filter
-V1 in 0 AC 1
-R1 in n1 10k
-R2 n1 n2 10k
-C1 n1 out 22n
-C2 n2 0 11n
-X1 n2 out out opamp
-.ac dec 100 100 100k
-.end
-```
-
-### Practice Problem
-
-1. For R = 10 kΩ, C<sub>1</sub> = 22 nF, C<sub>2</sub> = 11 nF, find f<sub>0</sub> and Q.
-   *Answer:* f<sub>0</sub> = 1 / (2π × 10<sup>4</sup> × √(22×11)×10<sup>−9</sup>) ≈ **1.02 kHz**, Q = 0.5√2 ≈ **0.707** (Butterworth).
-
-
-## 10. Wien-Bridge Sine Oscillator
-
-### Interactive Circuit Simulation
-
-<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
-</div>
-
-### Theory
-
-A **Wien-bridge oscillator** pairs a frequency-selective RC lead-lag network on the non-inverting input with a non-inverting op-amp amplifier on the inverting input. At resonance, the bridge has **0° phase shift** and attenuation β = 1/3:
-
-$$
-\begin{aligned}
-f_0 &= \frac{1}{2\pi R C} \\
-A_v &= 1 + \frac{R_f}{R_g} \ge 3
-\end{aligned}
-$$
-
-### LTspice Netlist (`.cir`)
-
-```spice
-* Wien-Bridge Audio Oscillator (~1.06 kHz)
-R1 out n1 10k
-C1 n1 vp 15n
-R2 vp 0 10k
-C2 vp 0 15n
-Rf out vn 21k
-Rg vn 0 10k
-E1 out 0 vp vn 1e5
-.tran 0 20m 0 10u
-.end
-```
-
-### Practice Problem
-
-1. Why must the non-inverting gain exceed 3 slightly at start-up?
-   *Answer:* Because the RC bridge attenuates the signal to 1/3 at f<sub>0</sub>; starting with A<sub>v</sub> ≈ 3.1 ensures |Aβ| > 1 so noise grows into a sustained sine wave before amplitude limiting settles |Aβ| = 1.
-
-
-## 11. 555 Timer Astable Multivibrator
-
-### Interactive Circuit Simulation
-
-<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
-</div>
-
-### Theory
-
-In astable mode, the **NE555** oscillates between V<sub>CC</sub>/3 and 2V<sub>CC</sub>/3 as C<sub>T</sub> charges through R<sub>A</sub> + R<sub>B</sub> and discharges through R<sub>B</sub>:
-
-$$
-\begin{aligned}
-t_{\text{HIGH}} &= 0.693\,(R_A + R_B)\,C_T \\
-t_{\text{LOW}} &= 0.693\,R_B\,C_T \\
-f &= \frac{1.44}{(R_A + 2 R_B)\,C_T}
-\end{aligned}
-$$
-
-### Practice Problem
-
-1. Compute the frequency and duty cycle for R<sub>A</sub> = 4.7 kΩ, R<sub>B</sub> = 10 kΩ, C<sub>T</sub> = 0.1 µF.
-   *Answer:* f ≈ **583 Hz**, duty cycle = (4.7 + 10) / (4.7 + 20) ≈ **59.5%**.
-
-
-## 12. Boost DC-DC Step-Up Converter
-
-### Interactive Circuit Simulation
-
-<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=7" allowtransparency="true" allowfullscreen style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
-</div>
-
-### Theory
-
-The **boost converter** steps a lower DC input voltage up to a higher regulated output by storing energy in L<sub>1</sub> while Q<sub>1</sub> is ON, then releasing it in series with V<sub>in</sub> through Schottky diode D<sub>1</sub> while Q<sub>1</sub> is OFF (in CCM):
-
-$$
-\begin{aligned}
-V_{out} &= \frac{V_{in}}{1 - D} \\
-\Delta I_L &= \frac{V_{in}\,D}{L\,f_{sw}}
-\end{aligned}
-$$
-
-### Practice Problem
-
-1. A boost converter steps V<sub>in</sub> = 5 V to V<sub>out</sub> = 12 V in CCM. Find the ideal duty cycle D.
-   *Answer:* D = 1 − (V<sub>in</sub> / V<sub>out</sub>) = 1 − 5/12 = **58.3%**.
