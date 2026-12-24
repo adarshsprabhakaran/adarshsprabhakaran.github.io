@@ -10,17 +10,34 @@
     --latex: "KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif;
     --ink: #111111;
     --muted: #1f2937;
-    --rule: rgba(17, 24, 39, 0.15);
+    --rule: rgba(17, 24, 39, 0.16);
     --trace1: #003f88;
     --trace2: #b91c1c;
     --trace3: #15803d;
+    --wk-bg: rgba(255, 255, 255, 0.34);
+    --btn-bg: rgba(255, 255, 255, 0.48);
+    --btn-bg-hover: rgba(255, 255, 255, 0.82);
+    --slider-track: rgba(17, 24, 39, 0.32);
+    color-scheme: light;
+  }
+  html.is-dark {
+    --ink: #f1f5f9;
+    --muted: #cbd5e1;
+    --rule: rgba(203, 213, 225, 0.24);
+    --trace1: #60a5fa;
+    --trace2: #f87171;
+    --trace3: #4ade80;
+    --wk-bg: rgba(15, 23, 42, 0.38);
+    --btn-bg: rgba(255, 255, 255, 0.08);
+    --btn-bg-hover: rgba(255, 255, 255, 0.18);
+    --slider-track: rgba(226, 232, 240, 0.38);
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
     padding: 0;
     background: transparent;
-    color-scheme: light;
     color: var(--ink);
     font-family: var(--latex);
     font-size: 14px;
@@ -91,7 +108,7 @@
     width: 24px;
     height: 22px;
     padding: 0;
-    background: rgba(255, 255, 255, 0.45);
+    background: var(--btn-bg);
     border: 1px solid var(--rule);
     border-radius: 4px;
     color: var(--ink);
@@ -100,7 +117,7 @@
   }
   .anim-btn:hover {
     border-color: var(--ink);
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--btn-bg-hover);
   }
   .anim-btn svg {
     width: 11px;
@@ -120,7 +137,7 @@
     margin-top: 8px;
     padding: 7px 10px;
     border-left: 2px solid var(--trace1);
-    background: rgba(255, 255, 255, 0.28);
+    background: var(--wk-bg);
     font-family: var(--latex);
     font-size: 12.8px;
     color: var(--ink);
@@ -156,7 +173,7 @@
     appearance: none;
     width: 100%;
     height: 1px;
-    background: #9ca3af;
+    background: var(--slider-track);
     outline: none;
     margin: 6px 0 2px;
     cursor: pointer;
@@ -167,7 +184,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #111111;
+    background: var(--ink);
     border: none;
     cursor: pointer;
   }
@@ -175,7 +192,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #111111;
+    background: var(--ink);
     border: none;
     cursor: pointer;
   }
@@ -327,12 +344,89 @@ function setupCanvas(canvas) {
 }
 
 const LATEX_FONT = '"KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif';
-const INK = "#111111";
-const WIRE = "#1f2937";
-const MUTED = "#1f2937";
-const C_CUR = "#003f88";
-const C_POS = "#b91c1c";
-const C_NEG = "#15803d";
+let IS_DARK = false;
+let INK = "#111111";
+let WIRE = "#1f2937";
+let MUTED = "#1f2937";
+let C_CUR = "#003f88";
+let C_POS = "#b91c1c";
+let C_NEG = "#15803d";
+let GRID_COL = "rgba(17, 24, 39, 0.12)";
+let COMP_FILL = "rgba(255, 255, 255, 0.56)";
+let COMP_ACTIVE = "rgba(219, 234, 254, 0.80)";
+let BADGE_BG = "rgba(255, 255, 255, 0.72)";
+let RING_IDLE = "#9ca3af";
+
+function applyThemePalette(dark) {
+  IS_DARK = !!dark;
+  document.documentElement.classList.toggle("is-dark", IS_DARK);
+  if (IS_DARK) {
+    INK = "#f1f5f9";
+    WIRE = "#e2e8f0";
+    MUTED = "#cbd5e1";
+    C_CUR = "#60a5fa";
+    C_POS = "#f87171";
+    C_NEG = "#4ade80";
+    GRID_COL = "rgba(226, 232, 240, 0.14)";
+    COMP_FILL = "rgba(15, 23, 42, 0.52)";
+    COMP_ACTIVE = "rgba(59, 130, 246, 0.28)";
+    BADGE_BG = "rgba(15, 23, 42, 0.72)";
+    RING_IDLE = "rgba(148, 163, 184, 0.55)";
+  } else {
+    INK = "#111111";
+    WIRE = "#1f2937";
+    MUTED = "#1f2937";
+    C_CUR = "#003f88";
+    C_POS = "#b91c1c";
+    C_NEG = "#15803d";
+    GRID_COL = "rgba(17, 24, 39, 0.12)";
+    COMP_FILL = "rgba(255, 255, 255, 0.56)";
+    COMP_ACTIVE = "rgba(219, 234, 254, 0.80)";
+    BADGE_BG = "rgba(255, 255, 255, 0.72)";
+    RING_IDLE = "#9ca3af";
+  }
+  try {
+    if (window.frameElement) {
+      window.frameElement.style.colorScheme = IS_DARK ? "dark" : "light";
+      window.frameElement.style.background = "transparent";
+      const wrap = window.frameElement.parentElement;
+      if (wrap && wrap.tagName === "DIV") {
+        wrap.style.background = IS_DARK ? "rgba(15, 23, 42, 0.40)" : "rgba(255, 255, 255, 0.48)";
+        wrap.style.borderColor = IS_DARK ? "rgba(148, 163, 184, 0.28)" : "rgba(15, 23, 42, 0.16)";
+        wrap.style.backdropFilter = "blur(14px)";
+        wrap.style.webkitBackdropFilter = "blur(14px)";
+      }
+    }
+  } catch (e) {}
+}
+
+function detectParentDark() {
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      const root = window.parent.document.documentElement;
+      if (root.classList.contains("dark")) return true;
+      return false;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function watchParentTheme() {
+  applyThemePalette(detectParentDark());
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      const obs = new MutationObserver(() => {
+        const next = detectParentDark();
+        if (next !== IS_DARK) {
+          applyThemePalette(next);
+          if (typeof renderStaticMeta === "function") renderStaticMeta();
+          if (typeof renderFrame === "function") renderFrame();
+        }
+      });
+      obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+  } catch (e) {}
+}
 
 // Voltage-to-ink subtle color helper for live node potential badges
 function vColor(v) {
@@ -397,7 +491,7 @@ function vBadge(ctx, text, x, y, v, align="center") {
   let bx = x - tw/2 - padX;
   if (align === "left") bx = x - padX;
   if (align === "right") bx = x - tw - padX;
-  ctx.fillStyle = "rgba(255,255,255,0.80)";
+  ctx.fillStyle = BADGE_BG;
   ctx.strokeStyle = "#d1d5db";
   ctx.lineWidth = 0.7;
   ctx.fillRect(bx, y - bh/2, tw + padX*2, bh);
@@ -418,7 +512,7 @@ const S = {
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI*2); ctx.fill();
   },
   term(ctx, x, y) {
-    ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
     ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
   },
   gnd(ctx, x, y) {
@@ -472,7 +566,7 @@ const S = {
     if (lbl) this.txt(ctx, lbl, xm, y-15, "center", 11);
   },
   vsrc(ctx, x, y, lbl="", kind="dc") {
-    ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     if (kind==="dc") {
       this.txt(ctx, "+", x, y-4.5, "center", 11);
@@ -492,7 +586,7 @@ const S = {
   },
   diodeV(ctx, x, y, up=true, schottky=false, lbl="", active=false) {
     const s = up ? -8 : 8;
-    ctx.fillStyle = active ? "rgba(239,246,255,0.85)" : "rgba(255,255,255,0.68)";
+    ctx.fillStyle = active ? COMP_ACTIVE : COMP_FILL;
     ctx.strokeStyle = active ? C_CUR : INK; ctx.lineWidth = active ? 1.7 : 1.35;
     ctx.beginPath(); ctx.moveTo(x-8, y-s); ctx.lineTo(x+8, y-s); ctx.lineTo(x, y+s); ctx.closePath(); ctx.fill(); ctx.stroke();
     this.wire(ctx, x-9, y+s, x+9, y+s, 1.5, active ? C_CUR : INK);
@@ -503,15 +597,15 @@ const S = {
     if (lbl) this.txt(ctx, lbl, x+13, y, "left", 10.5);
   },
   opamp(ctx, x, y, lbl="U1") {
-    ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = INK; ctx.lineWidth = 1.45;
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.45;
     ctx.beginPath(); ctx.moveTo(x-24, y-22); ctx.lineTo(x-24, y+22); ctx.lineTo(x+26, y); ctx.closePath(); ctx.fill(); ctx.stroke();
     this.txt(ctx, "−", x-17, y-9, "center", 11);
     this.txt(ctx, "+", x-17, y+10, "center", 10.5);
     this.txt(ctx, lbl, x-2, y, "center", 10, MUTED);
   },
   bjt(ctx, x, y, lbl="2N3904", pnp=false, active=false) {
-    ctx.fillStyle = active ? "rgba(239,246,255,0.85)" : "rgba(255,255,255,0.68)";
-    ctx.strokeStyle = active ? C_CUR : "#9ca3af"; ctx.lineWidth = active ? 1.3 : 0.9;
+    ctx.fillStyle = active ? COMP_ACTIVE : COMP_FILL;
+    ctx.strokeStyle = active ? C_CUR : RING_IDLE; ctx.lineWidth = active ? 1.3 : 0.9;
     ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     this.wire(ctx, x-6, y-10, x-6, y+10, 1.9);
     this.wire(ctx, x-20, y, x-6, y);
@@ -529,8 +623,8 @@ const S = {
     if (lbl) this.txt(ctx, lbl, x+21, y, "left", 10.5);
   },
   mosfetH(ctx, x, y, lbl="Q1", isOn=true) {
-    ctx.fillStyle = isOn ? "rgba(239,246,255,0.85)" : "rgba(255,255,255,0.68)";
-    ctx.strokeStyle = isOn ? C_CUR : "#9ca3af"; ctx.lineWidth = isOn ? 1.4 : 0.9;
+    ctx.fillStyle = isOn ? COMP_ACTIVE : COMP_FILL;
+    ctx.strokeStyle = isOn ? C_CUR : RING_IDLE; ctx.lineWidth = isOn ? 1.4 : 0.9;
     ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     this.wire(ctx, x-11, y+7.5, x+11, y+7.5, 1.65);
     ctx.setLineDash([3, 2.5]);
@@ -541,7 +635,26 @@ const S = {
     this.wire(ctx, x, y+7.5, x, y+20, 1.35, isOn ? C_POS : WIRE);
     this.txt(ctx, lbl, x, y-23, "center", 10.5);
     this.txt(ctx, isOn ? "ON" : "OFF", x, y+29, "center", 9.5, isOn ? C_POS : MUTED);
-  }
+  },
+  mosfetV(ctx, x, y, lbl="Q1", isOn=true, side="left") {
+    // Vertical N-MOSFET: drain top (y-18), source bottom (y+18), gate left (x-18)
+    ctx.fillStyle = isOn ? COMP_ACTIVE : COMP_FILL;
+    ctx.strokeStyle = isOn ? C_CUR : RING_IDLE; ctx.lineWidth = isOn ? 1.35 : 0.9;
+    ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    // Gate insulated bar
+    this.wire(ctx, x-6.5, y-8.5, x-6.5, y+8.5, 1.55, isOn ? C_CUR : INK);
+    this.wire(ctx, x-16, y, x-6.5, y, 1.25, isOn ? C_POS : WIRE);
+    // Dashed channel
+    ctx.setLineDash([2.5, 2]);
+    this.wire(ctx, x-3, y-8.5, x-3, y+8.5, 1.45, isOn ? C_CUR : INK);
+    ctx.setLineDash([]);
+    // Drain lead (top) & source lead (bottom)
+    this.wire(ctx, x+6, y-18, x+6, y-7, 1.3);
+    this.wire(ctx, x+6, y-7, x-3, y-7, 1.3);
+    this.wire(ctx, x+6, y+18, x+6, y+7, 1.3);
+    this.wire(ctx, x+6, y+7, x-3, y+7, 1.3);
+    if (lbl) this.txt(ctx, lbl, x + (side==="left" ? -19 : 18), y - (side==="left" ? 11 : 0), side==="left" ? "right" : "left", 9.6, isOn ? C_CUR : INK);
+  },
 };
 
 function drawSchematic(id, p, tNorm, ph) {
@@ -700,21 +813,39 @@ function drawSchematic(id, p, tNorm, ph) {
     const vSw = swHigh ? 12 : -12;
     const rate = Math.max(0.2, Math.abs(aud) / 12) * (aud >= 0 ? 1 : -1);
 
-    const xC = cx - 92, xH = cx - 16, xCap = cx + 80, xR = cx + 124, yM = 94, yB = 166;
+    const xC = cx - 98, xGate = cx - 50, xHB = cx - 18, xSw = xHB + 6;
+    const xCap = cx + 76, xR = cx + 122, yM = 104, yTop = 28, yBot = 180, yB = 166;
+    // PWM Comparator stage
     S.opamp(ctx, xC, yM, "CMP");
-    S.wire(ctx, xC-40, yM-9, xC-24, yM-9); S.txt(ctx, "Audio", xC-44, yM-9, "right", 10);
-    S.wire(ctx, xC-40, yM+10, xC-24, yM+10); S.txt(ctx, "Tri", xC-44, yM+10, "right", 10, MUTED);
-    S.wire(ctx, xC+26, yM, xH-24, yM);
-    ctx.fillStyle = swHigh ? "#eff6ff" : "#fef2f2"; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
-    ctx.strokeRect(xH-24, yM-19, 48, 38);
-    S.txt(ctx, "Half-Br", xH, yM-6, "center", 9.8);
-    S.txt(ctx, swHigh ? "+12 V" : "−12 V", xH, yM+7, "center", 9.5, swHigh ? C_CUR : C_POS);
-    S.indH(ctx, xH+24, xCap, yM, `L (${p.fc} kHz)`);
+    S.wire(ctx, xC-38, yM-9, xC-24, yM-9); S.txt(ctx, "Audio", xC-42, yM-9, "right", 9.8);
+    S.wire(ctx, xC-38, yM+10, xC-24, yM+10); S.txt(ctx, "Tri", xC-42, yM+10, "right", 9.8, MUTED);
+    // Gate drive split: non-inverted to Q1 (high-side), inverted bubble to Q2 (low-side)
+    S.wire(ctx, xC+26, yM, xGate, yM); S.dot(ctx, xGate, yM);
+    S.wire(ctx, xGate, yM, xGate, 64); S.wire(ctx, xGate, 64, xHB-16, 64);
+    S.wire(ctx, xGate, yM, xGate, 144); S.wire(ctx, xGate, 144, xHB-24, 144);
+    // Inverter bubble for complementary low-side gate drive
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.arc(xHB-20, 144, 3.6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    // Full Complementary MOSFET Half-Bridge (Q1 high-side, Q2 low-side)
+    S.wire(ctx, xSw-14, yTop, xSw+16, yTop, 1.6); S.txt(ctx, "+12 V", xSw, yTop-11, "center", 10, C_POS);
+    S.wire(ctx, xSw, yTop, xSw, 46);
+    S.mosfetV(ctx, xHB, 64, "Q₁", swHigh, "left");
+    S.wire(ctx, xSw, 82, xSw, 126); S.dot(ctx, xSw, yM);
+    S.mosfetV(ctx, xHB, 144, "Q₂", !swHigh, "left");
+    S.wire(ctx, xSw, 162, xSw, yBot);
+    S.wire(ctx, xSw-14, yBot, xSw+16, yBot, 1.6); S.txt(ctx, "−12 V", xSw, yBot+11, "center", 10, C_CUR);
+    // LC Reconstruction Filter & 8 Ohm Speaker Load
+    S.indH(ctx, xSw, xCap, yM, `L (${p.fc} kHz)`);
     S.wire(ctx, xCap, yM, xR, yM); S.dot(ctx, xCap, yM); S.term(ctx, xR, yM);
     S.capV(ctx, xCap, yM, yB, "C", "left"); S.gnd(ctx, xCap, yB);
     S.resV(ctx, xR, yM, yB, "8 Ω", "right"); S.gnd(ctx, xR, yB);
 
-    drawCurrentFlow(ctx, [[xH+24, yM], [xR, yM], [xR, yB]], ph, rate, C_CUR);
+    if (swHigh) {
+      drawCurrentFlow(ctx, [[xSw, yTop], [xSw, yM], [xR, yM], [xR, yB]], ph, Math.max(0.25, Math.abs(rate)), C_CUR);
+    } else {
+      drawCurrentFlow(ctx, [[xR, yB], [xR, yM], [xSw, yM], [xSw, yBot]], ph, Math.max(0.25, Math.abs(rate)), C_NEG);
+    }
+    vBadge(ctx, swHigh ? "Vsw +12 V" : "Vsw −12 V", xSw + 12, yM - 20, vSw, "left");
     vBadge(ctx, `${aud.toFixed(1)} V`, xR, yM - 18, aud, "center");
 
     workingMsg = `Comparator encodes audio (${aud.toFixed(1)} V) into ±12 V PWM pulses; the 2nd-order Butterworth LC filter averages out the 100 kHz carrier, leaving clean audio across the 8 Ω speaker.`;
@@ -744,7 +875,7 @@ function drawSchematic(id, p, tNorm, ph) {
 
     const xQ = cx, yQ = 58, yTank = 128, yB = 178;
     S.bjt(ctx, xQ, yQ, "2N3904", false, true);
-    S.wire(ctx, xQ+9, yQ-22, xQ+9, 20); S.txt(ctx, "+9 V (via Rc)", xQ+9, 10, "center", 10);
+    S.resV(ctx, xQ+9, 14, yQ-22, "Rc", "right"); S.wire(ctx, xQ-10, 14, xQ+28, 14, 1.5); S.txt(ctx, "+9 V", xQ+33, 14, "left", 10, C_POS); S.dot(ctx, xQ+9, yQ-22);
     S.wire(ctx, xQ+9, yQ+22, xQ+9, yQ+30); S.gnd(ctx, xQ+9, yQ+30);
     S.wire(ctx, xQ-20, yQ, cx-100, yQ); S.wire(ctx, cx-100, yQ, cx-100, yTank);
     S.wire(ctx, xQ+9, yQ-18, cx+100, yQ-18); S.wire(ctx, cx+100, yQ-18, cx+100, yTank);
@@ -766,7 +897,7 @@ function drawSchematic(id, p, tNorm, ph) {
 
 function computeSim(id, p) {
   const N = 300;
-  const c1 = "#003f88", c2 = "#b91c1c", c3 = "#15803d", muted = "#6b7280";
+  const c1 = C_CUR, c2 = C_POS, c3 = C_NEG, muted = MUTED;
   if (id === "rc") {
     const tau = p.R*1e3 * p.C*1e-9, fc = 1/(2*Math.PI*tau), tMax = 6*tau*1e6;
     const xs = [], y1 = [], y2 = [];
@@ -973,7 +1104,7 @@ function drawPlot(sim, tNorm) {
   const mapX = x => pad.l + ((x - xMin)/(xMax - xMin))*pw;
   const mapY = y => pad.t + ph - ((y - yMin)/(yMax - yMin))*ph;
 
-  ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 0.7;
+  ctx.strokeStyle = GRID_COL; ctx.lineWidth = 0.7;
   ctx.fillStyle = MUTED; ctx.font = `11px ${LATEX_FONT}`;
   for (let i=0; i<=4; i++) {
     const yv = yMin + (i/4)*(yMax - yMin), py = mapY(yv);
@@ -1040,6 +1171,7 @@ function drawPlot(sim, tNorm) {
 }
 
 function renderStaticMeta() {
+  applyThemePalette(detectParentDark());
   const c = CIRCUITS.find(x => x.id === activeId);
   const p = state[activeId];
   document.getElementById("schTitle").textContent = c.name;
@@ -1143,6 +1275,7 @@ plotEl.addEventListener("mouseleave", () => { hoverNormX = null; renderFrame(); 
 
 window.addEventListener("resize", () => renderFrame());
 attachParentKatex();
+watchParentTheme();
 initState();
 renderTabs();
 renderControls();
