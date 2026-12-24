@@ -678,6 +678,28 @@ function vBadge(ctx, text, x, y, v, align="center") {
 }
 
 
+function clkPill(ctx, x, y, text, isHigh, align="center") {
+  ctx.save();
+  ctx.font = `9.5px ${LATEX_FONT}`;
+  const tw = ctx.measureText(text).width;
+  const padX = 4.5, bh = 13.5;
+  let bx = x - tw/2 - padX;
+  if (align === "left") bx = x - padX;
+  if (align === "right") bx = x - tw - padX;
+  if (isHigh) glowStroke(ctx, activeGlowCol(), 10);
+  ctx.fillStyle = isHigh ? (IS_DARK ? "rgba(250,204,21,0.22)" : "rgba(254,240,138,0.85)") : BADGE_BG;
+  ctx.strokeStyle = isHigh ? (IS_DARK ? "#fde047" : "#ca8a04") : "#94a3b8";
+  ctx.lineWidth = isHigh ? 1.1 : 0.8;
+  ctx.fillRect(bx, y - bh/2, tw + padX*2, bh);
+  ctx.strokeRect(bx, y - bh/2, tw + padX*2, bh);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = isHigh ? (IS_DARK ? "#fef08a" : "#854d0e") : MUTED;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y + 0.5);
+  ctx.restore();
+}
+
 function glowStroke(ctx, col, blur=15) {
   ctx.shadowColor = col;
   ctx.shadowBlur = blur;
@@ -1069,10 +1091,11 @@ function drawSchematic(id, p, tNorm, ph) {
     // Gate drive split: non-inverted to Q1 (high-side), inverted bubble to Q2 (low-side)
     S.wire(ctx, xC+26, yM, xGate, yM); S.dot(ctx, xGate, yM);
     S.wire(ctx, xGate, yM, xGate, 64); S.wire(ctx, xGate, 64, xHB-16, 64);
-    S.wire(ctx, xGate, yM, xGate, 144); S.wire(ctx, xGate, 144, xHB-24, 144);
+    S.wire(ctx, xGate, yM, xGate, 144); S.wire(ctx, xGate, 144, xHB-16, 144);
     // Inverter bubble for complementary low-side gate drive
     ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.arc(xHB-20, 144, 3.6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    clkPill(ctx, xGate, yM - 22, swHigh ? "PWM: 1" : "PWM: 0", swHigh, "center");
     // Full Complementary MOSFET Half-Bridge (Q1 high-side, Q2 low-side)
     S.wire(ctx, xSw-14, yTop, xSw+16, yTop, 1.6); S.txt(ctx, "+12 V", xSw, yTop-11, "center", 10, C_POS);
     S.wire(ctx, xSw, yTop, xSw, 46);
@@ -1217,7 +1240,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xR-16, yTop, xIC+22, yTop, 1.5); S.txt(ctx, "VCC = +9 V", cx-24, yTop-11, "center", 10, C_POS);
     S.resV(ctx, xR, yTop, 74, `RA`, "left"); S.dot(ctx, xR, 74);
     S.resV(ctx, xR, 74, 130, `RB`, "left"); S.dot(ctx, xR, 130);
-    S.capV(ctx, xR, 130, yB, `CT`, "left"); S.gnd(ctx, xR, yB);
+    S.capV(ctx, xR, 130, yB, `CT`, "right"); S.gnd(ctx, xR, yB);
     // Clean widened NE555 IC symbol with glow when OUT is HIGH
     ctx.save();
     if (isHigh) glowStroke(ctx, activeGlowCol(), 16);
@@ -1242,6 +1265,7 @@ function drawSchematic(id, p, tNorm, ph) {
     }
     vBadge(ctx, `vC = ${vC.toFixed(1)} V`, xR - 26, 158, vC, "right");
     vBadge(ctx, isHigh ? "OUT +9 V" : "OUT 0 V", xOut, 84, isHigh ? 9 : 0, "center");
+    clkPill(ctx, xOut, 126, isHigh ? "CLK: HIGH" : "CLK: LOW", isHigh, "center");
 
     workingMsg = isHigh
       ? `Charging (OUT HIGH, ${(D*100).toFixed(0)}% duty): CT charges from 3 V → 6 V through RA + RB (DIS open); output stays at +9 V.`
@@ -1261,13 +1285,18 @@ function drawSchematic(id, p, tNorm, ph) {
     // Low-side N-MOSFET switch to GND
     S.wire(ctx, xSW, yT, xSW, 114);
     S.mosfetV(ctx, xSW-6, 132, "Q₁", isOn, "left");
+    S.wire(ctx, xSW-22, 132, xSW-54, 132, 1.25, isOn ? C_POS : WIRE);
+    clkPill(ctx, xSW-58, 132, isOn ? "CLK: 1" : "CLK: 0", isOn, "right");
     S.wire(ctx, xSW, 150, xSW, yB); S.gnd(ctx, xSW, yB);
-    // Horizontal Schottky diode D1 to output
+    // Horizontal Schottky diode D1 to output with active glow
     S.wire(ctx, xSW, yT, xC-28, yT);
-    ctx.fillStyle = !isOn ? COMP_ACTIVE : COMP_FILL;
-    ctx.strokeStyle = !isOn ? C_CUR : INK; ctx.lineWidth = !isOn ? 1.7 : 1.35;
+    ctx.save();
+    if (!isOn) glowStroke(ctx, activeGlowCol(), 14);
+    ctx.fillStyle = !isOn ? (IS_DARK ? "rgba(250,204,21,0.28)" : "rgba(254,240,138,0.82)") : COMP_FILL;
+    ctx.strokeStyle = !isOn ? (IS_DARK ? "#fde047" : "#ca8a04") : INK; ctx.lineWidth = !isOn ? 1.7 : 1.35;
     ctx.beginPath(); ctx.moveTo(xC-28, yT-8); ctx.lineTo(xC-28, yT+8); ctx.lineTo(xC-12, yT); ctx.closePath(); ctx.fill(); ctx.stroke();
-    S.wire(ctx, xC-12, yT-9, xC-12, yT+9, 1.5, !isOn ? C_CUR : INK);
+    ctx.restore();
+    S.wire(ctx, xC-12, yT-9, xC-12, yT+9, 1.5, !isOn ? (IS_DARK ? "#fde047" : "#ca8a04") : INK);
     S.txt(ctx, "D₁", xC-20, yT-18, "center", 10);
     S.wire(ctx, xC-12, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
     S.capV(ctx, xC, yT, yB, "100 µF", "left"); S.gnd(ctx, xC, yB);
@@ -1280,6 +1309,7 @@ function drawSchematic(id, p, tNorm, ph) {
     }
     vBadge(ctx, isOn ? "Vsw ≈ 0 V" : `Vsw ${Vout.toFixed(1)} V`, xSW + 4, yT - 26, isOn ? 0 : Vout, "center");
     vBadge(ctx, `${Vout.toFixed(1)} V`, xR, yT - 20, Vout, "center");
+    S.txt(ctx, `iL = ${iL.toFixed(2)} A`, (x0+xSW)/2, yT + 18, "center", 9.6, C_CUR);
 
     workingMsg = isOn
       ? `Switch ON (Q₁ closed, D₁ reverse-biased): input drives +${p.Vin} V across L₁, storing energy as iL ramps up (${iL.toFixed(2)} A); Cout powers ${p.RL} Ω alone.`
@@ -1341,6 +1371,8 @@ function drawSchematic(id, p, tNorm, ph) {
       drawCurrentFlow(ctx, [[xT, yB], [xR, yM], [xLoad, yM], [xLoad, yGnd], [xL, yGnd], [xL, yM], [xT, yT]], ph, 0.72, C_NEG);
     }
     vBadge(ctx, `DC ≈ ${(p.Vp-1.4).toFixed(1)} V`, xLoad, yM - 24, vout, "center");
+    S.txt(ctx, "DC+", xR + 8, yM - 10, "left", 9, C_POS);
+    S.txt(ctx, "DC−", xL - 8, yM - 10, "right", 9, MUTED);
     workingMsg = posHalf
       ? `Positive half-cycle (${vin.toFixed(1)} V): D₁ & D₄ conduct, driving current from AC+ into DC+ and load, returning via DC− to AC−.`
       : `Negative half-cycle (${vin.toFixed(1)} V): D₂ & D₃ conduct, keeping load current flowing in the same direction for full-wave DC.`;
@@ -1433,6 +1465,8 @@ function drawSchematic(id, p, tNorm, ph) {
     if (isOn) drawCurrentFlow(ctx, [[x0, 110], [x0, yT], [xL, yT], [xL, yB]], ph, rate, C_CUR);
     else drawCurrentFlow(ctx, [[xL, yB], [xL, yT], [xR, yT], [xR, yB]], ph, -rate, C_NEG);
     vBadge(ctx, `${Vout.toFixed(1)} V`, xR, yT - 20, Vout, "center");
+    clkPill(ctx, xQ, yT + 46, isOn ? "PWM: 1" : "PWM: 0", isOn, "center");
+    S.txt(ctx, `iL = ${iL.toFixed(2)} A`, xL + 10, yB - 14, "left", 9.4, C_CUR);
 
     workingMsg = isOn
       ? `Switch ON (Q₁ closed): +${p.Vin} V ramps current downward through L₁ (${iL.toFixed(2)} A); D₁ is reverse-biased.`
@@ -1677,7 +1711,8 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xQ+9, yQ2-22, xQ+74, yQ2-22); S.term(ctx, xQ+74, yQ2-22);
 
     drawCurrentFlow(ctx, [[xQ+9, yTop], [xQ+9, yB]], ph, 0.55 + 0.35 * Math.sin(2*Math.PI*2*tNorm), C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+74, yQ2-40, vo, "center");
+    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+84, yQ2-22, vo, "left");
+    S.txt(ctx, `IC = ${p.Ic.toFixed(1)} mA`, xQ+20, yQ1+18, "left", 9.4, C_CUR);
 
     workingMsg = `Cascode stacks common-base Q₂ atop common-emitter Q₁, suppressing Miller capacitance for wide bandwidth while maintaining gain Av ≈ −gm·Rc = ${Av.toFixed(1)}×.`;
   } else if (id === "integrator") {
@@ -1718,6 +1753,8 @@ function drawSchematic(id, p, tNorm, ph) {
     S.dot(ctx, xT+24, 122, C_POS);
     S.wire(ctx, xT-16, 121, xT-16, 136);
     S.mosfetV(ctx, xT-22, 154, "Q₁", isOn, "left");
+    S.wire(ctx, xT-38, 154, xT-64, 154, 1.25, isOn ? C_POS : WIRE);
+    clkPill(ctx, xT-68, 154, isOn ? "PWM: 1" : "PWM: 0", isOn, "right");
     S.wire(ctx, xT-16, 172, xT-16, yB); S.gnd(ctx, xT-16, yB);
     // Secondary diode, cap, load with isolated return symbol
     S.wire(ctx, xT+16, yT, xT+16, 79);
