@@ -21,7 +21,7 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -35,7 +35,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -138,7 +138,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rchp&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rchp&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -152,7 +152,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -166,7 +166,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -179,85 +179,194 @@ $$
 
 Single-diode half-wave rectifier with adjustable AC peak, load resistance, and smoothing capacitor showing real-time conduction glow and ripple.
 
-<iframe src="/electronics-circuits-lab/?circuit=halfwave&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=halfwave&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 32. Positive Diode Clamper (DC Restorer)
 
 Series-capacitor, shunt-diode DC restorer shifting an AC waveform upward so its negative peak clamps near −0.7 V.
 
-<iframe src="/electronics-circuits-lab/?circuit=clamper&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=clamper&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 37. Series RLC Band-Stop (Notch) Filter
 
 Shunt series-LC notch filter attenuating a narrow target frequency f₀ while passing low and high frequencies cleanly.
 
-<iframe src="/electronics-circuits-lab/?circuit=bandreject&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=bandreject&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 49. Wheatstone Bridge Sensor Network
 
 Precision four-resistor bridge converting tiny resistance changes into a differential sensor voltage Vdiff.
 
-<iframe src="/electronics-circuits-lab/?circuit=wheatstone&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=wheatstone&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 50. RL Low-Pass Filter
 
 First-order inductive low-pass filter with cutoff fc = R/(2πL) and −20 dB/dec roll-off.
 
-<iframe src="/electronics-circuits-lab/?circuit=rl_lp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=rl_lp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 51. RL High-Pass Filter
 
 First-order inductive high-pass filter shunting DC and low frequencies to ground.
 
-<iframe src="/electronics-circuits-lab/?circuit=rl_hp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=rl_hp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 61. Diode Peak Clipper
 
 Shunt biased diode clips positive excursions at V_bias + 0.7 V while passing negative half-cycles unchanged.
 
-<iframe src="/electronics-circuits-lab/?circuit=diode_clip&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Diode Peak Clipper"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=diode_clip&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Diode Peak Clipper"></iframe>
 
 ### 62. Diode-OR Power Mux
 
 Dual-diode OR steering automatically selects the higher rail between primary and backup supplies.
 
-<iframe src="/electronics-circuits-lab/?circuit=diode_or&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Diode-OR Power Mux"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=diode_or&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Diode-OR Power Mux"></iframe>
 
 ### 63. LED Current-Limiting Driver
 
 Series resistor sets safe forward current I_f = (V_s − V_f)/R and illuminates the active LED.
 
-<iframe src="/electronics-circuits-lab/?circuit=led_driver&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LED Current-Limiting Driver"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=led_driver&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LED Current-Limiting Driver"></iframe>
 
 ### 64. TVS Transient Surge Clamp
 
 Avalanche clamp shunts high-energy voltage transients to protect downstream loads.
 
-<iframe src="/electronics-circuits-lab/?circuit=tvs_clamp&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="TVS Transient Surge Clamp"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=tvs_clamp&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="TVS Transient Surge Clamp"></iframe>
 
 ### 65. Switch Debounce RC Filter
 
 First-order RC smoothing suppresses millisecond mechanical contact bounce.
 
-<iframe src="/electronics-circuits-lab/?circuit=rc_debounce&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Switch Debounce RC Filter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=rc_debounce&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Switch Debounce RC Filter"></iframe>
 
 ### 66. NTC Thermistor Divider
 
 Exponential Steinhart-Hart resistance curve converts temperature into a monotonic ADC voltage.
 
-<iframe src="/electronics-circuits-lab/?circuit=ntc_divider&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="NTC Thermistor Divider"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=ntc_divider&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="NTC Thermistor Divider"></iframe>
 
 ### 67. LDR Ambient Light Sensor
 
 Photoresistive voltage divider translates ambient lux into a proportional analog signal.
 
-<iframe src="/electronics-circuits-lab/?circuit=ldr_bridge&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LDR Ambient Light Sensor"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=ldr_bridge&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LDR Ambient Light Sensor"></iframe>
 
 ### 68. Pt100 RTD Linearization Bridge
 
 Precision Wheatstone bridge with gain amplifies subtle +0.385 Ω/°C Pt100 shifts.
 
-<iframe src="/electronics-circuits-lab/?circuit=pt100_rtd&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Pt100 RTD Linearization Bridge"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=pt100_rtd&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Pt100 RTD Linearization Bridge"></iframe>
+
+
+### 101. Thevenin Equivalent Network
+
+Reduces any linear two-terminal network into V_th in series with R_th.
+
+<iframe src="/electronics-circuits-lab/?circuit=thevenin_eq&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Thevenin Equivalent Network"></iframe>
+
+### 102. Norton Current Equivalent
+
+Current source I_N in parallel with R_N driving variable load R_L.
+
+<iframe src="/electronics-circuits-lab/?circuit=norton_eq&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Norton Current Equivalent"></iframe>
+
+### 103. Maximum Power Transfer
+
+Shows peak load power occurs strictly when R_L equals source R_S.
+
+<iframe src="/electronics-circuits-lab/?circuit=max_power&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Maximum Power Transfer"></iframe>
+
+### 104. Series RLC Step Response
+
+Underdamped, critically damped, and overdamped transient ringing.
+
+<iframe src="/electronics-circuits-lab/?circuit=series_rlc_step&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Series RLC Step Response"></iframe>
+
+### 105. Parallel RLC Tank Impedance
+
+Resonant peak impedance Z_max = R_p at f₀ = 1/(2π√LC).
+
+<iframe src="/electronics-circuits-lab/?circuit=parallel_rlc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Parallel RLC Tank Impedance"></iframe>
+
+### 106. T-Pad Passive Attenuator
+
+Balanced resistive T-network matching Z₀ with flat broadband attenuation.
+
+<iframe src="/electronics-circuits-lab/?circuit=t_atten&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="T-Pad Passive Attenuator"></iframe>
+
+### 107. Pi-Pad Passive Attenuator
+
+Shunt-series-shunt resistive pad providing exact dB loss and impedance match.
+
+<iframe src="/electronics-circuits-lab/?circuit=pi_atten&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Pi-Pad Passive Attenuator"></iframe>
+
+### 108. Ferrite Bead EMI Filter
+
+High-frequency inductive impedance suppresses switching spikes above 10 MHz.
+
+<iframe src="/electronics-circuits-lab/?circuit=ferrite_emi&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Ferrite Bead EMI Filter"></iframe>
+
+### 109. Differential-Mode LC Choke
+
+Series L and X-cap suppress line-to-line conducted EMI noise.
+
+<iframe src="/electronics-circuits-lab/?circuit=dm_choke&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Differential-Mode LC Choke"></iframe>
+
+### 110. Common-Mode Choke Filter
+
+Coupled winding presents high impedance to common-mode EMI currents.
+
+<iframe src="/electronics-circuits-lab/?circuit=cm_choke&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Common-Mode Choke Filter"></iframe>
+
+### 111. Supercapacitor Backup Hold-Up
+
+Models linear voltage droop V(t) = V₀ − I·t/C during brief power loss.
+
+<iframe src="/electronics-circuits-lab/?circuit=supercap_hold&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Supercapacitor Backup Hold-Up"></iframe>
+
+### 112. Passive RC Pulse Integrator
+
+Converts square-wave edges into smoothed exponential ramp segments.
+
+<iframe src="/electronics-circuits-lab/?circuit=rc_step_int&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Passive RC Pulse Integrator"></iframe>
+
+### 113. Passive RC Edge Differentiator
+
+Produces sharp positive/negative trigger spikes at input transitions.
+
+<iframe src="/electronics-circuits-lab/?circuit=rc_pulse_diff&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Passive RC Edge Differentiator"></iframe>
+
+### 114. Type-K Thermocouple Front-End
+
+Cold-junction compensated millivolt signal (≈41 µV/°C) with gain.
+
+<iframe src="/electronics-circuits-lab/?circuit=thermocouple_k&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Type-K Thermocouple Front-End"></iframe>
+
+### 115. Strain-Gauge Quarter Bridge
+
+Translates microstrain ΔR/R into differential bridge millivolts.
+
+<iframe src="/electronics-circuits-lab/?circuit=strain_gauge&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Strain-Gauge Quarter Bridge"></iframe>
+
+### 116. Hall-Effect Current Sensor
+
+Linear bidirectional output centered at V_CC/2 proportional to I_load.
+
+<iframe src="/electronics-circuits-lab/?circuit=hall_current&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Hall-Effect Current Sensor"></iframe>
+
+### 117. Piezo Vibration Sensor Clamp
+
+High-Z piezoelectric spike clamped safely before microcontroller ADC.
+
+<iframe src="/electronics-circuits-lab/?circuit=piezo_tap&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Piezo Vibration Sensor Clamp"></iframe>
+
+### 118. Photodiode Input Network
+
+Reverse-biased photodiode generating current linear with incident optical power.
+
+<iframe src="/electronics-circuits-lab/?circuit=photodiode_tia&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Photodiode Input Network"></iframe>
 
 
 ## Analog & Active Circuits
@@ -267,7 +376,7 @@ Precision Wheatstone bridge with gain amplifies subtle +0.385 Ω/°C Pt100 shift
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -372,7 +481,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -386,7 +495,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=integrator&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=integrator&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -400,7 +509,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -440,7 +549,7 @@ X1 n2 out out opamp
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -557,7 +666,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=curmirror&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=curmirror&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -571,7 +680,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=cascode&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=cascode&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -585,7 +694,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -599,7 +708,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -613,7 +722,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -627,7 +736,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -665,103 +774,224 @@ E1 out 0 vp vn 1e5
 
 Virtual-ground summing stage combining independent inputs through precision resistors with live dual-branch current animation.
 
-<iframe src="/electronics-circuits-lab/?circuit=sumamp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=sumamp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 34. Common-Collector Emitter Follower (BJT Buffer)
 
 High-input-impedance, low-output-impedance voltage buffer tracking the AC input with unity voltage gain (Av ≈ 0.99×).
 
-<iframe src="/electronics-circuits-lab/?circuit=commoncoll&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=commoncoll&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 35. Op-Amp Differentiator
 
 Active RC differentiator converting a triangular wave into a clean bipolar square wave proportional to input slew rate.
 
-<iframe src="/electronics-circuits-lab/?circuit=differentiator&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=differentiator&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 38. Precision Diode Peak Detector
 
 Active op-amp peak detector eliminating the 0.7 V diode drop inside the feedback loop to accurately hold peak amplitude.
 
-<iframe src="/electronics-circuits-lab/?circuit=peakdet&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=peakdet&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 39. Op-Amp Difference Amplifier
 
 Matched four-resistor differential amplifier amplifying V₂ − V₁ while rejecting common-mode signals.
 
-<iframe src="/electronics-circuits-lab/?circuit=diffamp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=diffamp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 43. Common-Source MOSFET Amplifier
 
 Enhancement-mode NMOS common-source stage with live drain current ID, output voltage VDS, and ID–VDS load-line intersection.
 
-<iframe src="/electronics-circuits-lab/?circuit=mosfet_cs&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=mosfet_cs&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 44. Sallen-Key 2nd-Order High-Pass Filter
 
 Active unity/adjustable-gain Sallen-Key high-pass filter delivering a +40 dB/dec stopband slope with live Q peaking control.
 
-<iframe src="/electronics-circuits-lab/?circuit=sallenkey_hp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=sallenkey_hp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 52. Multiple-Feedback (MFB) Active Band-Pass Filter
 
 High-Q active band-pass stage with adjustable center frequency f₀, selectivity Q, and peak gain.
 
-<iframe src="/electronics-circuits-lab/?circuit=mfb_bp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=mfb_bp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 69. Unity-Gain Voltage Follower
 
 High-Z op-amp buffer prevents source loading when driving low-impedance loads.
 
-<iframe src="/electronics-circuits-lab/?circuit=vfollower&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Unity-Gain Voltage Follower"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=vfollower&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Unity-Gain Voltage Follower"></iframe>
 
 ### 70. Op-Amp Voltage Comparator
 
 Open-loop comparator flips cleanly between output rails when V_in crosses V_ref.
 
-<iframe src="/electronics-circuits-lab/?circuit=comp_hyst&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Op-Amp Voltage Comparator"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=comp_hyst&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Op-Amp Voltage Comparator"></iframe>
 
 ### 71. Precision Super-Diode Rectifier
 
 Op-amp feedback eliminates the 0.7 V diode drop for accurate millivolt rectification.
 
-<iframe src="/electronics-circuits-lab/?circuit=prec_rect&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Precision Super-Diode Rectifier"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=prec_rect&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Precision Super-Diode Rectifier"></iframe>
 
 ### 72. Op-Amp Logarithmic Amplifier
 
 Exponential diode I-V feedback compresses wide input decades into linear mV/decade steps.
 
-<iframe src="/electronics-circuits-lab/?circuit=log_amp&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Op-Amp Logarithmic Amplifier"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=log_amp&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Op-Amp Logarithmic Amplifier"></iframe>
 
 ### 73. All-Pass Phase Shifter
 
 Unity-gain bridge delivers flat magnitude with smooth 0° to −180° phase lag.
 
-<iframe src="/electronics-circuits-lab/?circuit=allpass&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="All-Pass Phase Shifter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=allpass&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="All-Pass Phase Shifter"></iframe>
 
 ### 74. Active Simulated Inductor (Gyrator)
 
 Op-amp impedance inversion synthesizes large inductance L_eq = R₁R₂C without magnetics.
 
-<iframe src="/electronics-circuits-lab/?circuit=gyrator&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Active Simulated Inductor (Gyrator)"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=gyrator&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Active Simulated Inductor (Gyrator)"></iframe>
 
 ### 75. NPN Low-Side BJT Switch
 
 Base resistor drives the NPN transistor from cutoff deep into low-V_CE(sat) conduction.
 
-<iframe src="/electronics-circuits-lab/?circuit=bjt_switch&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="NPN Low-Side BJT Switch"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=bjt_switch&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="NPN Low-Side BJT Switch"></iframe>
 
 ### 76. PMOS High-Side Load Switch
 
 Active-low P-channel MOSFET switches high-side power rails with minimal drop.
 
-<iframe src="/electronics-circuits-lab/?circuit=mosfet_hs&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PMOS High-Side Load Switch"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=mosfet_hs&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PMOS High-Side Load Switch"></iframe>
 
 ### 77. Howland Current Source
 
 Balanced positive/negative feedback pumps precision bipolar current independent of load.
 
-<iframe src="/electronics-circuits-lab/?circuit=howland&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Howland Current Source"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=howland&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Howland Current Source"></iframe>
+
+
+### 119. 4-Resistor Difference Amp
+
+Subtracts V₂−V₁ with common-mode rejection set by resistor matching.
+
+<iframe src="/electronics-circuits-lab/?circuit=diff_4r&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="4-Resistor Difference Amp"></iframe>
+
+### 120. Non-Inverting Summing Amp
+
+Averages two inputs at the non-inverting node before scaling by gain.
+
+<iframe src="/electronics-circuits-lab/?circuit=noninv_sum&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Non-Inverting Summing Amp"></iframe>
+
+### 121. Dual Window Comparator
+
+Asserts output when input stays strictly between V_low and V_high.
+
+<iframe src="/electronics-circuits-lab/?circuit=window_comp&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Dual Window Comparator"></iframe>
+
+### 122. Inverting Schmitt Trigger
+
+Positive feedback creates noise-immune upper and lower trip thresholds.
+
+<iframe src="/electronics-circuits-lab/?circuit=inv_schmitt&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Inverting Schmitt Trigger"></iframe>
+
+### 123. Peak-to-Peak Envelope Detector
+
+Captures full positive-minus-negative swing across varying input amplitude.
+
+<iframe src="/electronics-circuits-lab/?circuit=pk_to_pk&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Peak-to-Peak Envelope Detector"></iframe>
+
+### 124. Precision Full-Wave Rectifier
+
+Outputs |V_in| with zero diode threshold error for AC metering.
+
+<iframe src="/electronics-circuits-lab/?circuit=abs_rect&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Precision Full-Wave Rectifier"></iframe>
+
+### 125. Op-Amp Slew-Rate Limiter
+
+Illustrates triangular waveform distortion when 2πf·V_pk exceeds SR.
+
+<iframe src="/electronics-circuits-lab/?circuit=slew_lim&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Op-Amp Slew-Rate Limiter"></iframe>
+
+### 126. Active Transimpedance Amp
+
+Converts weak sensor current directly into low-impedance output voltage.
+
+<iframe src="/electronics-circuits-lab/?circuit=tia_active&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Active Transimpedance Amp"></iframe>
+
+### 127. Bootstrapped High-Z Follower
+
+Positive feedback multiplies effective input impedance by orders of magnitude.
+
+<iframe src="/electronics-circuits-lab/?circuit=bootstrap_buf&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Bootstrapped High-Z Follower"></iframe>
+
+### 128. Common-Base BJT RF Amplifier
+
+Low input impedance, wide bandwidth, non-inverting voltage gain stage.
+
+<iframe src="/electronics-circuits-lab/?circuit=common_base&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Common-Base BJT RF Amplifier"></iframe>
+
+### 129. Common-Gate JFET Stage
+
+High-frequency impedance-matching amp with low Miller capacitance.
+
+<iframe src="/electronics-circuits-lab/?circuit=common_gate&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Common-Gate JFET Stage"></iframe>
+
+### 130. Darlington NPN Super-Gain Pair
+
+Cascaded emitters yield composite β ≈ β₁·β₂ for high-current loads.
+
+<iframe src="/electronics-circuits-lab/?circuit=darlington_npn&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Darlington NPN Super-Gain Pair"></iframe>
+
+### 131. Sziklai Complementary Pair
+
+NPN-PNP compound feedback pair with single V_BE turn-on drop.
+
+<iframe src="/electronics-circuits-lab/?circuit=sziklai_pair&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Sziklai Complementary Pair"></iframe>
+
+### 132. Wilson Precision Current Mirror
+
+Three-transistor mirror raises output impedance and eliminates base-current error.
+
+<iframe src="/electronics-circuits-lab/?circuit=wilson_mirror&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Wilson Precision Current Mirror"></iframe>
+
+### 133. Widlar Micro-Current Source
+
+Emitter degeneration resistor generates µA bias currents from mA references.
+
+<iframe src="/electronics-circuits-lab/?circuit=widlar_src&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Widlar Micro-Current Source"></iframe>
+
+### 134. Folded-Cascode Gain Stage
+
+High output swing and wide common-mode range for modern analog ICs.
+
+<iframe src="/electronics-circuits-lab/?circuit=folded_cascode&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Folded-Cascode Gain Stage"></iframe>
+
+### 135. High-Side Current Sense Amp
+
+Measures millivolt shunt drop directly on a positive power bus.
+
+<iframe src="/electronics-circuits-lab/?circuit=hs_isense&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="High-Side Current Sense Amp"></iframe>
+
+### 136. Voltage-to-Frequency Converter
+
+Linearly maps analog control voltage into a proportional pulse train.
+
+<iframe src="/electronics-circuits-lab/?circuit=v_to_f&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Voltage-to-Frequency Converter"></iframe>
+
+### 137. Four-Quadrant Analog Multiplier
+
+Computes scaled product V_out = (V_x·V_y)/10 for modulation and RMS math.
+
+<iframe src="/electronics-circuits-lab/?circuit=analog_mult&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Four-Quadrant Analog Multiplier"></iframe>
+
+### 138. Sample-and-Hold ADC Front-End
+
+Tracks analog waveform during sample phase and holds flat during conversion.
+
+<iframe src="/electronics-circuits-lab/?circuit=sample_hold&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Sample-and-Hold ADC Front-End"></iframe>
 
 
 ## Power Electronics
@@ -771,7 +1001,7 @@ Balanced positive/negative feedback pumps precision bipolar current independent 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -879,7 +1109,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -903,7 +1133,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -917,7 +1147,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=flyback&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=flyback&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -931,7 +1161,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -945,7 +1175,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -958,67 +1188,176 @@ $$
 
 Four-MOSFET H-bridge reversing motor drive direction with animated forward/reverse current paths and PWM duty control.
 
-<iframe src="/electronics-circuits-lab/?circuit=hbridge&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=hbridge&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 45. Half-Wave Voltage Doubler (Greinacher)
 
 Diode-capacitor charge pump doubling peak AC input voltage across the output load with live charging/doubling animations.
 
-<iframe src="/electronics-circuits-lab/?circuit=voltage_doubler&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=voltage_doubler&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 53. SEPIC Non-Inverting DC-DC Converter
 
 Single-ended primary-inductor converter stepping voltage up or down while maintaining positive output polarity.
 
-<iframe src="/electronics-circuits-lab/?circuit=sepic&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=sepic&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 54. RC Snubber Transient Suppressor
 
 Series RC damping network across a switching node suppressing parasitic inductive ringing.
 
-<iframe src="/electronics-circuits-lab/?circuit=rc_snubber&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=rc_snubber&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 78. Center-Tap Full-Wave Rectifier
 
 Dual-diode rectification across a center-tapped secondary cuts diode loss in half.
 
-<iframe src="/electronics-circuits-lab/?circuit=centertap_rect&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Center-Tap Full-Wave Rectifier"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=centertap_rect&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Center-Tap Full-Wave Rectifier"></iframe>
 
 ### 79. Ćuk Inverting DC-DC Converter
 
 Capacitive energy transfer delivers continuous current in both input and output inductors.
 
-<iframe src="/electronics-circuits-lab/?circuit=cuk_conv&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Ćuk Inverting DC-DC Converter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=cuk_conv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Ćuk Inverting DC-DC Converter"></iframe>
 
 ### 80. Forward Isolated Converter
 
 Transformer-isolated buck derivative transfers energy during the switch ON interval.
 
-<iframe src="/electronics-circuits-lab/?circuit=forward_conv&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Forward Isolated Converter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=forward_conv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Forward Isolated Converter"></iframe>
 
 ### 81. SCR Overvoltage Crowbar
 
 Zener-triggered SCR shorts overvoltage faults to protect sensitive rails and blow the fuse.
 
-<iframe src="/electronics-circuits-lab/?circuit=crowbar_scr&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="SCR Overvoltage Crowbar"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=crowbar_scr&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="SCR Overvoltage Crowbar"></iframe>
 
 ### 82. PMOS Reverse-Polarity Guard
 
 Ultra-low-R_DS(on) P-MOSFET blocks reverse battery insertion without diode heat loss.
 
-<iframe src="/electronics-circuits-lab/?circuit=rev_pol_pmos&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PMOS Reverse-Polarity Guard"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=rev_pol_pmos&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PMOS Reverse-Polarity Guard"></iframe>
 
 ### 83. Switched-Cap Voltage Inverter
 
 Inductorless flying-capacitor charge pump generates a negative supply rail.
 
-<iframe src="/electronics-circuits-lab/?circuit=charge_pump&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Switched-Cap Voltage Inverter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=charge_pump&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Switched-Cap Voltage Inverter"></iframe>
 
 ### 84. RC Soft-Start Inrush Limiter
 
 Controlled gate ramp limits peak turn-on inrush current into capacitive loads.
 
-<iframe src="/electronics-circuits-lab/?circuit=soft_start&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RC Soft-Start Inrush Limiter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=soft_start&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RC Soft-Start Inrush Limiter"></iframe>
+
+
+### 139. Synchronous Buck Converter
+
+Replaces freewheeling diode with low-R_DS(on) MOSFET for high efficiency.
+
+<iframe src="/electronics-circuits-lab/?circuit=sync_buck&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Synchronous Buck Converter"></iframe>
+
+### 140. Synchronous Boost Converter
+
+Active synchronous rectifier minimizes conduction loss at high step-up ratios.
+
+<iframe src="/electronics-circuits-lab/?circuit=sync_boost&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Synchronous Boost Converter"></iframe>
+
+### 141. Push-Pull Isolated Converter
+
+Dual alternating switches drive a center-tapped primary symmetrically.
+
+<iframe src="/electronics-circuits-lab/?circuit=push_pull_dc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Push-Pull Isolated Converter"></iframe>
+
+### 142. Half-Bridge DC-AC Inverter
+
+Alternates load between +V_dc/2 and −V_dc/2 rails with dead-time protection.
+
+<iframe src="/electronics-circuits-lab/?circuit=half_bridge_inv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Half-Bridge DC-AC Inverter"></iframe>
+
+### 143. Full-Bridge H-Bridge Inverter
+
+Unipolar PWM yields doubled effective output swing and lower THD.
+
+<iframe src="/electronics-circuits-lab/?circuit=full_bridge_inv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Full-Bridge H-Bridge Inverter"></iframe>
+
+### 144. Quasi-Resonant Flyback
+
+Valley switching minimizes capacitive turn-on loss in compact adapters.
+
+<iframe src="/electronics-circuits-lab/?circuit=qr_flyback&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Quasi-Resonant Flyback"></iframe>
+
+### 145. Active Boost PFC Stage
+
+Shapes input current sinusoidal in phase with AC mains for high power factor.
+
+<iframe src="/electronics-circuits-lab/?circuit=active_pfc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Active Boost PFC Stage"></iframe>
+
+### 146. LLC Resonant Converter Tank
+
+Soft-switching ZVS tank delivers high efficiency near resonant frequency f₀.
+
+<iframe src="/electronics-circuits-lab/?circuit=llc_resonant&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LLC Resonant Converter Tank"></iframe>
+
+### 147. Zener Shunt Pre-Regulator
+
+Absorbs line transients and feeds a clean reference voltage to downstream loads.
+
+<iframe src="/electronics-circuits-lab/?circuit=zener_prereg&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Zener Shunt Pre-Regulator"></iframe>
+
+### 148. Low-Dropout Linear Regulator
+
+Maintains tight regulation with minimal V_in − V_out headroom.
+
+<iframe src="/electronics-circuits-lab/?circuit=ldo_stage&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Low-Dropout Linear Regulator"></iframe>
+
+### 149. Constant-Current Buck LED Driver
+
+Regulates steady string current regardless of LED forward-drop drift.
+
+<iframe src="/electronics-circuits-lab/?circuit=cc_buck_led&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Constant-Current Buck LED Driver"></iframe>
+
+### 150. Ideal-Diode ORing Controller
+
+N-MOSFET steering replaces Schottky diodes for millivolt redundant power drop.
+
+<iframe src="/electronics-circuits-lab/?circuit=ideal_oring&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Ideal-Diode ORing Controller"></iframe>
+
+### 151. NTC Inrush Current Limiter
+
+High cold resistance caps startup surge, then self-heats to low run loss.
+
+<iframe src="/electronics-circuits-lab/?circuit=inrush_ntc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="NTC Inrush Current Limiter"></iframe>
+
+### 152. MOV AC Mains Surge Arrestor
+
+Bilateral varistor clamps destructive voltage spikes on AC power inputs.
+
+<iframe src="/electronics-circuits-lab/?circuit=mov_surge&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="MOV AC Mains Surge Arrestor"></iframe>
+
+### 153. Resettable PPTC Polyfuse
+
+Trips to high impedance during sustained overcurrent and recovers once cooled.
+
+<iframe src="/electronics-circuits-lab/?circuit=pptc_fuse&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Resettable PPTC Polyfuse"></iframe>
+
+### 154. Solar PV Panel I-V & MPPT
+
+Shows open-circuit voltage, short-circuit current, and peak power knee.
+
+<iframe src="/electronics-circuits-lab/?circuit=solar_mppt&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Solar PV Panel I-V & MPPT"></iframe>
+
+### 155. Li-Ion CC/CV Charger Profile
+
+Constant-current bulk charge transitioning seamlessly to 4.2 V taper.
+
+<iframe src="/electronics-circuits-lab/?circuit=liion_cccv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Li-Ion CC/CV Charger Profile"></iframe>
+
+### 156. Flyback RCD Leakage Snubber
+
+Dissipates transformer leakage-inductance spikes safely across R and C.
+
+<iframe src="/electronics-circuits-lab/?circuit=rcd_snubber&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Flyback RCD Leakage Snubber"></iframe>
 
 
 ## Audio Amplifiers
@@ -1028,7 +1367,7 @@ Controlled gate ramp limits peak turn-on inrush current into capacitive loads.
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1138,7 +1477,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1241,43 +1580,116 @@ plt.tight_layout(); plt.show()
 
 Full 360° conducting single-transistor amplifier with zero crossover distortion and DC load-line bias.
 
-<iframe src="/electronics-circuits-lab/?circuit=classa_bjt&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=classa_bjt&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 56. Class-B Push-Pull Amplifier (Crossover Distortion)
 
 Complementary NPN/PNP push-pull stage demonstrating the classic ±0.65 V crossover deadzone.
 
-<iframe src="/electronics-circuits-lab/?circuit=classb_pp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=classb_pp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 85. Baxandall Bass/Treble EQ
 
 Active shelving tone control provides independent bass and treble cut/boost.
 
-<iframe src="/electronics-circuits-lab/?circuit=baxandall_eq&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Baxandall Bass/Treble EQ"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=baxandall_eq&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Baxandall Bass/Treble EQ"></iframe>
 
 ### 86. Overdrive Soft-Clipper
 
 Antiparallel feedback diodes gently round peaks for warm odd-harmonic saturation.
 
-<iframe src="/electronics-circuits-lab/?circuit=soft_clip_od&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Overdrive Soft-Clipper"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=soft_clip_od&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Overdrive Soft-Clipper"></iframe>
 
 ### 87. Hard-Clip Distortion Stage
 
 Shunt antiparallel diodes clamp high-gain waveforms sharply at ±V_f.
 
-<iframe src="/electronics-circuits-lab/?circuit=hard_clip_dist&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Hard-Clip Distortion Stage"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=hard_clip_dist&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Hard-Clip Distortion Stage"></iframe>
 
 ### 88. RIAA Phono Pre-Amplifier
 
 Standard 3180 / 318 / 75 µs de-emphasis restores flat vinyl playback response.
 
-<iframe src="/electronics-circuits-lab/?circuit=riaa_pre&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RIAA Phono Pre-Amplifier"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=riaa_pre&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RIAA Phono Pre-Amplifier"></iframe>
 
 ### 89. 2-Way Linkwitz-Riley Crossover
 
 Matched LP/HP split crosses smoothly at −6 dB for flat acoustic summation.
 
-<iframe src="/electronics-circuits-lab/?circuit=cross_over&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="2-Way Linkwitz-Riley Crossover"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=cross_over&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="2-Way Linkwitz-Riley Crossover"></iframe>
+
+
+### 157. Class-G Dual-Rail Audio Amp
+
+Switches smoothly to higher supply rail only during musical peaks.
+
+<iframe src="/electronics-circuits-lab/?circuit=classg_amp&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Class-G Dual-Rail Audio Amp"></iframe>
+
+### 158. Class-H Tracking Supply Amp
+
+Modulated power rail hugs output envelope to cut heatsink dissipation.
+
+<iframe src="/electronics-circuits-lab/?circuit=classh_amp&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Class-H Tracking Supply Amp"></iframe>
+
+### 159. State-Variable 3-Output Filter
+
+Simultaneous LP, BP, and HP audio outputs from a single tunable topology.
+
+<iframe src="/electronics-circuits-lab/?circuit=svf_3out&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="State-Variable 3-Output Filter"></iframe>
+
+### 160. 1 kHz Graphic EQ Band
+
+Active gyrator peaking band offering smooth ±12 dB vocal shaping.
+
+<iframe src="/electronics-circuits-lab/?circuit=geq_1k&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="1 kHz Graphic EQ Band"></iframe>
+
+### 161. Sub-Bass Boost Shelving Stage
+
+Gentle low-end shelf reinforces 30–120 Hz punch without clipping mids.
+
+<iframe src="/electronics-circuits-lab/?circuit=sub_bass&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Sub-Bass Boost Shelving Stage"></iframe>
+
+### 162. Audio De-Esser Sidechain
+
+High-passed sibilance detector dynamically trims harsh 5–8 kHz peaks.
+
+<iframe src="/electronics-circuits-lab/?circuit=deesser&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Audio De-Esser Sidechain"></iframe>
+
+### 163. Low-Noise Microphone Preamp
+
+Balanced differential gain block brings −50 dBu capsule levels to line level.
+
+<iframe src="/electronics-circuits-lab/?circuit=mic_pre&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Low-Noise Microphone Preamp"></iframe>
+
+### 164. Balanced Audio Line Driver
+
+Outputs equal-and-opposite +/− phase signals for long-run noise rejection.
+
+<iframe src="/electronics-circuits-lab/?circuit=bal_drv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Balanced Audio Line Driver"></iframe>
+
+### 165. Balanced Audio Line Receiver
+
+Rejects induced hum while recovering clean differential line audio.
+
+<iframe src="/electronics-circuits-lab/?circuit=bal_rcv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Balanced Audio Line Receiver"></iframe>
+
+### 166. Class-AB Headphone Buffer
+
+Low-Z output buffer drives 32–300 Ω headphones with ultra-low distortion.
+
+<iframe src="/electronics-circuits-lab/?circuit=hp_buf&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Class-AB Headphone Buffer"></iframe>
+
+### 167. Wah-Wah Swept Band-Pass
+
+Pedal-controlled resonant peak sweeps between 400 Hz and 2.2 kHz.
+
+<iframe src="/electronics-circuits-lab/?circuit=wah_bp&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Wah-Wah Swept Band-Pass"></iframe>
+
+### 168. Phaser All-Pass Notch Stage
+
+All-pass phase rotation summed with dry signal creates sweeping comb notches.
+
+<iframe src="/electronics-circuits-lab/?circuit=phaser_ap&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Phaser All-Pass Notch Stage"></iframe>
 
 
 ## Timing & Mixed-Signal
@@ -1287,7 +1699,7 @@ Matched LP/HP split crosses smoothly at −6 dB for flat acoustic summation.
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1312,7 +1724,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1325,67 +1737,164 @@ $$
 
 Triggered NE555 one-shot timer generating a calibrated output pulse of width tW = 1.1·R·C with glowing TRIG and PULSE logic indicators.
 
-<iframe src="/electronics-circuits-lab/?circuit=monostable555&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=monostable555&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 41. PWM Comparator Generator
 
 Analog comparator comparing a triangle carrier against an adjustable DC reference to synthesize variable-duty PWM.
 
-<iframe src="/electronics-circuits-lab/?circuit=pwmcomp&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=pwmcomp&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 46. 3-Bit R-2R Ladder DAC
 
 Binary-weighted R-2R ladder digital-to-analog converter with glowing bit logic pills and exact 8-level staircase transfer plot.
 
-<iframe src="/electronics-circuits-lab/?circuit=r2rdac&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=r2rdac&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 47. CMOS Inverter (NMOS + PMOS)
 
 Complementary push-pull logic inverter with bubble-gated PMOS, live switching animation, and classic VTC threshold curve.
 
-<iframe src="/electronics-circuits-lab/?circuit=cmos_inv&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=cmos_inv&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 57. SR Latch (Cross-Coupled NOR)
 
 Fundamental bistable memory latch with glowing S, R, Q, and Q̅ logic pills and timing diagram.
 
-<iframe src="/electronics-circuits-lab/?circuit=sr_latch&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=sr_latch&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 90. CMOS 2-Input NAND Gate
 
 Fundamental universal logic gate with live input/output state pills and VTC.
 
-<iframe src="/electronics-circuits-lab/?circuit=nand_gate&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CMOS 2-Input NAND Gate"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=nand_gate&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CMOS 2-Input NAND Gate"></iframe>
 
 ### 91. CMOS 2-Input NOR Gate
 
 Dual-input NOR logic with live state highlighting and voltage transfer curve.
 
-<iframe src="/electronics-circuits-lab/?circuit=nor_gate&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CMOS 2-Input NOR Gate"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=nor_gate&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CMOS 2-Input NOR Gate"></iframe>
 
 ### 92. Edge-Triggered D Flip-Flop
 
 Synchronous data latch capturing D on the rising clock edge.
 
-<iframe src="/electronics-circuits-lab/?circuit=d_flipflop&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Edge-Triggered D Flip-Flop"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=d_flipflop&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Edge-Triggered D Flip-Flop"></iframe>
 
 ### 93. 3-Stage Ring Oscillator
 
 Odd-stage inverter loop oscillating at f = 1/(2N·t_pd) from gate propagation delay.
 
-<iframe src="/electronics-circuits-lab/?circuit=rc_ring_osc&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="3-Stage Ring Oscillator"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=rc_ring_osc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="3-Stage Ring Oscillator"></iframe>
 
 ### 94. SAR ADC Binary Approximator
 
 Successive-approximation binary search converging on V_in in N clock cycles.
 
-<iframe src="/electronics-circuits-lab/?circuit=adc_sar&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="SAR ADC Binary Approximator"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=adc_sar&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="SAR ADC Binary Approximator"></iframe>
 
 ### 95. PWM-to-Analog RC Filter DAC
 
 Low-pass RC network extracts average DC voltage D·V_DD from a PWM pulse train.
 
-<iframe src="/electronics-circuits-lab/?circuit=pwm_dac&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PWM-to-Analog RC Filter DAC"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=pwm_dac&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PWM-to-Analog RC Filter DAC"></iframe>
+
+
+### 169. CMOS 2-Input XOR Gate
+
+Outputs HIGH strictly when inputs A and B differ (parity / phase detector).
+
+<iframe src="/electronics-circuits-lab/?circuit=xor_gate&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CMOS 2-Input XOR Gate"></iframe>
+
+### 170. CMOS 2-Input XNOR Gate
+
+Equivalence gate outputting HIGH when both inputs match.
+
+<iframe src="/electronics-circuits-lab/?circuit=xnor_gate&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CMOS 2-Input XNOR Gate"></iframe>
+
+### 171. 2-to-1 Transmission Gate MUX
+
+Select line routes either input D₀ or D₁ cleanly to the output node.
+
+<iframe src="/electronics-circuits-lab/?circuit=mux_2to1&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="2-to-1 Transmission Gate MUX"></iframe>
+
+### 172. Binary Half-Adder Logic
+
+Generates Sum = A⊕B and Carry = A·B for fundamental ALU arithmetic.
+
+<iframe src="/electronics-circuits-lab/?circuit=half_adder&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Binary Half-Adder Logic"></iframe>
+
+### 173. Binary Full-Adder Stage
+
+Adds A + B + C_in producing Sum and Carry-Out for rippled multi-bit adders.
+
+<iframe src="/electronics-circuits-lab/?circuit=full_adder&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Binary Full-Adder Stage"></iframe>
+
+### 174. T Flip-Flop Frequency Divider
+
+Toggles Q on every clock edge to divide input clock frequency by 2.
+
+<iframe src="/electronics-circuits-lab/?circuit=t_flipflop&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="T Flip-Flop Frequency Divider"></iframe>
+
+### 175. JK Flip-Flop State Element
+
+Universal clocked latch supporting Hold, Set, Reset, and Toggle modes.
+
+<iframe src="/electronics-circuits-lab/?circuit=jk_flipflop&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="JK Flip-Flop State Element"></iframe>
+
+### 176. 4-Bit Asynchronous Ripple Counter
+
+Cascaded toggle stages count 0–15 dividing clock by 2, 4, 8, and 16.
+
+<iframe src="/electronics-circuits-lab/?circuit=ripple_cnt&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="4-Bit Asynchronous Ripple Counter"></iframe>
+
+### 177. SISO Serial Shift Register
+
+Delays serial bitstream by N synchronous clock cycles.
+
+<iframe src="/electronics-circuits-lab/?circuit=shift_reg&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="SISO Serial Shift Register"></iframe>
+
+### 178. RC Monostable One-Shot
+
+Generates a fixed-width pulse t_w ≈ 0.7·R·C on every trigger edge.
+
+<iframe src="/electronics-circuits-lab/?circuit=oneshot_rc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RC Monostable One-Shot"></iframe>
+
+### 179. Crystal Clock Distribution Buffer
+
+Cleanly squares sinusoidal crystal signals for multi-IC clock fans.
+
+<iframe src="/electronics-circuits-lab/?circuit=xtal_buf&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Crystal Clock Distribution Buffer"></iframe>
+
+### 180. Open-Drain I²C Pull-Up Rise
+
+Illustrates bus capacitance and pull-up resistor trade-off on SDA/SCL rise time.
+
+<iframe src="/electronics-circuits-lab/?circuit=i2c_pullup&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Open-Drain I²C Pull-Up Rise"></iframe>
+
+### 181. RS-485 Differential Bus Driver
+
+Balanced twisted-pair signaling rejects common-mode industrial ground noise.
+
+<iframe src="/electronics-circuits-lab/?circuit=rs485_drv&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RS-485 Differential Bus Driver"></iframe>
+
+### 182. CAN Bus 120 Ω Split Termination
+
+Dual 60 Ω resistors with center cap stabilize high-speed automotive bus edges.
+
+<iframe src="/electronics-circuits-lab/?circuit=can_term&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="CAN Bus 120 Ω Split Termination"></iframe>
+
+### 183. 2-Bit Parallel Flash ADC
+
+Three simultaneous comparators encode analog voltage in a single clock cycle.
+
+<iframe src="/electronics-circuits-lab/?circuit=flash_adc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="2-Bit Parallel Flash ADC"></iframe>
+
+### 184. 1-Bit Sigma-Delta Modulator
+
+Oversampled noise-shaping bitstream averages cleanly to the analog input level.
+
+<iframe src="/electronics-circuits-lab/?circuit=sd_mod1&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="1-Bit Sigma-Delta Modulator"></iframe>
 
 
 ## RF & Oscillators
@@ -1395,7 +1904,7 @@ Low-pass RC network extracts average DC voltage D·V_DD from a PWM pulse train.
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1499,7 +2008,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1610,7 +2119,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1624,7 +2133,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=phaseshift&embed=1&v=24" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=phaseshift&embed=1&v=25" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1637,58 +2146,154 @@ $$
 
 Classic C₁–L–C₂ low-pass Pi-network matching RF stages while rejecting higher-order harmonics.
 
-<iframe src="/electronics-circuits-lab/?circuit=pifilter&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=pifilter&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 48. RF T-Network Impedance Match
 
 Series L₁ – shunt C – series L₂ RF T-network matching stage with 3rd-order low-pass harmonic attenuation.
 
-<iframe src="/electronics-circuits-lab/?circuit=lc_tmatch&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=lc_tmatch&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 58. Twin-T 60 Hz Notch Filter
 
 Passive dual-T RC network canceling opposite-phase signals to carve a sharp −38 dB notch at f₀.
 
-<iframe src="/electronics-circuits-lab/?circuit=twin_t&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=twin_t&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 59. Pierce Crystal Oscillator
 
 Quartz-stabilized CMOS clock oscillator generating a sub-50 ppm stable reference waveform.
 
-<iframe src="/electronics-circuits-lab/?circuit=crystal_osc&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=crystal_osc&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 60. Wilkinson 2-Way RF Power Divider
 
 Quarter-wave RF power splitter providing equal −3 dB division and isolated output ports.
 
-<iframe src="/electronics-circuits-lab/?circuit=wilkinson&embed=1&v=24" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=wilkinson&embed=1&v=25" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 96. Lattice LC RF Balun
 
 Symmetric LC lattice splits an unbalanced feed into equal-amplitude ±90° differential outputs.
 
-<iframe src="/electronics-circuits-lab/?circuit=balun_lc&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Lattice LC RF Balun"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=balun_lc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Lattice LC RF Balun"></iframe>
 
 ### 97. RF AM Envelope Detector
 
 Series diode and RC tank recover baseband modulation from an AM RF carrier.
 
-<iframe src="/electronics-circuits-lab/?circuit=diode_det&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RF AM Envelope Detector"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=diode_det&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RF AM Envelope Detector"></iframe>
 
 ### 98. Bridged-T RF Notch Filter
 
 Single-ground bridged-T network creates a deep, narrowband RF rejection notch.
 
-<iframe src="/electronics-circuits-lab/?circuit=notch_bridge_t&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Bridged-T RF Notch Filter"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=notch_bridge_t&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Bridged-T RF Notch Filter"></iframe>
 
 ### 99. Varactor-Tuned LC VCO
 
 Reverse-bias tuning voltage shifts junction capacitance to sweep oscillator frequency.
 
-<iframe src="/electronics-circuits-lab/?circuit=varactor_vco&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Varactor-Tuned LC VCO"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=varactor_vco&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Varactor-Tuned LC VCO"></iframe>
 
 ### 100. Quarter-Wave Stub Transformer
 
 λ/4 transmission line section of Z_m = √(Z₀Z_L) matches load impedance at f₀.
 
-<iframe src="/electronics-circuits-lab/?circuit=tline_stub&v=24" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Quarter-Wave Stub Transformer"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=tline_stub&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Quarter-Wave Stub Transformer"></iframe>
+
+### 185. Clapp LC RF Oscillator
+
+Series tuning cap minimizes stray transistor capacitance for higher stability.
+
+<iframe src="/electronics-circuits-lab/?circuit=clapp_osc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Clapp LC RF Oscillator"></iframe>
+
+### 186. Armstrong Tickler-Coil Oscillator
+
+Transformer-coupled feedback sustains sinusoidal oscillation in LC tank.
+
+<iframe src="/electronics-circuits-lab/?circuit=armstrong_osc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Armstrong Tickler-Coil Oscillator"></iframe>
+
+### 187. 4-Stage RC Phase-Shift Ladder
+
+Cascaded RC sections deliver 180° lag to sustain low-frequency oscillation.
+
+<iframe src="/electronics-circuits-lab/?circuit=rc_ladder_osc&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="4-Stage RC Phase-Shift Ladder"></iframe>
+
+### 188. LC-Pi Harmonic Low-Pass Trap
+
+Third-order passive matching tank attenuates 2nd and 3rd transmitter harmonics.
+
+<iframe src="/electronics-circuits-lab/?circuit=lc_pi_trap&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LC-Pi Harmonic Low-Pass Trap"></iframe>
+
+### 189. Quarter-Wave Band-Stop Stub
+
+Open-circuited λ/4 stub shorts target interference frequency cleanly to ground.
+
+<iframe src="/electronics-circuits-lab/?circuit=stub_bs&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Quarter-Wave Band-Stop Stub"></iframe>
+
+### 190. LNA Noise-Optimal Input Match
+
+L-section reactive network balances gain and minimum noise figure Γ_opt.
+
+<iframe src="/electronics-circuits-lab/?circuit=lna_match&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="LNA Noise-Optimal Input Match"></iframe>
+
+### 191. Double-Balanced Diode Ring Mixer
+
+Outputs sum and difference IF frequencies while isolating RF and LO ports.
+
+<iframe src="/electronics-circuits-lab/?circuit=ring_mixer&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Double-Balanced Diode Ring Mixer"></iframe>
+
+### 192. Gilbert Cell Active Mixer
+
+Analog IC differential core multiplies RF and LO signals with conversion gain.
+
+<iframe src="/electronics-circuits-lab/?circuit=gilbert_cell&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Gilbert Cell Active Mixer"></iframe>
+
+### 193. Broadband 50 Ω RF Step Pad
+
+Switched precision attenuator protects spectrum analyzers from high-power signals.
+
+<iframe src="/electronics-circuits-lab/?circuit=rf_step_pad&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Broadband 50 Ω RF Step Pad"></iframe>
+
+### 194. Wilkinson 3-Way Power Divider
+
+Equal −4.77 dB three-way split with isolated star-resistor matching.
+
+<iframe src="/electronics-circuits-lab/?circuit=wilk_3way&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="Wilkinson 3-Way Power Divider"></iframe>
+
+### 195. RF Directional Coupler
+
+Samples forward wave energy cleanly with high directivity against reflections.
+
+<iframe src="/electronics-circuits-lab/?circuit=dir_coupler&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RF Directional Coupler"></iframe>
+
+### 196. RF LP/HP Frequency Diplexer
+
+Splits a shared antenna feed simultaneously into low-band and high-band paths.
+
+<iframe src="/electronics-circuits-lab/?circuit=diplexer_rf&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RF LP/HP Frequency Diplexer"></iframe>
+
+### 197. RF Bias-Tee DC Feed Network
+
+Combines DC bias via inductor and RF signal via DC-blocking capacitor.
+
+<iframe src="/electronics-circuits-lab/?circuit=bias_tee&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="RF Bias-Tee DC Feed Network"></iframe>
+
+### 198. 50 Ω Microstrip Transmission Line
+
+Phase delay and characteristic impedance model across PCB substrate width.
+
+<iframe src="/electronics-circuits-lab/?circuit=microstrip_50&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="50 Ω Microstrip Transmission Line"></iframe>
+
+### 199. SAW Band-Pass RF Filter Model
+
+Ultra-steep acoustic resonator skirt rejects adjacent cellular/ISM interferers.
+
+<iframe src="/electronics-circuits-lab/?circuit=saw_filter&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="SAW Band-Pass RF Filter Model"></iframe>
+
+### 200. PLL Charge-Pump Loop Filter
+
+Second-order passive RC loop sets settling time and phase margin of a synthesizer.
+
+<iframe src="/electronics-circuits-lab/?circuit=pll_loop&v=25" width="100%" height="560" style="border:0;background:transparent;" loading="lazy" title="PLL Charge-Pump Loop Filter"></iframe>

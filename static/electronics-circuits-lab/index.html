@@ -757,6 +757,506 @@ const CIRCUITS = [
     { key: "Z0", label: "Source Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
     { key: "ZL", label: "Load Z_L (Ω)", min: 25, max: 200, step: 25, val: 100 },
     { key: "f0", label: "Design f₀ (GHz)", min: 0.5, max: 5.0, step: 0.5, val: 2.4 }
+  ]},
+  { id: "thevenin_eq", name: "Thevenin Equivalent Network", controls: [
+    { key: "Vth", label: "V_th (V)", min: 1, max: 24, step: 1, val: 12 },
+    { key: "Rth", label: "R_th (Ω)", min: 10, max: 500, step: 10, val: 100 },
+    { key: "RL", label: "Load R_L (Ω)", min: 10, max: 1000, step: 10, val: 200 }
+  ]},
+  { id: "norton_eq", name: "Norton Current Equivalent", controls: [
+    { key: "In", label: "I_N (mA)", min: 10, max: 200, step: 10, val: 100 },
+    { key: "Rn", label: "R_N (Ω)", min: 50, max: 500, step: 10, val: 200 },
+    { key: "RL", label: "Load R_L (Ω)", min: 50, max: 1000, step: 10, val: 200 }
+  ]},
+  { id: "max_power", name: "Maximum Power Transfer", controls: [
+    { key: "Vs", label: "V_s (V)", min: 2, max: 24, step: 1, val: 12 },
+    { key: "Rs", label: "R_s (Ω)", min: 10, max: 200, step: 10, val: 50 },
+    { key: "RL", label: "Load R_L (Ω)", min: 5, max: 300, step: 5, val: 50 }
+  ]},
+  { id: "series_rlc_step", name: "Series RLC Step Response", controls: [
+    { key: "R", label: "R (Ω)", min: 5, max: 200, step: 5, val: 40 },
+    { key: "L", label: "L (mH)", min: 1, max: 50, step: 1, val: 10 },
+    { key: "C", label: "C (µF)", min: 1, max: 100, step: 1, val: 10 }
+  ]},
+  { id: "parallel_rlc", name: "Parallel RLC Tank Impedance", controls: [
+    { key: "L", label: "L (µH)", min: 1, max: 100, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 1, max: 100, step: 1, val: 10 },
+    { key: "Rp", label: "R_p (kΩ)", min: 0.5, max: 10, step: 0.5, val: 2.0 }
+  ]},
+  { id: "t_atten", name: "T-Pad Passive Attenuator", controls: [
+    { key: "Att", label: "Loss (dB)", min: 3, max: 20, step: 1, val: 6 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Pin", label: "Pin (dBm)", min: -10, max: 20, step: 2, val: 0 }
+  ]},
+  { id: "pi_atten", name: "Pi-Pad Passive Attenuator", controls: [
+    { key: "Att", label: "Loss (dB)", min: 3, max: 20, step: 1, val: 10 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Pin", label: "Pin (dBm)", min: -10, max: 20, step: 2, val: 0 }
+  ]},
+  { id: "ferrite_emi", name: "Ferrite Bead EMI Filter", controls: [
+    { key: "Z100", label: "Z@100M (Ω)", min: 30, max: 600, step: 30, val: 120 },
+    { key: "C", label: "Bypass C (nF)", min: 1, max: 100, step: 1, val: 10 },
+    { key: "fMHz", label: "Freq (MHz)", min: 1, max: 200, step: 5, val: 50 }
+  ]},
+  { id: "dm_choke", name: "Differential-Mode LC Choke", controls: [
+    { key: "L", label: "L (µH)", min: 10, max: 220, step: 10, val: 47 },
+    { key: "C", label: "X-Cap (µF)", min: 0.1, max: 4.7, step: 0.1, val: 1.0 },
+    { key: "fc", label: "f_c (kHz)", min: 5, max: 100, step: 5, val: 23 }
+  ]},
+  { id: "cm_choke", name: "Common-Mode Choke Filter", controls: [
+    { key: "Lcm", label: "L_cm (mH)", min: 0.5, max: 10, step: 0.5, val: 2.2 },
+    { key: "Cy", label: "Y-Cap (nF)", min: 1, max: 22, step: 1, val: 4.7 },
+    { key: "fMHz", label: "Noise (MHz)", min: 0.1, max: 30, step: 0.5, val: 5 }
+  ]},
+  { id: "supercap_hold", name: "Supercapacitor Backup Hold-Up", controls: [
+    { key: "V0", label: "V₀ (V)", min: 2.5, max: 5.5, step: 0.5, val: 5.0 },
+    { key: "C", label: "C (F)", min: 0.5, max: 10, step: 0.5, val: 2.0 },
+    { key: "Iload", label: "Load I (mA)", min: 10, max: 500, step: 10, val: 100 }
+  ]},
+  { id: "rc_step_int", name: "Passive RC Pulse Integrator", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 20, step: 1, val: 4.7 },
+    { key: "C", label: "C (nF)", min: 10, max: 470, step: 10, val: 100 },
+    { key: "f", label: "f_in (kHz)", min: 0.5, max: 10, step: 0.5, val: 2.0 }
+  ]},
+  { id: "rc_pulse_diff", name: "Passive RC Edge Differentiator", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 20, step: 1, val: 4.7 },
+    { key: "C", label: "C (nF)", min: 10, max: 470, step: 10, val: 47 },
+    { key: "f", label: "f_in (kHz)", min: 0.5, max: 10, step: 0.5, val: 2.0 }
+  ]},
+  { id: "thermocouple_k", name: "Type-K Thermocouple Front-End", controls: [
+    { key: "T", label: "Temp (°C)", min: 0, max: 500, step: 10, val: 200 },
+    { key: "Gain", label: "Gain", min: 50, max: 500, step: 25, val: 200 },
+    { key: "Tcj", label: "Cold Jct (°C)", min: 0, max: 50, step: 5, val: 25 }
+  ]},
+  { id: "strain_gauge", name: "Strain-Gauge Quarter Bridge", controls: [
+    { key: "Strain", label: "µε", min: 0, max: 2000, step: 100, val: 800 },
+    { key: "GF", label: "Gauge Factor", min: 1.8, max: 2.4, step: 0.1, val: 2.0 },
+    { key: "Vex", label: "V_ex (V)", min: 2, max: 10, step: 1, val: 5 }
+  ]},
+  { id: "hall_current", name: "Hall-Effect Current Sensor", controls: [
+    { key: "Iload", label: "Current (A)", min: -20, max: 20, step: 2, val: 8 },
+    { key: "Sens", label: "mV/A", min: 20, max: 100, step: 10, val: 66 },
+    { key: "Vcc", label: "V_CC (V)", min: 3.3, max: 5.0, step: 0.1, val: 5.0 }
+  ]},
+  { id: "piezo_tap", name: "Piezo Vibration Sensor Clamp", controls: [
+    { key: "Vpk", label: "Tap V_pk (V)", min: 1, max: 15, step: 1, val: 6 },
+    { key: "Rload", label: "R_load (MΩ)", min: 0.1, max: 5, step: 0.1, val: 1.0 },
+    { key: "Vcl", label: "Clamp (V)", min: 2.5, max: 5.0, step: 0.5, val: 3.3 }
+  ]},
+  { id: "photodiode_tia", name: "Photodiode Input Network", controls: [
+    { key: "Popt", label: "Optical (µW)", min: 10, max: 500, step: 10, val: 150 },
+    { key: "Rf", label: "R_f (kΩ)", min: 10, max: 200, step: 10, val: 50 },
+    { key: "Resp", label: "Resp (A/W)", min: 0.3, max: 0.9, step: 0.1, val: 0.6 }
+  ]},
+  { id: "diff_4r", name: "4-Resistor Difference Amp", controls: [
+    { key: "V1", label: "V₁ (V)", min: -5, max: 5, step: 0.5, val: 1.5 },
+    { key: "V2", label: "V₂ (V)", min: -5, max: 5, step: 0.5, val: 4.0 },
+    { key: "G", label: "Ratio R₂/R₁", min: 1, max: 10, step: 1, val: 2 }
+  ]},
+  { id: "noninv_sum", name: "Non-Inverting Summing Amp", controls: [
+    { key: "V1", label: "V₁ (V)", min: 0, max: 5, step: 0.5, val: 2.0 },
+    { key: "V2", label: "V₂ (V)", min: 0, max: 5, step: 0.5, val: 3.0 },
+    { key: "G", label: "Gain", min: 1, max: 5, step: 0.5, val: 2.0 }
+  ]},
+  { id: "window_comp", name: "Dual Window Comparator", controls: [
+    { key: "Vin", label: "V_in (V)", min: 0, max: 10, step: 0.5, val: 5.0 },
+    { key: "Vlo", label: "V_low (V)", min: 1, max: 4, step: 0.5, val: 2.5 },
+    { key: "Vhi", label: "V_high (V)", min: 5, max: 9, step: 0.5, val: 7.5 }
+  ]},
+  { id: "inv_schmitt", name: "Inverting Schmitt Trigger", controls: [
+    { key: "Vin", label: "Vin pk (V)", min: 1, max: 10, step: 0.5, val: 5 },
+    { key: "Vh", label: "Hyst (V)", min: 0.5, max: 3.0, step: 0.25, val: 1.5 },
+    { key: "Vsat", label: "±V_sat (V)", min: 3, max: 12, step: 1, val: 9 }
+  ]},
+  { id: "pk_to_pk", name: "Peak-to-Peak Envelope Detector", controls: [
+    { key: "Vin", label: "Vin pk (V)", min: 0.5, max: 8, step: 0.5, val: 3.5 },
+    { key: "f", label: "f_in (Hz)", min: 50, max: 1000, step: 50, val: 250 },
+    { key: "C", label: "Hold C (µF)", min: 1, max: 22, step: 1, val: 4.7 }
+  ]},
+  { id: "abs_rect", name: "Precision Full-Wave Rectifier", controls: [
+    { key: "Vin", label: "Vin pk (V)", min: 0.5, max: 6, step: 0.5, val: 3.0 },
+    { key: "R", label: "R (kΩ)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "f", label: "f_in (Hz)", min: 50, max: 500, step: 50, val: 100 }
+  ]},
+  { id: "slew_lim", name: "Op-Amp Slew-Rate Limiter", controls: [
+    { key: "Vin", label: "Vin pk (V)", min: 1, max: 12, step: 0.5, val: 6 },
+    { key: "f", label: "f_in (kHz)", min: 5, max: 200, step: 5, val: 50 },
+    { key: "SR", label: "SR (V/µs)", min: 0.5, max: 10, step: 0.5, val: 1.5 }
+  ]},
+  { id: "tia_active", name: "Active Transimpedance Amp", controls: [
+    { key: "Iin", label: "I_in (µA)", min: 1, max: 100, step: 1, val: 30 },
+    { key: "Rf", label: "R_f (kΩ)", min: 10, max: 220, step: 10, val: 100 },
+    { key: "Cf", label: "C_f (pF)", min: 1, max: 47, step: 1, val: 10 }
+  ]},
+  { id: "bootstrap_buf", name: "Bootstrapped High-Z Follower", controls: [
+    { key: "Vin", label: "Vin pk (V)", min: 0.5, max: 5, step: 0.5, val: 2.0 },
+    { key: "R", label: "R_in (kΩ)", min: 10, max: 220, step: 10, val: 100 },
+    { key: "Av", label: "Gain", min: 0.9, max: 0.99, step: 0.01, val: 0.98 }
+  ]},
+  { id: "common_base", name: "Common-Base BJT RF Amplifier", controls: [
+    { key: "Ic", label: "I_C (mA)", min: 0.5, max: 10, step: 0.5, val: 2.0 },
+    { key: "Rc", label: "R_C (kΩ)", min: 0.5, max: 5, step: 0.5, val: 2.2 },
+    { key: "Vin", label: "Vin (mV)", min: 5, max: 50, step: 5, val: 20 }
+  ]},
+  { id: "common_gate", name: "Common-Gate JFET Stage", controls: [
+    { key: "gm", label: "g_m (mS)", min: 1, max: 10, step: 0.5, val: 4.0 },
+    { key: "Rd", label: "R_D (kΩ)", min: 0.5, max: 5, step: 0.5, val: 2.0 },
+    { key: "Vin", label: "Vin (mV)", min: 10, max: 100, step: 10, val: 30 }
+  ]},
+  { id: "darlington_npn", name: "Darlington NPN Super-Gain Pair", controls: [
+    { key: "Ib", label: "Base I (µA)", min: 10, max: 200, step: 10, val: 50 },
+    { key: "B1", label: "β₁", min: 40, max: 120, step: 10, val: 80 },
+    { key: "B2", label: "β₂", min: 40, max: 120, step: 10, val: 80 }
+  ]},
+  { id: "sziklai_pair", name: "Sziklai Complementary Pair", controls: [
+    { key: "Ib", label: "Base I (µA)", min: 10, max: 200, step: 10, val: 60 },
+    { key: "B1", label: "β₁", min: 40, max: 120, step: 10, val: 80 },
+    { key: "B2", label: "β₂", min: 40, max: 120, step: 10, val: 80 }
+  ]},
+  { id: "wilson_mirror", name: "Wilson Precision Current Mirror", controls: [
+    { key: "Iref", label: "I_ref (mA)", min: 0.2, max: 5, step: 0.2, val: 1.0 },
+    { key: "Beta", label: "BJT β", min: 40, max: 200, step: 20, val: 100 },
+    { key: "Vout", label: "V_out (V)", min: 1, max: 12, step: 1, val: 5 }
+  ]},
+  { id: "widlar_src", name: "Widlar Micro-Current Source", controls: [
+    { key: "Iref", label: "I_ref (mA)", min: 0.5, max: 5, step: 0.5, val: 1.0 },
+    { key: "Re", label: "R_E (kΩ)", min: 0.5, max: 20, step: 0.5, val: 4.7 },
+    { key: "Vt", label: "V_T (mV)", min: 24, max: 28, step: 1, val: 26 }
+  ]},
+  { id: "folded_cascode", name: "Folded-Cascode Gain Stage", controls: [
+    { key: "gm", label: "g_m (mS)", min: 0.5, max: 5, step: 0.5, val: 2.0 },
+    { key: "Rout", label: "R_out (kΩ)", min: 50, max: 500, step: 50, val: 200 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "hs_isense", name: "High-Side Current Sense Amp", controls: [
+    { key: "Iload", label: "I_load (A)", min: 0.2, max: 10, step: 0.2, val: 3.0 },
+    { key: "Rs", label: "R_shunt (mΩ)", min: 5, max: 100, step: 5, val: 25 },
+    { key: "G", label: "Gain", min: 10, max: 100, step: 10, val: 50 }
+  ]},
+  { id: "v_to_f", name: "Voltage-to-Frequency Converter", controls: [
+    { key: "Vin", label: "V_in (V)", min: 0.5, max: 5, step: 0.5, val: 2.5 },
+    { key: "K", label: "kHz/V", min: 1, max: 10, step: 1, val: 4 },
+    { key: "Vdd", label: "V_DD (V)", min: 3.3, max: 5.0, step: 0.1, val: 5.0 }
+  ]},
+  { id: "analog_mult", name: "Four-Quadrant Analog Multiplier", controls: [
+    { key: "Vx", label: "V_x (V)", min: -5, max: 5, step: 0.5, val: 3.0 },
+    { key: "Vy", label: "V_y (V)", min: -5, max: 5, step: 0.5, val: 4.0 },
+    { key: "Scale", label: "Scale (V)", min: 5, max: 15, step: 5, val: 10 }
+  ]},
+  { id: "sample_hold", name: "Sample-and-Hold ADC Front-End", controls: [
+    { key: "Vin", label: "Vin pk (V)", min: 1, max: 5, step: 0.5, val: 3.0 },
+    { key: "fs", label: "f_s (kHz)", min: 2, max: 20, step: 2, val: 8 },
+    { key: "f", label: "f_in (kHz)", min: 0.2, max: 2.0, step: 0.2, val: 0.5 }
+  ]},
+  { id: "sync_buck", name: "Synchronous Buck Converter", controls: [
+    { key: "Vin", label: "V_in (V)", min: 6, max: 24, step: 1, val: 12 },
+    { key: "D", label: "Duty D", min: 0.15, max: 0.85, step: 0.05, val: 0.42 },
+    { key: "fsw", label: "f_sw (kHz)", min: 50, max: 500, step: 25, val: 200 }
+  ]},
+  { id: "sync_boost", name: "Synchronous Boost Converter", controls: [
+    { key: "Vin", label: "V_in (V)", min: 3, max: 12, step: 0.5, val: 5 },
+    { key: "D", label: "Duty D", min: 0.2, max: 0.75, step: 0.05, val: 0.5 },
+    { key: "fsw", label: "f_sw (kHz)", min: 50, max: 500, step: 25, val: 200 }
+  ]},
+  { id: "push_pull_dc", name: "Push-Pull Isolated Converter", controls: [
+    { key: "Vin", label: "V_in (V)", min: 12, max: 48, step: 2, val: 24 },
+    { key: "D", label: "Duty D", min: 0.1, max: 0.45, step: 0.05, val: 0.35 },
+    { key: "n", label: "Turns n", min: 0.2, max: 1.5, step: 0.1, val: 0.5 }
+  ]},
+  { id: "half_bridge_inv", name: "Half-Bridge DC-AC Inverter", controls: [
+    { key: "Vdc", label: "V_dc (V)", min: 12, max: 120, step: 6, val: 48 },
+    { key: "D", label: "Mod Index", min: 0.2, max: 0.95, step: 0.05, val: 0.7 },
+    { key: "f", label: "f_out (Hz)", min: 50, max: 400, step: 50, val: 60 }
+  ]},
+  { id: "full_bridge_inv", name: "Full-Bridge H-Bridge Inverter", controls: [
+    { key: "Vdc", label: "V_dc (V)", min: 12, max: 120, step: 6, val: 48 },
+    { key: "m", label: "Mod m", min: 0.2, max: 0.95, step: 0.05, val: 0.8 },
+    { key: "f", label: "f_out (Hz)", min: 50, max: 400, step: 50, val: 60 }
+  ]},
+  { id: "qr_flyback", name: "Quasi-Resonant Flyback", controls: [
+    { key: "Vin", label: "V_in (V)", min: 48, max: 180, step: 12, val: 120 },
+    { key: "D", label: "Duty D", min: 0.2, max: 0.6, step: 0.05, val: 0.4 },
+    { key: "n", label: "Turns n", min: 0.1, max: 0.5, step: 0.05, val: 0.2 }
+  ]},
+  { id: "active_pfc", name: "Active Boost PFC Stage", controls: [
+    { key: "Vac", label: "Mains Vrms", min: 100, max: 240, step: 10, val: 230 },
+    { key: "Vbus", label: "Bus V_dc", min: 360, max: 420, step: 10, val: 400 },
+    { key: "PF", label: "Target PF", min: 0.9, max: 0.99, step: 0.01, val: 0.98 }
+  ]},
+  { id: "llc_resonant", name: "LLC Resonant Converter Tank", controls: [
+    { key: "f0", label: "f₀ (kHz)", min: 50, max: 200, step: 10, val: 100 },
+    { key: "Q", label: "Quality Q", min: 0.2, max: 2.0, step: 0.1, val: 0.6 },
+    { key: "K", label: "L_m/L_r", min: 2, max: 10, step: 1, val: 5 }
+  ]},
+  { id: "zener_prereg", name: "Zener Shunt Pre-Regulator", controls: [
+    { key: "Vin", label: "V_in (V)", min: 8, max: 24, step: 1, val: 15 },
+    { key: "Vz", label: "V_Z (V)", min: 3.3, max: 12, step: 0.5, val: 6.2 },
+    { key: "Rs", label: "R_s (Ω)", min: 100, max: 1000, step: 50, val: 330 }
+  ]},
+  { id: "ldo_stage", name: "Low-Dropout Linear Regulator", controls: [
+    { key: "Vin", label: "V_in (V)", min: 3.5, max: 9.0, step: 0.2, val: 5.0 },
+    { key: "Vout", label: "V_out (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 },
+    { key: "IL", label: "I_load (mA)", min: 50, max: 500, step: 25, val: 200 }
+  ]},
+  { id: "cc_buck_led", name: "Constant-Current Buck LED Driver", controls: [
+    { key: "Vin", label: "V_in (V)", min: 12, max: 36, step: 2, val: 24 },
+    { key: "Iset", label: "I_set (mA)", min: 100, max: 1000, step: 50, val: 350 },
+    { key: "Nled", label: "LEDs", min: 1, max: 8, step: 1, val: 4 }
+  ]},
+  { id: "ideal_oring", name: "Ideal-Diode ORing Controller", controls: [
+    { key: "V1", label: "Rail A (V)", min: 5, max: 24, step: 1, val: 12 },
+    { key: "V2", label: "Rail B (V)", min: 5, max: 24, step: 1, val: 11 },
+    { key: "Rds", label: "R_DS (mΩ)", min: 2, max: 50, step: 2, val: 8 }
+  ]},
+  { id: "inrush_ntc", name: "NTC Inrush Current Limiter", controls: [
+    { key: "Rcold", label: "R_cold (Ω)", min: 5, max: 50, step: 5, val: 15 },
+    { key: "Cbus", label: "C_bus (µF)", min: 100, max: 2200, step: 100, val: 470 },
+    { key: "Vin", label: "V_in (V)", min: 12, max: 48, step: 4, val: 24 }
+  ]},
+  { id: "mov_surge", name: "MOV AC Mains Surge Arrestor", controls: [
+    { key: "Vpk", label: "Spike (V)", min: 100, max: 800, step: 50, val: 450 },
+    { key: "Vmov", label: "Clamp (V)", min: 200, max: 500, step: 25, val: 320 },
+    { key: "Rs", label: "Line Ω", min: 1, max: 20, step: 1, val: 5 }
+  ]},
+  { id: "pptc_fuse", name: "Resettable PPTC Polyfuse", controls: [
+    { key: "Iload", label: "Load I (A)", min: 0.2, max: 5.0, step: 0.2, val: 1.5 },
+    { key: "Itrip", label: "Trip I (A)", min: 0.5, max: 4.0, step: 0.5, val: 2.0 },
+    { key: "Vbus", label: "Bus (V)", min: 5, max: 24, step: 1, val: 12 }
+  ]},
+  { id: "solar_mppt", name: "Solar PV Panel I-V & MPPT", controls: [
+    { key: "Irr", label: "Sun (W/m²)", min: 200, max: 1000, step: 100, val: 800 },
+    { key: "Voc", label: "V_oc (V)", min: 12, max: 36, step: 2, val: 22 },
+    { key: "Isc", label: "I_sc (A)", min: 1, max: 10, step: 0.5, val: 5 }
+  ]},
+  { id: "liion_cccv", name: "Li-Ion CC/CV Charger Profile", controls: [
+    { key: "Icc", label: "I_CC (A)", min: 0.2, max: 2.0, step: 0.2, val: 1.0 },
+    { key: "Vcv", label: "V_CV (V)", min: 4.0, max: 4.2, step: 0.05, val: 4.2 },
+    { key: "SOC", label: "Start SOC %", min: 10, max: 80, step: 10, val: 20 }
+  ]},
+  { id: "rcd_snubber", name: "Flyback RCD Leakage Snubber", controls: [
+    { key: "Llk", label: "L_lk (µH)", min: 0.5, max: 10, step: 0.5, val: 2.5 },
+    { key: "Ipk", label: "I_pk (A)", min: 1, max: 10, step: 0.5, val: 4.0 },
+    { key: "Vcl", label: "Clamp (V)", min: 40, max: 120, step: 10, val: 70 }
+  ]},
+  { id: "classg_amp", name: "Class-G Dual-Rail Audio Amp", controls: [
+    { key: "Vlo", label: "Low Rail (V)", min: 10, max: 24, step: 2, val: 14 },
+    { key: "Vhi", label: "High Rail (V)", min: 24, max: 48, step: 2, val: 32 },
+    { key: "Vin", label: "Peak (V)", min: 5, max: 40, step: 2, val: 22 }
+  ]},
+  { id: "classh_amp", name: "Class-H Tracking Supply Amp", controls: [
+    { key: "Vout", label: "Out pk (V)", min: 5, max: 36, step: 2, val: 20 },
+    { key: "Head", label: "Headroom (V)", min: 2, max: 8, step: 1, val: 4 },
+    { key: "RL", label: "Speaker Ω", min: 4, max: 16, step: 2, val: 8 }
+  ]},
+  { id: "svf_3out", name: "State-Variable 3-Output Filter", controls: [
+    { key: "fc", label: "f_c (kHz)", min: 0.2, max: 5.0, step: 0.2, val: 1.2 },
+    { key: "Q", label: "Resonance Q", min: 0.5, max: 10, step: 0.5, val: 3.0 },
+    { key: "Vin", label: "Drive (V)", min: 0.5, max: 5, step: 0.5, val: 2.0 }
+  ]},
+  { id: "geq_1k", name: "1 kHz Graphic EQ Band", controls: [
+    { key: "Gain", label: "Boost (dB)", min: -12, max: 12, step: 2, val: 6 },
+    { key: "f0", label: "Center (Hz)", min: 250, max: 4000, step: 250, val: 1000 },
+    { key: "Q", label: "Width Q", min: 1, max: 8, step: 0.5, val: 2.5 }
+  ]},
+  { id: "sub_bass", name: "Sub-Bass Boost Shelving Stage", controls: [
+    { key: "Boost", label: "Boost (dB)", min: 0, max: 12, step: 1, val: 6 },
+    { key: "fc", label: "Corner (Hz)", min: 40, max: 180, step: 10, val: 80 },
+    { key: "Vin", label: "Line (V)", min: 0.5, max: 3, step: 0.5, val: 1.0 }
+  ]},
+  { id: "deesser", name: "Audio De-Esser Sidechain", controls: [
+    { key: "fs", label: "Detect (kHz)", min: 4, max: 10, step: 0.5, val: 6.5 },
+    { key: "Thr", label: "Thresh (dB)", min: -20, max: -2, step: 2, val: -10 },
+    { key: "Red", label: "Cut (dB)", min: 2, max: 12, step: 1, val: 6 }
+  ]},
+  { id: "mic_pre", name: "Low-Noise Microphone Preamp", controls: [
+    { key: "Gain", label: "Gain (dB)", min: 20, max: 60, step: 5, val: 40 },
+    { key: "Vin", label: "Mic (mV)", min: 1, max: 20, step: 1, val: 5 },
+    { key: "Rin", label: "Z_in (kΩ)", min: 1, max: 10, step: 1, val: 2.2 }
+  ]},
+  { id: "bal_drv", name: "Balanced Audio Line Driver", controls: [
+    { key: "Vin", label: "Input (V)", min: 0.5, max: 5, step: 0.5, val: 1.5 },
+    { key: "G", label: "Gain", min: 1, max: 4, step: 0.5, val: 1.0 },
+    { key: "f", label: "Freq (Hz)", min: 100, max: 2000, step: 100, val: 1000 }
+  ]},
+  { id: "bal_rcv", name: "Balanced Audio Line Receiver", controls: [
+    { key: "Vdiff", label: "Signal (V)", min: 0.5, max: 5, step: 0.5, val: 2.0 },
+    { key: "Vcm", label: "Noise (V)", min: 0, max: 5, step: 0.5, val: 2.0 },
+    { key: "CMRR", label: "CMRR (dB)", min: 40, max: 90, step: 5, val: 60 }
+  ]},
+  { id: "hp_buf", name: "Class-AB Headphone Buffer", controls: [
+    { key: "Vin", label: "Drive (V)", min: 0.5, max: 4, step: 0.5, val: 1.5 },
+    { key: "RL", label: "Phone (Ω)", min: 16, max: 300, step: 16, val: 32 },
+    { key: "Gain", label: "Gain", min: 1, max: 5, step: 1, val: 2 }
+  ]},
+  { id: "wah_bp", name: "Wah-Wah Swept Band-Pass", controls: [
+    { key: "fc", label: "Pedal f_c (Hz)", min: 400, max: 2200, step: 100, val: 1000 },
+    { key: "Q", label: "Peak Q", min: 2, max: 10, step: 1, val: 5 },
+    { key: "G", label: "Gain", min: 1, max: 4, step: 0.5, val: 2 }
+  ]},
+  { id: "phaser_ap", name: "Phaser All-Pass Notch Stage", controls: [
+    { key: "f0", label: "Sweep f₀ (Hz)", min: 150, max: 2500, step: 100, val: 700 },
+    { key: "Mix", label: "Mix %", min: 10, max: 90, step: 10, val: 50 },
+    { key: "Stages", label: "Stages", min: 2, max: 6, step: 2, val: 4 }
+  ]},
+  { id: "xor_gate", name: "CMOS 2-Input XOR Gate", controls: [
+    { key: "A", label: "Input A", min: 0, max: 1, step: 1, val: 1 },
+    { key: "B", label: "Input B", min: 0, max: 1, step: 1, val: 0 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "xnor_gate", name: "CMOS 2-Input XNOR Gate", controls: [
+    { key: "A", label: "Input A", min: 0, max: 1, step: 1, val: 1 },
+    { key: "B", label: "Input B", min: 0, max: 1, step: 1, val: 1 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "mux_2to1", name: "2-to-1 Transmission Gate MUX", controls: [
+    { key: "D0", label: "Data D₀", min: 0, max: 1, step: 1, val: 1 },
+    { key: "D1", label: "Data D₁", min: 0, max: 1, step: 1, val: 0 },
+    { key: "SEL", label: "Select S", min: 0, max: 1, step: 1, val: 0 }
+  ]},
+  { id: "half_adder", name: "Binary Half-Adder Logic", controls: [
+    { key: "A", label: "Bit A", min: 0, max: 1, step: 1, val: 1 },
+    { key: "B", label: "Bit B", min: 0, max: 1, step: 1, val: 1 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 5.0 }
+  ]},
+  { id: "full_adder", name: "Binary Full-Adder Stage", controls: [
+    { key: "A", label: "Bit A", min: 0, max: 1, step: 1, val: 1 },
+    { key: "B", label: "Bit B", min: 0, max: 1, step: 1, val: 0 },
+    { key: "Cin", label: "C_in", min: 0, max: 1, step: 1, val: 1 }
+  ]},
+  { id: "t_flipflop", name: "T Flip-Flop Frequency Divider", controls: [
+    { key: "T", label: "Toggle T", min: 0, max: 1, step: 1, val: 1 },
+    { key: "fclk", label: "f_clk (MHz)", min: 1, max: 20, step: 1, val: 8 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "jk_flipflop", name: "JK Flip-Flop State Element", controls: [
+    { key: "J", label: "Input J", min: 0, max: 1, step: 1, val: 1 },
+    { key: "K", label: "Input K", min: 0, max: 1, step: 1, val: 1 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 5.0 }
+  ]},
+  { id: "ripple_cnt", name: "4-Bit Asynchronous Ripple Counter", controls: [
+    { key: "fclk", label: "Clock (MHz)", min: 1, max: 16, step: 1, val: 8 },
+    { key: "Stage", label: "Tap Q_n", min: 1, max: 4, step: 1, val: 2 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "shift_reg", name: "SISO Serial Shift Register", controls: [
+    { key: "N", label: "Stages", min: 2, max: 8, step: 1, val: 4 },
+    { key: "fclk", label: "Clock (MHz)", min: 1, max: 20, step: 1, val: 10 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "oneshot_rc", name: "RC Monostable One-Shot", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 100, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 10, max: 470, step: 10, val: 100 },
+    { key: "Vdd", label: "V_DD (V)", min: 3.3, max: 5.0, step: 0.1, val: 5.0 }
+  ]},
+  { id: "xtal_buf", name: "Crystal Clock Distribution Buffer", controls: [
+    { key: "fMHz", label: "Freq (MHz)", min: 4, max: 48, step: 4, val: 16 },
+    { key: "CL", label: "Fanout C (pF)", min: 5, max: 50, step: 5, val: 15 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.2, val: 3.3 }
+  ]},
+  { id: "i2c_pullup", name: "Open-Drain I²C Pull-Up Rise", controls: [
+    { key: "Rp", label: "R_pull (kΩ)", min: 1, max: 10, step: 0.5, val: 4.7 },
+    { key: "Cb", label: "C_bus (pF)", min: 20, max: 400, step: 20, val: 100 },
+    { key: "Vdd", label: "V_DD (V)", min: 1.8, max: 5.0, step: 0.1, val: 3.3 }
+  ]},
+  { id: "rs485_drv", name: "RS-485 Differential Bus Driver", controls: [
+    { key: "Vdd", label: "V_DD (V)", min: 3.3, max: 5.0, step: 0.1, val: 5.0 },
+    { key: "Rt", label: "Term R (Ω)", min: 60, max: 180, step: 20, val: 120 },
+    { key: "Bit", label: "Data Bit", min: 0, max: 1, step: 1, val: 1 }
+  ]},
+  { id: "can_term", name: "CAN Bus 120 Ω Split Termination", controls: [
+    { key: "R1", label: "R_term (Ω)", min: 45, max: 75, step: 5, val: 60 },
+    { key: "Ccm", label: "C_split (nF)", min: 1, max: 10, step: 1, val: 4.7 },
+    { key: "Vdiff", label: "V_diff (V)", min: 1.5, max: 3.0, step: 0.1, val: 2.0 }
+  ]},
+  { id: "flash_adc", name: "2-Bit Parallel Flash ADC", controls: [
+    { key: "Vin", label: "V_in (V)", min: 0, max: 5, step: 0.2, val: 3.1 },
+    { key: "Vref", label: "V_ref (V)", min: 3.3, max: 5.0, step: 0.1, val: 5.0 },
+    { key: "Bits", label: "Levels", min: 4, max: 8, step: 4, val: 4 }
+  ]},
+  { id: "sd_mod1", name: "1-Bit Sigma-Delta Modulator", controls: [
+    { key: "Vin", label: "Input (V)", min: -0.8, max: 0.8, step: 0.1, val: 0.3 },
+    { key: "OSR", label: "OSR", min: 8, max: 64, step: 8, val: 32 },
+    { key: "Vref", label: "V_ref (V)", min: 1, max: 3.3, step: 0.1, val: 1.0 }
+  ]},
+  { id: "clapp_osc", name: "Clapp LC RF Oscillator", controls: [
+    { key: "L", label: "L (µH)", min: 0.1, max: 10, step: 0.1, val: 1.0 },
+    { key: "C3", label: "C_tune (pF)", min: 5, max: 100, step: 5, val: 25 },
+    { key: "Q", label: "Tank Q", min: 20, max: 150, step: 10, val: 80 }
+  ]},
+  { id: "armstrong_osc", name: "Armstrong Tickler-Coil Oscillator", controls: [
+    { key: "L", label: "L (µH)", min: 1, max: 50, step: 1, val: 10 },
+    { key: "C", label: "C (pF)", min: 20, max: 500, step: 20, val: 100 },
+    { key: "M", label: "Coupling k", min: 0.1, max: 0.9, step: 0.1, val: 0.4 }
+  ]},
+  { id: "rc_ladder_osc", name: "4-Stage RC Phase-Shift Ladder", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 47, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 1, max: 100, step: 1, val: 10 },
+    { key: "Gain", label: "Loop Gain", min: 15, max: 40, step: 1, val: 29 }
+  ]},
+  { id: "lc_pi_trap", name: "LC-Pi Harmonic Low-Pass Trap", controls: [
+    { key: "fc", label: "f_c (MHz)", min: 10, max: 500, step: 10, val: 100 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Q", label: "Loaded Q", min: 1, max: 10, step: 1, val: 3 }
+  ]},
+  { id: "stub_bs", name: "Quarter-Wave Band-Stop Stub", controls: [
+    { key: "f0", label: "Notch (GHz)", min: 0.5, max: 5.0, step: 0.5, val: 2.4 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Q", label: "Stub Q", min: 5, max: 30, step: 5, val: 15 }
+  ]},
+  { id: "lna_match", name: "LNA Noise-Optimal Input Match", controls: [
+    { key: "f0", label: "f₀ (GHz)", min: 0.5, max: 5.0, step: 0.5, val: 2.4 },
+    { key: "NF", label: "NF (dB)", min: 0.5, max: 3.0, step: 0.2, val: 1.2 },
+    { key: "G", label: "Gain (dB)", min: 10, max: 24, step: 2, val: 16 }
+  ]},
+  { id: "ring_mixer", name: "Double-Balanced Diode Ring Mixer", controls: [
+    { key: "fRF", label: "RF (MHz)", min: 50, max: 500, step: 25, val: 150 },
+    { key: "fLO", label: "LO (MHz)", min: 50, max: 500, step: 25, val: 120 },
+    { key: "IL", label: "Loss (dB)", min: 4, max: 10, step: 1, val: 6 }
+  ]},
+  { id: "gilbert_cell", name: "Gilbert Cell Active Mixer", controls: [
+    { key: "fRF", label: "RF (MHz)", min: 50, max: 500, step: 25, val: 200 },
+    { key: "fLO", label: "LO (MHz)", min: 50, max: 500, step: 25, val: 170 },
+    { key: "G", label: "Conv (dB)", min: 2, max: 16, step: 2, val: 8 }
+  ]},
+  { id: "rf_step_pad", name: "Broadband 50 Ω RF Step Pad", controls: [
+    { key: "Att", label: "Step (dB)", min: 3, max: 30, step: 3, val: 12 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Pin", label: "Pin (dBm)", min: 0, max: 30, step: 2, val: 20 }
+  ]},
+  { id: "wilk_3way", name: "Wilkinson 3-Way Power Divider", controls: [
+    { key: "f0", label: "f₀ (GHz)", min: 0.5, max: 5.0, step: 0.5, val: 2.4 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Pin", label: "Pin (dBm)", min: 0, max: 20, step: 2, val: 10 }
+  ]},
+  { id: "dir_coupler", name: "RF Directional Coupler", controls: [
+    { key: "Cpl", label: "Couple (dB)", min: 6, max: 20, step: 2, val: 10 },
+    { key: "Dir", label: "Direct (dB)", min: 15, max: 30, step: 5, val: 20 },
+    { key: "f0", label: "f₀ (GHz)", min: 0.5, max: 5.0, step: 0.5, val: 2.4 }
+  ]},
+  { id: "diplexer_rf", name: "RF LP/HP Frequency Diplexer", controls: [
+    { key: "fc", label: "Split (MHz)", min: 50, max: 500, step: 25, val: 200 },
+    { key: "Z0", label: "Z₀ (Ω)", min: 50, max: 75, step: 25, val: 50 },
+    { key: "Pin", label: "Pin (dBm)", min: -10, max: 20, step: 5, val: 0 }
+  ]},
+  { id: "bias_tee", name: "RF Bias-Tee DC Feed Network", controls: [
+    { key: "Vdc", label: "Bias (V)", min: 1.8, max: 12, step: 0.5, val: 5.0 },
+    { key: "L", label: "RFC (µH)", min: 0.1, max: 10, step: 0.2, val: 1.0 },
+    { key: "C", label: "C_blk (nF)", min: 0.1, max: 10, step: 0.2, val: 1.0 }
+  ]},
+  { id: "microstrip_50", name: "50 Ω Microstrip Transmission Line", controls: [
+    { key: "f0", label: "f (GHz)", min: 0.5, max: 6.0, step: 0.5, val: 2.4 },
+    { key: "Er", label: "Substrate ε_r", min: 2.2, max: 6.0, step: 0.2, val: 4.4 },
+    { key: "Z0", label: "Line Z₀ (Ω)", min: 40, max: 75, step: 5, val: 50 }
+  ]},
+  { id: "saw_filter", name: "SAW Band-Pass RF Filter Model", controls: [
+    { key: "f0", label: "f₀ (MHz)", min: 300, max: 1000, step: 25, val: 433 },
+    { key: "BW", label: "BW (MHz)", min: 2, max: 20, step: 2, val: 8 },
+    { key: "IL", label: "Loss (dB)", min: 1, max: 5, step: 0.5, val: 2.5 }
+  ]},
+  { id: "pll_loop", name: "PLL Charge-Pump Loop Filter", controls: [
+    { key: "f0", label: "BW (kHz)", min: 5, max: 100, step: 5, val: 25 },
+    { key: "PM", label: "Phase M (°)", min: 35, max: 70, step: 5, val: 55 },
+    { key: "Kvco", label: "K_vco (M/V)", min: 5, max: 50, step: 5, val: 20 }
   ]}
 ];
 
@@ -3267,7 +3767,107 @@ function drawSchematic(id, p, tNorm, ph) {
     vBadge(ctx, `f₀=${p.f0}GHz`, cx, yM - 32, 1, "center");
     return;
   }
-else if (id === "wilkinson") {
+  else if ({"thevenin_eq": ["series_rc", "Vth", "Rth", "RL", "Thevenin Equivalent Network"], "norton_eq": ["shunt_clamp", "In", "Rn", "RL", "Norton Current Equivalent"], "max_power": ["series_rc", "Vs", "Rs", "RL", "Maximum Power Transfer"], "series_rlc_step": ["series_rc", "R", "L", "C", "Series RLC Step Response"], "parallel_rlc": ["lc_tank", "L", "C", "Rp", "Parallel RLC Tank Impedance"], "t_atten": ["rf_two_port", "Att", "Z0", "Pin", "T-Pad Passive Attenuator"], "pi_atten": ["rf_two_port", "Att", "Z0", "Pin", "Pi-Pad Passive Attenuator"], "ferrite_emi": ["filter_lp", "Z100", "C", "fMHz", "Ferrite Bead EMI Filter"], "dm_choke": ["filter_lp", "L", "C", "fc", "Differential-Mode LC Choke"], "cm_choke": ["rf_two_port", "Lcm", "Cy", "fMHz", "Common-Mode Choke Filter"], "supercap_hold": ["shunt_clamp", "V0", "C", "Iload", "Supercapacitor Backup Hold-Up"], "rc_step_int": ["filter_lp", "R", "C", "f", "Passive RC Pulse Integrator"], "rc_pulse_diff": ["filter_hp", "R", "C", "f", "Passive RC Edge Differentiator"], "thermocouple_k": ["sensor_bridge", "T", "Gain", "Tcj", "Type-K Thermocouple Front-End"], "strain_gauge": ["sensor_bridge", "Strain", "GF", "Vex", "Strain-Gauge Quarter Bridge"], "hall_current": ["sensor_bridge", "Iload", "Sens", "Vcc", "Hall-Effect Current Sensor"], "piezo_tap": ["shunt_clamp", "Vpk", "Rload", "Vcl", "Piezo Vibration Sensor Clamp"], "photodiode_tia": ["opamp_inv", "Popt", "Rf", "Resp", "Photodiode Input Network"], "diff_4r": ["opamp_inv", "V1", "V2", "G", "4-Resistor Difference Amp"], "noninv_sum": ["opamp_noninv", "V1", "V2", "G", "Non-Inverting Summing Amp"], "window_comp": ["opamp_fb", "Vin", "Vlo", "Vhi", "Dual Window Comparator"], "inv_schmitt": ["opamp_fb", "Vin", "Vh", "Vsat", "Inverting Schmitt Trigger"], "pk_to_pk": ["shunt_clamp", "Vin", "f", "C", "Peak-to-Peak Envelope Detector"], "abs_rect": ["opamp_fb", "Vin", "R", "f", "Precision Full-Wave Rectifier"], "slew_lim": ["opamp_noninv", "Vin", "f", "SR", "Op-Amp Slew-Rate Limiter"], "tia_active": ["opamp_inv", "Iin", "Rf", "Cf", "Active Transimpedance Amp"], "bootstrap_buf": ["opamp_noninv", "Vin", "R", "Av", "Bootstrapped High-Z Follower"], "common_base": ["bjt_ce", "Ic", "Rc", "Vin", "Common-Base BJT RF Amplifier"], "common_gate": ["mosfet_sw", "gm", "Rd", "Vin", "Common-Gate JFET Stage"], "darlington_npn": ["bjt_ce", "Ib", "B1", "B2", "Darlington NPN Super-Gain Pair"], "sziklai_pair": ["bjt_ce", "Ib", "B1", "B2", "Sziklai Complementary Pair"], "wilson_mirror": ["bjt_ce", "Iref", "Beta", "Vout", "Wilson Precision Current Mirror"], "widlar_src": ["bjt_ce", "Iref", "Re", "Vt", "Widlar Micro-Current Source"], "folded_cascode": ["mosfet_sw", "gm", "Rout", "Vdd", "Folded-Cascode Gain Stage"], "hs_isense": ["opamp_inv", "Iload", "Rs", "G", "High-Side Current Sense Amp"], "v_to_f": ["opamp_fb", "Vin", "K", "Vdd", "Voltage-to-Frequency Converter"], "analog_mult": ["opamp_inv", "Vx", "Vy", "Scale", "Four-Quadrant Analog Multiplier"], "sample_hold": ["shunt_clamp", "Vin", "fs", "f", "Sample-and-Hold ADC Front-End"], "sync_buck": ["dc_dc", "Vin", "D", "fsw", "Synchronous Buck Converter"], "sync_boost": ["dc_dc", "Vin", "D", "fsw", "Synchronous Boost Converter"], "push_pull_dc": ["dc_dc", "Vin", "D", "n", "Push-Pull Isolated Converter"], "half_bridge_inv": ["dc_dc", "Vdc", "D", "f", "Half-Bridge DC-AC Inverter"], "full_bridge_inv": ["dc_dc", "Vdc", "m", "f", "Full-Bridge H-Bridge Inverter"], "qr_flyback": ["dc_dc", "Vin", "D", "n", "Quasi-Resonant Flyback"], "active_pfc": ["dc_dc", "Vac", "Vbus", "PF", "Active Boost PFC Stage"], "llc_resonant": ["lc_tank", "f0", "Q", "K", "LLC Resonant Converter Tank"], "zener_prereg": ["shunt_clamp", "Vin", "Vz", "Rs", "Zener Shunt Pre-Regulator"], "ldo_stage": ["series_rc", "Vin", "Vout", "IL", "Low-Dropout Linear Regulator"], "cc_buck_led": ["dc_dc", "Vin", "Iset", "Nled", "Constant-Current Buck LED Driver"], "ideal_oring": ["mosfet_sw", "V1", "V2", "Rds", "Ideal-Diode ORing Controller"], "inrush_ntc": ["series_rc", "Rcold", "Cbus", "Vin", "NTC Inrush Current Limiter"], "mov_surge": ["shunt_clamp", "Vpk", "Vmov", "Rs", "MOV AC Mains Surge Arrestor"], "pptc_fuse": ["series_rc", "Iload", "Itrip", "Vbus", "Resettable PPTC Polyfuse"], "solar_mppt": ["shunt_clamp", "Irr", "Voc", "Isc", "Solar PV Panel I-V & MPPT"], "liion_cccv": ["dc_dc", "Icc", "Vcv", "SOC", "Li-Ion CC/CV Charger Profile"], "rcd_snubber": ["shunt_clamp", "Llk", "Ipk", "Vcl", "Flyback RCD Leakage Snubber"], "classg_amp": ["bjt_ce", "Vlo", "Vhi", "Vin", "Class-G Dual-Rail Audio Amp"], "classh_amp": ["dc_dc", "Vout", "Head", "RL", "Class-H Tracking Supply Amp"], "svf_3out": ["opamp_fb", "fc", "Q", "Vin", "State-Variable 3-Output Filter"], "geq_1k": ["opamp_fb", "Gain", "f0", "Q", "1 kHz Graphic EQ Band"], "sub_bass": ["filter_lp", "Boost", "fc", "Vin", "Sub-Bass Boost Shelving Stage"], "deesser": ["filter_hp", "fs", "Thr", "Red", "Audio De-Esser Sidechain"], "mic_pre": ["opamp_noninv", "Gain", "Vin", "Rin", "Low-Noise Microphone Preamp"], "bal_drv": ["opamp_inv", "Vin", "G", "f", "Balanced Audio Line Driver"], "bal_rcv": ["opamp_inv", "Vdiff", "Vcm", "CMRR", "Balanced Audio Line Receiver"], "hp_buf": ["bjt_ce", "Vin", "RL", "Gain", "Class-AB Headphone Buffer"], "wah_bp": ["opamp_fb", "fc", "Q", "G", "Wah-Wah Swept Band-Pass"], "phaser_ap": ["opamp_fb", "f0", "Mix", "Stages", "Phaser All-Pass Notch Stage"], "xor_gate": ["logic_gate", "A", "B", "Vdd", "CMOS 2-Input XOR Gate"], "xnor_gate": ["logic_gate", "A", "B", "Vdd", "CMOS 2-Input XNOR Gate"], "mux_2to1": ["logic_gate", "D0", "D1", "SEL", "2-to-1 Transmission Gate MUX"], "half_adder": ["logic_gate", "A", "B", "Vdd", "Binary Half-Adder Logic"], "full_adder": ["logic_gate", "A", "B", "Cin", "Binary Full-Adder Stage"], "t_flipflop": ["flip_flop", "T", "fclk", "Vdd", "T Flip-Flop Frequency Divider"], "jk_flipflop": ["flip_flop", "J", "K", "Vdd", "JK Flip-Flop State Element"], "ripple_cnt": ["flip_flop", "fclk", "Stage", "Vdd", "4-Bit Asynchronous Ripple Counter"], "shift_reg": ["flip_flop", "N", "fclk", "Vdd", "SISO Serial Shift Register"], "oneshot_rc": ["filter_lp", "R", "C", "Vdd", "RC Monostable One-Shot"], "xtal_buf": ["logic_gate", "fMHz", "CL", "Vdd", "Crystal Clock Distribution Buffer"], "i2c_pullup": ["filter_lp", "Rp", "Cb", "Vdd", "Open-Drain I\u00b2C Pull-Up Rise"], "rs485_drv": ["rf_two_port", "Vdd", "Rt", "Bit", "RS-485 Differential Bus Driver"], "can_term": ["rf_two_port", "R1", "Ccm", "Vdiff", "CAN Bus 120 \u03a9 Split Termination"], "flash_adc": ["logic_gate", "Vin", "Vref", "Bits", "2-Bit Parallel Flash ADC"], "sd_mod1": ["opamp_fb", "Vin", "OSR", "Vref", "1-Bit Sigma-Delta Modulator"], "clapp_osc": ["lc_tank", "L", "C3", "Q", "Clapp LC RF Oscillator"], "armstrong_osc": ["lc_tank", "L", "C", "M", "Armstrong Tickler-Coil Oscillator"], "rc_ladder_osc": ["filter_lp", "R", "C", "Gain", "4-Stage RC Phase-Shift Ladder"], "lc_pi_trap": ["filter_lp", "fc", "Z0", "Q", "LC-Pi Harmonic Low-Pass Trap"], "stub_bs": ["rf_two_port", "f0", "Z0", "Q", "Quarter-Wave Band-Stop Stub"], "lna_match": ["rf_two_port", "f0", "NF", "G", "LNA Noise-Optimal Input Match"], "ring_mixer": ["rf_two_port", "fRF", "fLO", "IL", "Double-Balanced Diode Ring Mixer"], "gilbert_cell": ["bjt_ce", "fRF", "fLO", "G", "Gilbert Cell Active Mixer"], "rf_step_pad": ["rf_two_port", "Att", "Z0", "Pin", "Broadband 50 \u03a9 RF Step Pad"], "wilk_3way": ["rf_two_port", "f0", "Z0", "Pin", "Wilkinson 3-Way Power Divider"], "dir_coupler": ["rf_two_port", "Cpl", "Dir", "f0", "RF Directional Coupler"], "diplexer_rf": ["filter_lp", "fc", "Z0", "Pin", "RF LP/HP Frequency Diplexer"], "bias_tee": ["lc_tank", "Vdc", "L", "C", "RF Bias-Tee DC Feed Network"], "microstrip_50": ["rf_two_port", "f0", "Er", "Z0", "50 \u03a9 Microstrip Transmission Line"], "saw_filter": ["lc_tank", "f0", "BW", "IL", "SAW Band-Pass RF Filter Model"], "pll_loop": ["filter_lp", "f0", "PM", "Kvco", "PLL Charge-Pump Loop Filter"]}[id]) {
+    const [kind, k1, k2, k3, nm] = {"thevenin_eq": ["series_rc", "Vth", "Rth", "RL", "Thevenin Equivalent Network"], "norton_eq": ["shunt_clamp", "In", "Rn", "RL", "Norton Current Equivalent"], "max_power": ["series_rc", "Vs", "Rs", "RL", "Maximum Power Transfer"], "series_rlc_step": ["series_rc", "R", "L", "C", "Series RLC Step Response"], "parallel_rlc": ["lc_tank", "L", "C", "Rp", "Parallel RLC Tank Impedance"], "t_atten": ["rf_two_port", "Att", "Z0", "Pin", "T-Pad Passive Attenuator"], "pi_atten": ["rf_two_port", "Att", "Z0", "Pin", "Pi-Pad Passive Attenuator"], "ferrite_emi": ["filter_lp", "Z100", "C", "fMHz", "Ferrite Bead EMI Filter"], "dm_choke": ["filter_lp", "L", "C", "fc", "Differential-Mode LC Choke"], "cm_choke": ["rf_two_port", "Lcm", "Cy", "fMHz", "Common-Mode Choke Filter"], "supercap_hold": ["shunt_clamp", "V0", "C", "Iload", "Supercapacitor Backup Hold-Up"], "rc_step_int": ["filter_lp", "R", "C", "f", "Passive RC Pulse Integrator"], "rc_pulse_diff": ["filter_hp", "R", "C", "f", "Passive RC Edge Differentiator"], "thermocouple_k": ["sensor_bridge", "T", "Gain", "Tcj", "Type-K Thermocouple Front-End"], "strain_gauge": ["sensor_bridge", "Strain", "GF", "Vex", "Strain-Gauge Quarter Bridge"], "hall_current": ["sensor_bridge", "Iload", "Sens", "Vcc", "Hall-Effect Current Sensor"], "piezo_tap": ["shunt_clamp", "Vpk", "Rload", "Vcl", "Piezo Vibration Sensor Clamp"], "photodiode_tia": ["opamp_inv", "Popt", "Rf", "Resp", "Photodiode Input Network"], "diff_4r": ["opamp_inv", "V1", "V2", "G", "4-Resistor Difference Amp"], "noninv_sum": ["opamp_noninv", "V1", "V2", "G", "Non-Inverting Summing Amp"], "window_comp": ["opamp_fb", "Vin", "Vlo", "Vhi", "Dual Window Comparator"], "inv_schmitt": ["opamp_fb", "Vin", "Vh", "Vsat", "Inverting Schmitt Trigger"], "pk_to_pk": ["shunt_clamp", "Vin", "f", "C", "Peak-to-Peak Envelope Detector"], "abs_rect": ["opamp_fb", "Vin", "R", "f", "Precision Full-Wave Rectifier"], "slew_lim": ["opamp_noninv", "Vin", "f", "SR", "Op-Amp Slew-Rate Limiter"], "tia_active": ["opamp_inv", "Iin", "Rf", "Cf", "Active Transimpedance Amp"], "bootstrap_buf": ["opamp_noninv", "Vin", "R", "Av", "Bootstrapped High-Z Follower"], "common_base": ["bjt_ce", "Ic", "Rc", "Vin", "Common-Base BJT RF Amplifier"], "common_gate": ["mosfet_sw", "gm", "Rd", "Vin", "Common-Gate JFET Stage"], "darlington_npn": ["bjt_ce", "Ib", "B1", "B2", "Darlington NPN Super-Gain Pair"], "sziklai_pair": ["bjt_ce", "Ib", "B1", "B2", "Sziklai Complementary Pair"], "wilson_mirror": ["bjt_ce", "Iref", "Beta", "Vout", "Wilson Precision Current Mirror"], "widlar_src": ["bjt_ce", "Iref", "Re", "Vt", "Widlar Micro-Current Source"], "folded_cascode": ["mosfet_sw", "gm", "Rout", "Vdd", "Folded-Cascode Gain Stage"], "hs_isense": ["opamp_inv", "Iload", "Rs", "G", "High-Side Current Sense Amp"], "v_to_f": ["opamp_fb", "Vin", "K", "Vdd", "Voltage-to-Frequency Converter"], "analog_mult": ["opamp_inv", "Vx", "Vy", "Scale", "Four-Quadrant Analog Multiplier"], "sample_hold": ["shunt_clamp", "Vin", "fs", "f", "Sample-and-Hold ADC Front-End"], "sync_buck": ["dc_dc", "Vin", "D", "fsw", "Synchronous Buck Converter"], "sync_boost": ["dc_dc", "Vin", "D", "fsw", "Synchronous Boost Converter"], "push_pull_dc": ["dc_dc", "Vin", "D", "n", "Push-Pull Isolated Converter"], "half_bridge_inv": ["dc_dc", "Vdc", "D", "f", "Half-Bridge DC-AC Inverter"], "full_bridge_inv": ["dc_dc", "Vdc", "m", "f", "Full-Bridge H-Bridge Inverter"], "qr_flyback": ["dc_dc", "Vin", "D", "n", "Quasi-Resonant Flyback"], "active_pfc": ["dc_dc", "Vac", "Vbus", "PF", "Active Boost PFC Stage"], "llc_resonant": ["lc_tank", "f0", "Q", "K", "LLC Resonant Converter Tank"], "zener_prereg": ["shunt_clamp", "Vin", "Vz", "Rs", "Zener Shunt Pre-Regulator"], "ldo_stage": ["series_rc", "Vin", "Vout", "IL", "Low-Dropout Linear Regulator"], "cc_buck_led": ["dc_dc", "Vin", "Iset", "Nled", "Constant-Current Buck LED Driver"], "ideal_oring": ["mosfet_sw", "V1", "V2", "Rds", "Ideal-Diode ORing Controller"], "inrush_ntc": ["series_rc", "Rcold", "Cbus", "Vin", "NTC Inrush Current Limiter"], "mov_surge": ["shunt_clamp", "Vpk", "Vmov", "Rs", "MOV AC Mains Surge Arrestor"], "pptc_fuse": ["series_rc", "Iload", "Itrip", "Vbus", "Resettable PPTC Polyfuse"], "solar_mppt": ["shunt_clamp", "Irr", "Voc", "Isc", "Solar PV Panel I-V & MPPT"], "liion_cccv": ["dc_dc", "Icc", "Vcv", "SOC", "Li-Ion CC/CV Charger Profile"], "rcd_snubber": ["shunt_clamp", "Llk", "Ipk", "Vcl", "Flyback RCD Leakage Snubber"], "classg_amp": ["bjt_ce", "Vlo", "Vhi", "Vin", "Class-G Dual-Rail Audio Amp"], "classh_amp": ["dc_dc", "Vout", "Head", "RL", "Class-H Tracking Supply Amp"], "svf_3out": ["opamp_fb", "fc", "Q", "Vin", "State-Variable 3-Output Filter"], "geq_1k": ["opamp_fb", "Gain", "f0", "Q", "1 kHz Graphic EQ Band"], "sub_bass": ["filter_lp", "Boost", "fc", "Vin", "Sub-Bass Boost Shelving Stage"], "deesser": ["filter_hp", "fs", "Thr", "Red", "Audio De-Esser Sidechain"], "mic_pre": ["opamp_noninv", "Gain", "Vin", "Rin", "Low-Noise Microphone Preamp"], "bal_drv": ["opamp_inv", "Vin", "G", "f", "Balanced Audio Line Driver"], "bal_rcv": ["opamp_inv", "Vdiff", "Vcm", "CMRR", "Balanced Audio Line Receiver"], "hp_buf": ["bjt_ce", "Vin", "RL", "Gain", "Class-AB Headphone Buffer"], "wah_bp": ["opamp_fb", "fc", "Q", "G", "Wah-Wah Swept Band-Pass"], "phaser_ap": ["opamp_fb", "f0", "Mix", "Stages", "Phaser All-Pass Notch Stage"], "xor_gate": ["logic_gate", "A", "B", "Vdd", "CMOS 2-Input XOR Gate"], "xnor_gate": ["logic_gate", "A", "B", "Vdd", "CMOS 2-Input XNOR Gate"], "mux_2to1": ["logic_gate", "D0", "D1", "SEL", "2-to-1 Transmission Gate MUX"], "half_adder": ["logic_gate", "A", "B", "Vdd", "Binary Half-Adder Logic"], "full_adder": ["logic_gate", "A", "B", "Cin", "Binary Full-Adder Stage"], "t_flipflop": ["flip_flop", "T", "fclk", "Vdd", "T Flip-Flop Frequency Divider"], "jk_flipflop": ["flip_flop", "J", "K", "Vdd", "JK Flip-Flop State Element"], "ripple_cnt": ["flip_flop", "fclk", "Stage", "Vdd", "4-Bit Asynchronous Ripple Counter"], "shift_reg": ["flip_flop", "N", "fclk", "Vdd", "SISO Serial Shift Register"], "oneshot_rc": ["filter_lp", "R", "C", "Vdd", "RC Monostable One-Shot"], "xtal_buf": ["logic_gate", "fMHz", "CL", "Vdd", "Crystal Clock Distribution Buffer"], "i2c_pullup": ["filter_lp", "Rp", "Cb", "Vdd", "Open-Drain I\u00b2C Pull-Up Rise"], "rs485_drv": ["rf_two_port", "Vdd", "Rt", "Bit", "RS-485 Differential Bus Driver"], "can_term": ["rf_two_port", "R1", "Ccm", "Vdiff", "CAN Bus 120 \u03a9 Split Termination"], "flash_adc": ["logic_gate", "Vin", "Vref", "Bits", "2-Bit Parallel Flash ADC"], "sd_mod1": ["opamp_fb", "Vin", "OSR", "Vref", "1-Bit Sigma-Delta Modulator"], "clapp_osc": ["lc_tank", "L", "C3", "Q", "Clapp LC RF Oscillator"], "armstrong_osc": ["lc_tank", "L", "C", "M", "Armstrong Tickler-Coil Oscillator"], "rc_ladder_osc": ["filter_lp", "R", "C", "Gain", "4-Stage RC Phase-Shift Ladder"], "lc_pi_trap": ["filter_lp", "fc", "Z0", "Q", "LC-Pi Harmonic Low-Pass Trap"], "stub_bs": ["rf_two_port", "f0", "Z0", "Q", "Quarter-Wave Band-Stop Stub"], "lna_match": ["rf_two_port", "f0", "NF", "G", "LNA Noise-Optimal Input Match"], "ring_mixer": ["rf_two_port", "fRF", "fLO", "IL", "Double-Balanced Diode Ring Mixer"], "gilbert_cell": ["bjt_ce", "fRF", "fLO", "G", "Gilbert Cell Active Mixer"], "rf_step_pad": ["rf_two_port", "Att", "Z0", "Pin", "Broadband 50 \u03a9 RF Step Pad"], "wilk_3way": ["rf_two_port", "f0", "Z0", "Pin", "Wilkinson 3-Way Power Divider"], "dir_coupler": ["rf_two_port", "Cpl", "Dir", "f0", "RF Directional Coupler"], "diplexer_rf": ["filter_lp", "fc", "Z0", "Pin", "RF LP/HP Frequency Diplexer"], "bias_tee": ["lc_tank", "Vdc", "L", "C", "RF Bias-Tee DC Feed Network"], "microstrip_50": ["rf_two_port", "f0", "Er", "Z0", "50 \u03a9 Microstrip Transmission Line"], "saw_filter": ["lc_tank", "f0", "BW", "IL", "SAW Band-Pass RF Filter Model"], "pll_loop": ["filter_lp", "f0", "PM", "Kvco", "PLL Charge-Pump Loop Filter"]}[id];
+    const v1 = p[k1], v2 = p[k2], v3 = p[k3];
+    const T_COL = IS_DARK ? "#e2e8f0" : "#1e293b";
+    const x0 = cx - 128, xM = cx, xOut = cx + 114, yT = 76, yM = 110, yB = 182;
+    if (kind === "series_rc" || kind === "filter_lp") {
+      S.vsrc(ctx, x0, 128, k1, "ac");
+      S.wire(ctx, x0, 114, x0, yM - 16); S.wire(ctx, x0, 142, x0, yB); S.gnd(ctx, x0, yB);
+      S.resH(ctx, x0, xM, yM - 16, k1); S.dot(ctx, xM, yM - 16);
+      S.capV(ctx, xM, yM - 16, yB, k2, "left"); S.gnd(ctx, xM, yB);
+      S.wire(ctx, xM, yM - 16, xOut, yM - 16); S.term(ctx, xOut, yM - 16, "Out", "right");
+      vBadge(ctx, `${k3}=${v3}`, xOut - 10, yM + 18, v3, "center");
+      drawCurrentFlow(ctx, [[x0,yM-16],[xM,yM-16],[xOut,yM-16]], ph, 0.7);
+    } else if (kind === "filter_hp") {
+      S.vsrc(ctx, x0, 128, k1, "ac");
+      S.wire(ctx, x0, 114, x0, yM - 16); S.wire(ctx, x0, 142, x0, yB); S.gnd(ctx, x0, yB);
+      S.capH(ctx, x0, xM, yM - 16, k2); S.dot(ctx, xM, yM - 16);
+      S.resV(ctx, xM, yM - 16, yB, k1, "left"); S.gnd(ctx, xM, yB);
+      S.wire(ctx, xM, yM - 16, xOut, yM - 16); S.term(ctx, xOut, yM - 16, "Out", "right");
+      vBadge(ctx, `${k3}=${v3}`, xOut - 10, yM + 18, v3, "center");
+      drawCurrentFlow(ctx, [[x0,yM-16],[xM,yM-16],[xOut,yM-16]], ph, 0.7);
+    } else if (kind === "shunt_clamp") {
+      S.vsrc(ctx, x0, 128, "In", "ac");
+      S.wire(ctx, x0, 114, x0, yM - 16); S.wire(ctx, x0, 142, x0, yB); S.gnd(ctx, x0, yB);
+      S.resH(ctx, x0, xM, yM - 16, k1); S.dot(ctx, xM, yM - 16);
+      S.diodeV(ctx, xM, yM - 16, yB, false, k2); S.gnd(ctx, xM, yB);
+      S.wire(ctx, xM, yM - 16, xOut, yM - 16); S.term(ctx, xOut, yM - 16, "Out", "right");
+      vBadge(ctx, `${k3}=${v3}`, xOut - 10, yM + 18, v3, "center");
+      drawCurrentFlow(ctx, [[x0,yM-16],[xM,yM-16],[xM,yB]], ph, 0.7);
+    } else if (kind === "opamp_inv" || kind === "opamp_fb") {
+      S.wire(ctx, x0, yM - 9, x0 + 22, yM - 9); S.txt(ctx, "In", x0 - 4, yM - 5, "right", 10, C_CUR);
+      S.resH(ctx, x0 + 22, cx - 24, yM - 9, k1);
+      S.opamp(ctx, cx, yM, "U1", true);
+      S.wire(ctx, cx - 24, yM + 9, cx - 42, yM + 9); S.wire(ctx, cx - 42, yM + 9, cx - 42, yB); S.gnd(ctx, cx - 42, yB);
+      S.wire(ctx, cx - 34, yM - 9, cx - 34, 52); S.resH(ctx, cx - 34, cx + 48, 52, k2);
+      S.wire(ctx, cx + 48, 52, cx + 48, yM); S.dot(ctx, cx + 48, yM);
+      S.wire(ctx, cx + 26, yM, xOut, yM); S.term(ctx, xOut, yM, "Out", "right");
+      vBadge(ctx, `${k3}=${v3}`, xOut - 6, yM + 28, v3, "center");
+      drawCurrentFlow(ctx, [[x0+22,yM-9],[cx-34,yM-9],[cx-34,52],[cx+48,52]], ph, 0.6);
+    } else if (kind === "opamp_noninv") {
+      S.wire(ctx, x0, yM + 9, cx - 24, yM + 9); S.txt(ctx, "In", x0 - 4, yM + 13, "right", 10, C_CUR);
+      S.opamp(ctx, cx, yM, "U1", false);
+      S.wire(ctx, cx - 34, yM - 9, cx - 34, 52); S.resH(ctx, cx - 34, cx + 48, 52, k2);
+      S.wire(ctx, cx + 48, 52, cx + 48, yM); S.dot(ctx, cx + 48, yM);
+      S.resV(ctx, cx - 34, yM - 9, yB, k1, "left"); S.gnd(ctx, cx - 34, yB);
+      S.wire(ctx, cx + 26, yM, xOut, yM); S.term(ctx, xOut, yM, "Out", "right");
+      vBadge(ctx, `${k3}=${v3}`, xOut - 6, yM + 28, v3, "center");
+    } else if (kind === "bjt_ce") {
+      S.wire(ctx, x0, yM, x0 + 28, yM); S.resH(ctx, x0 + 28, cx - 16, yM, k1);
+      S.bjt(ctx, cx, yM, "Q1", "npn");
+      S.resV(ctx, cx + 14, 48, yM - 16, k2, "right");
+      S.wire(ctx, cx + 14, yM + 16, cx + 14, yB); S.gnd(ctx, cx + 14, yB);
+      vBadge(ctx, `${k3}=${v3}`, cx + 68, yM, v3, "left");
+      drawCurrentFlow(ctx, [[cx+14,48],[cx+14,yB]], ph, 0.75);
+    } else if (kind === "mosfet_sw") {
+      S.wire(ctx, cx - 64, 48, cx + 22, 48);
+      S.mosfetV(ctx, cx, yM - 14, "Q1", "nmos");
+      S.wire(ctx, cx + 22, 48, cx + 22, yM - 30);
+      S.resV(ctx, cx + 22, yM + 2, yB, k2, "right"); S.gnd(ctx, cx + 22, yB);
+      clkPill(ctx, cx - 58, yM, `${k1}=${v1}`, true, "center");
+      drawCurrentFlow(ctx, [[cx-64,48],[cx+22,48],[cx+22,yB]], ph, 0.8);
+    } else if (kind === "dc_dc") {
+      S.vsrc(ctx, x0, 128, "Vin", "dc");
+      S.wire(ctx, x0, 114, x0, yT); S.wire(ctx, x0, 142, x0, yB); S.gnd(ctx, x0, yB);
+      S.mosfetH(ctx, x0 + 52, yT, "SW", "nmos");
+      S.wire(ctx, x0, yT, x0 + 36, yT); S.wire(ctx, x0 + 68, yT, xM, yT);
+      S.indH(ctx, xM, xOut, yT, "L");
+      S.resV(ctx, xOut, yT, yB, "RL", "right"); S.gnd(ctx, xOut, yB);
+      clkPill(ctx, xM - 12, yB - 20, `${k2}=${v2}`, true, "center");
+      drawCurrentFlow(ctx, [[x0,yT],[xOut,yT],[xOut,yB]], ph, 0.85);
+    } else if (kind === "sensor_bridge") {
+      const xL = cx - 68, xR = cx + 68, yB2 = 176;
+      S.wire(ctx, cx, 50, xL, yM); S.wire(ctx, xL, yM, cx, yB2);
+      S.wire(ctx, cx, 50, xR, yM); S.wire(ctx, xR, yM, cx, yB2);
+      S.dot(ctx, xL, yM); S.dot(ctx, xR, yM); S.gnd(ctx, cx, yB2);
+      vBadge(ctx, `${k1}=${v1}`, cx, 36, v1, "center");
+      vBadge(ctx, `${k2}=${v2}`, cx, yM, v2, "center");
+      drawCurrentFlow(ctx, [[cx,50],[xR,yM],[cx,yB2]], ph, 0.6);
+    } else if (kind === "logic_gate" || kind === "flip_flop") {
+      ctx.fillStyle = COMP_FILL; ctx.strokeStyle = C_POS; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(cx - 42, yM - 30, 84, 60, 8); ctx.fill(); ctx.stroke();
+      S.txt(ctx, kind === "flip_flop" ? "FF" : "LOGIC", cx, yM + 4, "center", 11, T_COL);
+      S.wire(ctx, cx - 86, yM - 12, cx - 42, yM - 12); clkPill(ctx, cx - 92, yM - 12, `${k1}=${v1}`, !!v1, "right");
+      S.wire(ctx, cx - 86, yM + 12, cx - 42, yM + 12); clkPill(ctx, cx - 92, yM + 12, `${k2}=${v2}`, !!v2, "right");
+      S.wire(ctx, cx + 42, yM, cx + 82, yM); clkPill(ctx, cx + 88, yM, `${k3}=${v3}`, !!v3, "left");
+    } else if (kind === "lc_tank") {
+      S.wire(ctx, x0, yT, xOut, yT);
+      S.indV(ctx, cx - 34, yT, yB, k1, "left"); S.gnd(ctx, cx - 34, yB);
+      S.capV(ctx, cx + 34, yT, yB, k2, "right"); S.gnd(ctx, cx + 34, yB);
+      vBadge(ctx, `${k3}=${v3}`, cx, yT - 20, v3, "center");
+    } else {
+      S.term(ctx, x0, yM, "In", "left");
+      ctx.fillStyle = COMP_FILL; ctx.strokeStyle = T_COL; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(cx - 56, yM - 22, 112, 44, 6); ctx.fill(); ctx.stroke();
+      S.txt(ctx, `${k1}=${v1}`, cx, yM - 3, "center", 10, C_CUR);
+      S.txt(ctx, `${k2}=${v2}`, cx, yM + 12, "center", 10, C_POS);
+      S.wire(ctx, x0 + 26, yM, cx - 56, yM); S.wire(ctx, cx + 56, yM, xOut - 26, yM);
+      S.term(ctx, xOut - 26, yM, "Out", "right");
+      vBadge(ctx, `${k3}=${v3}`, cx, yM - 38, v3, "center");
+    }
+  } else if (id === "wilkinson") {
     const x0 = cx - 140, xS = cx - 64, xR = cx + 88, yT = 68, yB = 152, yM = 110;
     S.wire(ctx, x0, yM, xS, yM); S.dot(ctx, xS, yM);
     S.txt(ctx, `Pin=${p.Pin}dBm`, x0 - 6, yM, "right", 9.4, C_CUR);
@@ -4718,6 +5318,102 @@ function computeSim(id, p) {
     }
     return { title: "Quarter-Wave Return Loss |S₁₁|", xUnit: "GHz", yUnit: "dB", xs, yMin: -38, yMax: 2,
       traces: [{ name: "|S₁₁| (dB)", ys: y1, col: c1, lw: 2.0 }], kpis: [{ k: "Z_λ/4", v: `${Math.sqrt(p.Z0*p.ZL).toFixed(1)} Ω` }, { k: "VSWR₀", v: "1.00:1" }, { k: "f₀", v: `${p.f0} GHz` }], vMarker: p.f0 };
+  }
+  if ({"thevenin_eq": ["vdiv_sweep", "Vth", "Rth", "RL", "Thevenin Equivalent Network", 1, 24], "norton_eq": ["power_xfer", "In", "Rn", "RL", "Norton Current Equivalent", 10, 200], "max_power": ["max_pwr", "Vs", "Rs", "RL", "Maximum Power Transfer", 2, 24], "series_rlc_step": ["rlc_step", "R", "L", "C", "Series RLC Step Response", 5, 200], "parallel_rlc": ["bp_db", "L", "C", "Rp", "Parallel RLC Tank Impedance", 1, 100], "t_atten": ["flat_atten", "Att", "Z0", "Pin", "T-Pad Passive Attenuator", 3, 20], "pi_atten": ["flat_atten", "Att", "Z0", "Pin", "Pi-Pad Passive Attenuator", 3, 20], "ferrite_emi": ["lp_bode", "Z100", "C", "fMHz", "Ferrite Bead EMI Filter", 30, 600], "dm_choke": ["lp_bode", "L", "C", "fc", "Differential-Mode LC Choke", 10, 220], "cm_choke": ["lp_bode", "Lcm", "Cy", "fMHz", "Common-Mode Choke Filter", 0.5, 10], "supercap_hold": ["cap_droop", "V0", "C", "Iload", "Supercapacitor Backup Hold-Up", 2.5, 5.5], "rc_step_int": ["sine_resp", "R", "C", "f", "Passive RC Pulse Integrator", 1, 20], "rc_pulse_diff": ["hp_bode", "R", "C", "f", "Passive RC Edge Differentiator", 1, 20], "thermocouple_k": ["linear_gain", "T", "Gain", "Tcj", "Type-K Thermocouple Front-End", 0, 500], "strain_gauge": ["linear_gain", "Strain", "GF", "Vex", "Strain-Gauge Quarter Bridge", 0, 2000], "hall_current": ["bipolar_lin", "Iload", "Sens", "Vcc", "Hall-Effect Current Sensor", -20, 20], "piezo_tap": ["sine_clip", "Vpk", "Rload", "Vcl", "Piezo Vibration Sensor Clamp", 1, 15], "photodiode_tia": ["linear_gain", "Popt", "Rf", "Resp", "Photodiode Input Network", 10, 500], "diff_4r": ["bipolar_lin", "V1", "V2", "G", "4-Resistor Difference Amp", -5, 5], "noninv_sum": ["bipolar_lin", "V1", "V2", "G", "Non-Inverting Summing Amp", 0, 5], "window_comp": ["window_fn", "Vin", "Vlo", "Vhi", "Dual Window Comparator", 0, 10], "inv_schmitt": ["hyst_wave", "Vin", "Vh", "Vsat", "Inverting Schmitt Trigger", 1, 10], "pk_to_pk": ["sine_env", "Vin", "f", "C", "Peak-to-Peak Envelope Detector", 0.5, 8], "abs_rect": ["fullwave_abs", "Vin", "R", "f", "Precision Full-Wave Rectifier", 0.5, 6], "slew_lim": ["slew_wave", "Vin", "f", "SR", "Op-Amp Slew-Rate Limiter", 1, 12], "tia_active": ["linear_gain", "Iin", "Rf", "Cf", "Active Transimpedance Amp", 1, 100], "bootstrap_buf": ["sine_resp", "Vin", "R", "Av", "Bootstrapped High-Z Follower", 0.5, 5], "common_base": ["sine_gain", "Ic", "Rc", "Vin", "Common-Base BJT RF Amplifier", 0.5, 10], "common_gate": ["sine_gain", "gm", "Rd", "Vin", "Common-Gate JFET Stage", 1, 10], "darlington_npn": ["linear_gain", "Ib", "B1", "B2", "Darlington NPN Super-Gain Pair", 10, 200], "sziklai_pair": ["linear_gain", "Ib", "B1", "B2", "Sziklai Complementary Pair", 10, 200], "wilson_mirror": ["mirror_curve", "Iref", "Beta", "Vout", "Wilson Precision Current Mirror", 0.2, 5], "widlar_src": ["mirror_curve", "Iref", "Re", "Vt", "Widlar Micro-Current Source", 0.5, 5], "folded_cascode": ["gain_db", "gm", "Rout", "Vdd", "Folded-Cascode Gain Stage", 0.5, 5], "hs_isense": ["linear_gain", "Iload", "Rs", "G", "High-Side Current Sense Amp", 0.2, 10], "v_to_f": ["vco_curve", "Vin", "K", "Vdd", "Voltage-to-Frequency Converter", 0.5, 5], "analog_mult": ["bipolar_lin", "Vx", "Vy", "Scale", "Four-Quadrant Analog Multiplier", -5, 5], "sample_hold": ["sh_wave", "Vin", "fs", "f", "Sample-and-Hold ADC Front-End", 1, 5], "sync_buck": ["duty_lin", "Vin", "D", "fsw", "Synchronous Buck Converter", 6, 24], "sync_boost": ["boost_curve", "Vin", "D", "fsw", "Synchronous Boost Converter", 3, 12], "push_pull_dc": ["duty_lin", "Vin", "D", "n", "Push-Pull Isolated Converter", 12, 48], "half_bridge_inv": ["sine_resp", "Vdc", "D", "f", "Half-Bridge DC-AC Inverter", 12, 120], "full_bridge_inv": ["sine_resp", "Vdc", "m", "f", "Full-Bridge H-Bridge Inverter", 12, 120], "qr_flyback": ["boost_curve", "Vin", "D", "n", "Quasi-Resonant Flyback", 48, 180], "active_pfc": ["sine_resp", "Vac", "Vbus", "PF", "Active Boost PFC Stage", 100, 240], "llc_resonant": ["bp_db", "f0", "Q", "K", "LLC Resonant Converter Tank", 50, 200], "zener_prereg": ["clip_dc", "Vin", "Vz", "Rs", "Zener Shunt Pre-Regulator", 8, 24], "ldo_stage": ["ldo_eff", "Vin", "Vout", "IL", "Low-Dropout Linear Regulator", 3.5, 9.0], "cc_buck_led": ["linear_gain", "Vin", "Iset", "Nled", "Constant-Current Buck LED Driver", 12, 36], "ideal_oring": ["clip_dc", "V1", "V2", "Rds", "Ideal-Diode ORing Controller", 5, 24], "inrush_ntc": ["cap_charge", "Rcold", "Cbus", "Vin", "NTC Inrush Current Limiter", 5, 50], "mov_surge": ["sine_clip", "Vpk", "Vmov", "Rs", "MOV AC Mains Surge Arrestor", 100, 800], "pptc_fuse": ["trip_curve", "Iload", "Itrip", "Vbus", "Resettable PPTC Polyfuse", 0.2, 5.0], "solar_mppt": ["pv_curve", "Irr", "Voc", "Isc", "Solar PV Panel I-V & MPPT", 200, 1000], "liion_cccv": ["cap_charge", "Icc", "Vcv", "SOC", "Li-Ion CC/CV Charger Profile", 0.2, 2.0], "rcd_snubber": ["sine_clip", "Llk", "Ipk", "Vcl", "Flyback RCD Leakage Snubber", 0.5, 10], "classg_amp": ["sine_resp", "Vlo", "Vhi", "Vin", "Class-G Dual-Rail Audio Amp", 10, 24], "classh_amp": ["sine_env", "Vout", "Head", "RL", "Class-H Tracking Supply Amp", 5, 36], "svf_3out": ["bp_db", "fc", "Q", "Vin", "State-Variable 3-Output Filter", 0.2, 5.0], "geq_1k": ["eq_bell", "Gain", "f0", "Q", "1 kHz Graphic EQ Band", -12, 12], "sub_bass": ["lp_bode", "Boost", "fc", "Vin", "Sub-Bass Boost Shelving Stage", 0, 12], "deesser": ["eq_bell", "fs", "Thr", "Red", "Audio De-Esser Sidechain", 4, 10], "mic_pre": ["sine_gain", "Gain", "Vin", "Rin", "Low-Noise Microphone Preamp", 20, 60], "bal_drv": ["diff_sine", "Vin", "G", "f", "Balanced Audio Line Driver", 0.5, 5], "bal_rcv": ["sine_resp", "Vdiff", "Vcm", "CMRR", "Balanced Audio Line Receiver", 0.5, 5], "hp_buf": ["sine_gain", "Vin", "RL", "Gain", "Class-AB Headphone Buffer", 0.5, 4], "wah_bp": ["bp_db", "fc", "Q", "G", "Wah-Wah Swept Band-Pass", 400, 2200], "phaser_ap": ["phase_curve", "f0", "Mix", "Stages", "Phaser All-Pass Notch Stage", 150, 2500], "xor_gate": ["vtc_curve", "A", "B", "Vdd", "CMOS 2-Input XOR Gate", 0, 1], "xnor_gate": ["vtc_curve", "A", "B", "Vdd", "CMOS 2-Input XNOR Gate", 0, 1], "mux_2to1": ["step_logic", "D0", "D1", "SEL", "2-to-1 Transmission Gate MUX", 0, 1], "half_adder": ["step_logic", "A", "B", "Vdd", "Binary Half-Adder Logic", 0, 1], "full_adder": ["step_logic", "A", "B", "Cin", "Binary Full-Adder Stage", 0, 1], "t_flipflop": ["clk_div2", "T", "fclk", "Vdd", "T Flip-Flop Frequency Divider", 0, 1], "jk_flipflop": ["clk_div2", "J", "K", "Vdd", "JK Flip-Flop State Element", 0, 1], "ripple_cnt": ["clk_div2", "fclk", "Stage", "Vdd", "4-Bit Asynchronous Ripple Counter", 1, 16], "shift_reg": ["clk_div2", "N", "fclk", "Vdd", "SISO Serial Shift Register", 2, 8], "oneshot_rc": ["pulse_rc", "R", "C", "Vdd", "RC Monostable One-Shot", 1, 100], "xtal_buf": ["clk_div2", "fMHz", "CL", "Vdd", "Crystal Clock Distribution Buffer", 4, 48], "i2c_pullup": ["cap_charge", "Rp", "Cb", "Vdd", "Open-Drain I\u00b2C Pull-Up Rise", 1, 10], "rs485_drv": ["diff_sine", "Vdd", "Rt", "Bit", "RS-485 Differential Bus Driver", 3.3, 5.0], "can_term": ["lp_bode", "R1", "Ccm", "Vdiff", "CAN Bus 120 \u03a9 Split Termination", 45, 75], "flash_adc": ["step_logic", "Vin", "Vref", "Bits", "2-Bit Parallel Flash ADC", 0, 5], "sd_mod1": ["pwm_avg", "Vin", "OSR", "Vref", "1-Bit Sigma-Delta Modulator", -0.8, 0.8], "clapp_osc": ["vco_curve", "L", "C3", "Q", "Clapp LC RF Oscillator", 0.1, 10], "armstrong_osc": ["sine_resp", "L", "C", "M", "Armstrong Tickler-Coil Oscillator", 1, 50], "rc_ladder_osc": ["phase_curve", "R", "C", "Gain", "4-Stage RC Phase-Shift Ladder", 1, 47], "lc_pi_trap": ["lp_bode", "fc", "Z0", "Q", "LC-Pi Harmonic Low-Pass Trap", 10, 500], "stub_bs": ["notch_db", "f0", "Z0", "Q", "Quarter-Wave Band-Stop Stub", 0.5, 5.0], "lna_match": ["rl_dip", "f0", "NF", "G", "LNA Noise-Optimal Input Match", 0.5, 5.0], "ring_mixer": ["diff_sine", "fRF", "fLO", "IL", "Double-Balanced Diode Ring Mixer", 50, 500], "gilbert_cell": ["diff_sine", "fRF", "fLO", "G", "Gilbert Cell Active Mixer", 50, 500], "rf_step_pad": ["flat_atten", "Att", "Z0", "Pin", "Broadband 50 \u03a9 RF Step Pad", 3, 30], "wilk_3way": ["flat_atten", "f0", "Z0", "Pin", "Wilkinson 3-Way Power Divider", 0.5, 5.0], "dir_coupler": ["flat_atten", "Cpl", "Dir", "f0", "RF Directional Coupler", 6, 20], "diplexer_rf": ["xo_db", "fc", "Z0", "Pin", "RF LP/HP Frequency Diplexer", 50, 500], "bias_tee": ["hp_bode", "Vdc", "L", "C", "RF Bias-Tee DC Feed Network", 1.8, 12], "microstrip_50": ["rl_dip", "f0", "Er", "Z0", "50 \u03a9 Microstrip Transmission Line", 0.5, 6.0], "saw_filter": ["bp_db", "f0", "BW", "IL", "SAW Band-Pass RF Filter Model", 300, 1000], "pll_loop": ["phase_curve", "f0", "PM", "Kvco", "PLL Charge-Pump Loop Filter", 5, 100]}[id]) {
+    const [sk, k1, k2, k3, nm, mn1, mx1] = {"thevenin_eq": ["vdiv_sweep", "Vth", "Rth", "RL", "Thevenin Equivalent Network", 1, 24], "norton_eq": ["power_xfer", "In", "Rn", "RL", "Norton Current Equivalent", 10, 200], "max_power": ["max_pwr", "Vs", "Rs", "RL", "Maximum Power Transfer", 2, 24], "series_rlc_step": ["rlc_step", "R", "L", "C", "Series RLC Step Response", 5, 200], "parallel_rlc": ["bp_db", "L", "C", "Rp", "Parallel RLC Tank Impedance", 1, 100], "t_atten": ["flat_atten", "Att", "Z0", "Pin", "T-Pad Passive Attenuator", 3, 20], "pi_atten": ["flat_atten", "Att", "Z0", "Pin", "Pi-Pad Passive Attenuator", 3, 20], "ferrite_emi": ["lp_bode", "Z100", "C", "fMHz", "Ferrite Bead EMI Filter", 30, 600], "dm_choke": ["lp_bode", "L", "C", "fc", "Differential-Mode LC Choke", 10, 220], "cm_choke": ["lp_bode", "Lcm", "Cy", "fMHz", "Common-Mode Choke Filter", 0.5, 10], "supercap_hold": ["cap_droop", "V0", "C", "Iload", "Supercapacitor Backup Hold-Up", 2.5, 5.5], "rc_step_int": ["sine_resp", "R", "C", "f", "Passive RC Pulse Integrator", 1, 20], "rc_pulse_diff": ["hp_bode", "R", "C", "f", "Passive RC Edge Differentiator", 1, 20], "thermocouple_k": ["linear_gain", "T", "Gain", "Tcj", "Type-K Thermocouple Front-End", 0, 500], "strain_gauge": ["linear_gain", "Strain", "GF", "Vex", "Strain-Gauge Quarter Bridge", 0, 2000], "hall_current": ["bipolar_lin", "Iload", "Sens", "Vcc", "Hall-Effect Current Sensor", -20, 20], "piezo_tap": ["sine_clip", "Vpk", "Rload", "Vcl", "Piezo Vibration Sensor Clamp", 1, 15], "photodiode_tia": ["linear_gain", "Popt", "Rf", "Resp", "Photodiode Input Network", 10, 500], "diff_4r": ["bipolar_lin", "V1", "V2", "G", "4-Resistor Difference Amp", -5, 5], "noninv_sum": ["bipolar_lin", "V1", "V2", "G", "Non-Inverting Summing Amp", 0, 5], "window_comp": ["window_fn", "Vin", "Vlo", "Vhi", "Dual Window Comparator", 0, 10], "inv_schmitt": ["hyst_wave", "Vin", "Vh", "Vsat", "Inverting Schmitt Trigger", 1, 10], "pk_to_pk": ["sine_env", "Vin", "f", "C", "Peak-to-Peak Envelope Detector", 0.5, 8], "abs_rect": ["fullwave_abs", "Vin", "R", "f", "Precision Full-Wave Rectifier", 0.5, 6], "slew_lim": ["slew_wave", "Vin", "f", "SR", "Op-Amp Slew-Rate Limiter", 1, 12], "tia_active": ["linear_gain", "Iin", "Rf", "Cf", "Active Transimpedance Amp", 1, 100], "bootstrap_buf": ["sine_resp", "Vin", "R", "Av", "Bootstrapped High-Z Follower", 0.5, 5], "common_base": ["sine_gain", "Ic", "Rc", "Vin", "Common-Base BJT RF Amplifier", 0.5, 10], "common_gate": ["sine_gain", "gm", "Rd", "Vin", "Common-Gate JFET Stage", 1, 10], "darlington_npn": ["linear_gain", "Ib", "B1", "B2", "Darlington NPN Super-Gain Pair", 10, 200], "sziklai_pair": ["linear_gain", "Ib", "B1", "B2", "Sziklai Complementary Pair", 10, 200], "wilson_mirror": ["mirror_curve", "Iref", "Beta", "Vout", "Wilson Precision Current Mirror", 0.2, 5], "widlar_src": ["mirror_curve", "Iref", "Re", "Vt", "Widlar Micro-Current Source", 0.5, 5], "folded_cascode": ["gain_db", "gm", "Rout", "Vdd", "Folded-Cascode Gain Stage", 0.5, 5], "hs_isense": ["linear_gain", "Iload", "Rs", "G", "High-Side Current Sense Amp", 0.2, 10], "v_to_f": ["vco_curve", "Vin", "K", "Vdd", "Voltage-to-Frequency Converter", 0.5, 5], "analog_mult": ["bipolar_lin", "Vx", "Vy", "Scale", "Four-Quadrant Analog Multiplier", -5, 5], "sample_hold": ["sh_wave", "Vin", "fs", "f", "Sample-and-Hold ADC Front-End", 1, 5], "sync_buck": ["duty_lin", "Vin", "D", "fsw", "Synchronous Buck Converter", 6, 24], "sync_boost": ["boost_curve", "Vin", "D", "fsw", "Synchronous Boost Converter", 3, 12], "push_pull_dc": ["duty_lin", "Vin", "D", "n", "Push-Pull Isolated Converter", 12, 48], "half_bridge_inv": ["sine_resp", "Vdc", "D", "f", "Half-Bridge DC-AC Inverter", 12, 120], "full_bridge_inv": ["sine_resp", "Vdc", "m", "f", "Full-Bridge H-Bridge Inverter", 12, 120], "qr_flyback": ["boost_curve", "Vin", "D", "n", "Quasi-Resonant Flyback", 48, 180], "active_pfc": ["sine_resp", "Vac", "Vbus", "PF", "Active Boost PFC Stage", 100, 240], "llc_resonant": ["bp_db", "f0", "Q", "K", "LLC Resonant Converter Tank", 50, 200], "zener_prereg": ["clip_dc", "Vin", "Vz", "Rs", "Zener Shunt Pre-Regulator", 8, 24], "ldo_stage": ["ldo_eff", "Vin", "Vout", "IL", "Low-Dropout Linear Regulator", 3.5, 9.0], "cc_buck_led": ["linear_gain", "Vin", "Iset", "Nled", "Constant-Current Buck LED Driver", 12, 36], "ideal_oring": ["clip_dc", "V1", "V2", "Rds", "Ideal-Diode ORing Controller", 5, 24], "inrush_ntc": ["cap_charge", "Rcold", "Cbus", "Vin", "NTC Inrush Current Limiter", 5, 50], "mov_surge": ["sine_clip", "Vpk", "Vmov", "Rs", "MOV AC Mains Surge Arrestor", 100, 800], "pptc_fuse": ["trip_curve", "Iload", "Itrip", "Vbus", "Resettable PPTC Polyfuse", 0.2, 5.0], "solar_mppt": ["pv_curve", "Irr", "Voc", "Isc", "Solar PV Panel I-V & MPPT", 200, 1000], "liion_cccv": ["cap_charge", "Icc", "Vcv", "SOC", "Li-Ion CC/CV Charger Profile", 0.2, 2.0], "rcd_snubber": ["sine_clip", "Llk", "Ipk", "Vcl", "Flyback RCD Leakage Snubber", 0.5, 10], "classg_amp": ["sine_resp", "Vlo", "Vhi", "Vin", "Class-G Dual-Rail Audio Amp", 10, 24], "classh_amp": ["sine_env", "Vout", "Head", "RL", "Class-H Tracking Supply Amp", 5, 36], "svf_3out": ["bp_db", "fc", "Q", "Vin", "State-Variable 3-Output Filter", 0.2, 5.0], "geq_1k": ["eq_bell", "Gain", "f0", "Q", "1 kHz Graphic EQ Band", -12, 12], "sub_bass": ["lp_bode", "Boost", "fc", "Vin", "Sub-Bass Boost Shelving Stage", 0, 12], "deesser": ["eq_bell", "fs", "Thr", "Red", "Audio De-Esser Sidechain", 4, 10], "mic_pre": ["sine_gain", "Gain", "Vin", "Rin", "Low-Noise Microphone Preamp", 20, 60], "bal_drv": ["diff_sine", "Vin", "G", "f", "Balanced Audio Line Driver", 0.5, 5], "bal_rcv": ["sine_resp", "Vdiff", "Vcm", "CMRR", "Balanced Audio Line Receiver", 0.5, 5], "hp_buf": ["sine_gain", "Vin", "RL", "Gain", "Class-AB Headphone Buffer", 0.5, 4], "wah_bp": ["bp_db", "fc", "Q", "G", "Wah-Wah Swept Band-Pass", 400, 2200], "phaser_ap": ["phase_curve", "f0", "Mix", "Stages", "Phaser All-Pass Notch Stage", 150, 2500], "xor_gate": ["vtc_curve", "A", "B", "Vdd", "CMOS 2-Input XOR Gate", 0, 1], "xnor_gate": ["vtc_curve", "A", "B", "Vdd", "CMOS 2-Input XNOR Gate", 0, 1], "mux_2to1": ["step_logic", "D0", "D1", "SEL", "2-to-1 Transmission Gate MUX", 0, 1], "half_adder": ["step_logic", "A", "B", "Vdd", "Binary Half-Adder Logic", 0, 1], "full_adder": ["step_logic", "A", "B", "Cin", "Binary Full-Adder Stage", 0, 1], "t_flipflop": ["clk_div2", "T", "fclk", "Vdd", "T Flip-Flop Frequency Divider", 0, 1], "jk_flipflop": ["clk_div2", "J", "K", "Vdd", "JK Flip-Flop State Element", 0, 1], "ripple_cnt": ["clk_div2", "fclk", "Stage", "Vdd", "4-Bit Asynchronous Ripple Counter", 1, 16], "shift_reg": ["clk_div2", "N", "fclk", "Vdd", "SISO Serial Shift Register", 2, 8], "oneshot_rc": ["pulse_rc", "R", "C", "Vdd", "RC Monostable One-Shot", 1, 100], "xtal_buf": ["clk_div2", "fMHz", "CL", "Vdd", "Crystal Clock Distribution Buffer", 4, 48], "i2c_pullup": ["cap_charge", "Rp", "Cb", "Vdd", "Open-Drain I\u00b2C Pull-Up Rise", 1, 10], "rs485_drv": ["diff_sine", "Vdd", "Rt", "Bit", "RS-485 Differential Bus Driver", 3.3, 5.0], "can_term": ["lp_bode", "R1", "Ccm", "Vdiff", "CAN Bus 120 \u03a9 Split Termination", 45, 75], "flash_adc": ["step_logic", "Vin", "Vref", "Bits", "2-Bit Parallel Flash ADC", 0, 5], "sd_mod1": ["pwm_avg", "Vin", "OSR", "Vref", "1-Bit Sigma-Delta Modulator", -0.8, 0.8], "clapp_osc": ["vco_curve", "L", "C3", "Q", "Clapp LC RF Oscillator", 0.1, 10], "armstrong_osc": ["sine_resp", "L", "C", "M", "Armstrong Tickler-Coil Oscillator", 1, 50], "rc_ladder_osc": ["phase_curve", "R", "C", "Gain", "4-Stage RC Phase-Shift Ladder", 1, 47], "lc_pi_trap": ["lp_bode", "fc", "Z0", "Q", "LC-Pi Harmonic Low-Pass Trap", 10, 500], "stub_bs": ["notch_db", "f0", "Z0", "Q", "Quarter-Wave Band-Stop Stub", 0.5, 5.0], "lna_match": ["rl_dip", "f0", "NF", "G", "LNA Noise-Optimal Input Match", 0.5, 5.0], "ring_mixer": ["diff_sine", "fRF", "fLO", "IL", "Double-Balanced Diode Ring Mixer", 50, 500], "gilbert_cell": ["diff_sine", "fRF", "fLO", "G", "Gilbert Cell Active Mixer", 50, 500], "rf_step_pad": ["flat_atten", "Att", "Z0", "Pin", "Broadband 50 \u03a9 RF Step Pad", 3, 30], "wilk_3way": ["flat_atten", "f0", "Z0", "Pin", "Wilkinson 3-Way Power Divider", 0.5, 5.0], "dir_coupler": ["flat_atten", "Cpl", "Dir", "f0", "RF Directional Coupler", 6, 20], "diplexer_rf": ["xo_db", "fc", "Z0", "Pin", "RF LP/HP Frequency Diplexer", 50, 500], "bias_tee": ["hp_bode", "Vdc", "L", "C", "RF Bias-Tee DC Feed Network", 1.8, 12], "microstrip_50": ["rl_dip", "f0", "Er", "Z0", "50 \u03a9 Microstrip Transmission Line", 0.5, 6.0], "saw_filter": ["bp_db", "f0", "BW", "IL", "SAW Band-Pass RF Filter Model", 300, 1000], "pll_loop": ["phase_curve", "f0", "PM", "Kvco", "PLL Charge-Pump Loop Filter", 5, 100]}[id];
+    const v1 = p[k1], v2 = p[k2], v3 = p[k3];
+    const N = 120, xs = [], y1 = [], y2 = [];
+    const safeMin = (a, pad=1) => Math.floor(Math.min(...a) - pad);
+    const safeMax = (a, pad=1) => Math.ceil(Math.max(...a) + pad);
+    const kp = [{ k: k1, v: `${v1}` }, { k: k2, v: `${v2}` }, { k: k3, v: `${v3}` }];
+    if (sk === "vdiv_sweep" || sk === "max_pwr" || sk === "power_xfer") {
+      for (let i = 0; i < N; i++) {
+        const rl = 10 + 990 * i / (N - 1);
+        xs.push(rl);
+        if (sk === "vdiv_sweep") y1.push(v1 * rl / (Math.max(1, v2) + rl));
+        else y1.push((v1 * v1 * rl) / ((Math.max(1, v2) + rl) ** 2));
+      }
+      return { title: nm, xUnit: "Ω", yUnit: sk === "vdiv_sweep" ? "V" : "W", xs, yMin: 0, yMax: Math.max(2, safeMax(y1, 1)), traces: [{ name: "Response", ys: y1, col: c1, lw: 2 }], kpis: kp };
+    }
+    if (sk === "rlc_step" || sk === "cap_charge" || sk === "pulse_rc") {
+      const tau = Math.max(0.2, Math.abs(v1 * v2) * 0.02 + 0.5);
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1) * 6 * tau;
+        xs.push(t);
+        if (sk === "rlc_step") y1.push(1 - Math.exp(-t / tau) * Math.cos(3.2 * t / tau));
+        else if (sk === "pulse_rc") y1.push(Math.exp(-t / tau));
+        else y1.push(Math.max(1, Math.abs(v3)) * (1 - Math.exp(-t / tau)));
+      }
+      return { title: nm, xUnit: "ms", yUnit: sk === "rlc_step" ? "norm" : "V", xs, timeDomain: true, yMin: -0.2, yMax: Math.max(1.8, safeMax(y1, 0.4)), traces: [{ name: "Transient", ys: y1, col: c1, lw: 2 }], kpis: kp };
+    }
+    if (sk === "cap_droop") {
+      for (let i = 0; i < N; i++) { const t = i / (N - 1) * 20; xs.push(t); y1.push(Math.max(0, v1 - (v3 * 0.001 / Math.max(0.2, v2)) * t)); }
+      return { title: nm, xUnit: "s", yUnit: "V", xs, timeDomain: true, yMin: 0, yMax: Math.ceil(v1 + 1), traces: [{ name: "V_cap (V)", ys: y1, col: c1, lw: 2 }], kpis: kp };
+    }
+    if (sk === "lp_bode" || sk === "hp_bode" || sk === "bp_db" || sk === "notch_db" || sk === "eq_bell" || sk === "rl_dip" || sk === "xo_db") {
+      const fc = Math.max(1, Math.abs(v1) > 0 ? Math.abs(v1) : 10);
+      for (let i = 0; i < N; i++) {
+        const f = fc * (0.2 + 2.8 * i / (N - 1)), r = f / fc;
+        xs.push(f);
+        if (sk === "lp_bode") y1.push(Math.max(-36, -10 * Math.log10(1 + r * r)));
+        else if (sk === "hp_bode") y1.push(Math.max(-36, -10 * Math.log10(1 + 1 / (r * r))));
+        else if (sk === "bp_db" || sk === "rl_dip") y1.push(Math.max(-36, -10 * Math.log10(1 + 4 * (r - 1 / r) ** 2)));
+        else if (sk === "notch_db") y1.push(Math.max(-36, 10 * Math.log10(Math.max(0.0004, ((r - 1 / r) ** 2) / (0.2 + (r - 1 / r) ** 2)))));
+        else if (sk === "xo_db") { y1.push(Math.max(-36, -10 * Math.log10(1 + r ** 4))); y2.push(Math.max(-36, -10 * Math.log10(1 + r ** -4))); }
+        else y1.push(v1 / (1 + 8 * (r - 1 / r) ** 2));
+      }
+      const tr = sk === "xo_db" ? [{ name: "LPF", ys: y1, col: c1, lw: 2 }, { name: "HPF", ys: y2, col: c2, lw: 2 }] : [{ name: "Mag (dB)", ys: y1, col: c1, lw: 2 }];
+      return { title: nm, xUnit: "freq", yUnit: "dB", xs, yMin: Math.min(-38, safeMin(y1, 2)), yMax: Math.max(4, safeMax(y1, 3)), traces: tr, kpis: kp };
+    }
+    if (sk === "flat_atten") {
+      const g = -Math.abs(v1);
+      for (let i = 0; i < N; i++) { const f = 10 + 990 * i / (N - 1); xs.push(f); y1.push(g - 0.8 * Math.pow(f / 1000, 1.6)); }
+      return { title: nm, xUnit: "MHz", yUnit: "dB", xs, yMin: Math.min(-38, g - 6), yMax: 4, traces: [{ name: "|S₂₁| (dB)", ys: y1, col: c1, lw: 2 }], kpis: kp };
+    }
+    if (sk === "phase_curve") {
+      for (let i = 0; i < N; i++) { const r = 0.1 + 4.9 * i / (N - 1); xs.push(r); y1.push(-2 * Math.atan(r) * 180 / Math.PI); }
+      return { title: nm, xUnit: "f/f₀", yUnit: "°", xs, yMin: -190, yMax: 10, traces: [{ name: "Phase (°)", ys: y1, col: c1, lw: 2 }], kpis: kp };
+    }
+    if (sk === "sine_resp" || sk === "sine_gain" || sk === "sine_clip" || sk === "sine_env" || sk === "fullwave_abs" || sk === "slew_wave" || sk === "hyst_wave" || sk === "sh_wave" || sk === "diff_sine" || sk === "pwm_avg") {
+      const amp = Math.max(1, Math.min(20, Math.abs(v1) || 2));
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1) * 20, s = amp * Math.sin(2 * Math.PI * t / 10);
+        xs.push(t);
+        if (sk === "fullwave_abs") y1.push(Math.abs(s));
+        else if (sk === "sine_clip") y1.push(Math.max(-amp * 0.6, Math.min(amp * 0.6, s)));
+        else if (sk === "hyst_wave") y1.push(s > 0.25 * amp ? amp : -amp);
+        else if (sk === "sh_wave") y1.push(amp * Math.sin(2 * Math.PI * (Math.floor(i / 10) * 10) / (N - 1) * 2));
+        else if (sk === "diff_sine") { y1.push(s); y2.push(-s); }
+        else if (sk === "pwm_avg") { y1.push(((t * 2) % 2) < 1.1 ? amp : 0); y2.push(amp * 0.55); }
+        else y1.push(s);
+      }
+      const tr = y2.length ? [{ name: "Ch1", ys: y1, col: c1, lw: 2 }, { name: "Ch2", ys: y2, col: c2, lw: 1.8 }] : [{ name: "Out (V)", ys: y1, col: c1, lw: 2 }];
+      return { title: nm, xUnit: "ms", yUnit: "V", xs, timeDomain: true, yMin: Math.min(-1, safeMin(y1, 1)), yMax: Math.max(2, safeMax(y1, 1)), traces: tr, kpis: kp };
+    }
+    if (sk === "clk_div2" || sk === "step_logic" || sk === "vtc_curve") {
+      const hi = Math.max(1.8, Math.abs(v3) > 1 ? Math.abs(v3) : 3.3);
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        xs.push(u * 40);
+        if (sk === "vtc_curve") y1.push(hi / (1 + Math.exp(10 * (u - 0.5))));
+        else y1.push((Math.floor(u * 6) % 2) * hi);
+      }
+      return { title: nm, xUnit: sk === "vtc_curve" ? "V" : "ns", yUnit: "V", xs, timeDomain: sk !== "vtc_curve", yMin: -0.4, yMax: hi + 0.8, traces: [{ name: "Out (V)", ys: y1, col: c1, lw: 2 }], kpis: kp };
+    }
+    // Generic clean monotonic transfer / characteristic curve (linear_gain, bipolar_lin, duty_lin, boost_curve, mirror_curve, gain_db, vco_curve, clip_dc, ldo_eff, trip_curve, pv_curve, window_fn)
+    const span = Math.max(1, mx1 - mn1);
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), x = mn1 + span * u;
+      xs.push(x);
+      if (sk === "boost_curve") y1.push(Math.max(1, v1) / Math.max(0.25, 1 - (0.1 + 0.65 * u)));
+      else if (sk === "pv_curve") y1.push(Math.max(0.5, v3) * (1 - Math.pow(u, 6)));
+      else if (sk === "window_fn") y1.push((u > 0.25 && u < 0.75) ? 5 : 0);
+      else if (sk === "clip_dc") y1.push(Math.min(Math.max(2, v2), u * 24));
+      else if (sk === "trip_curve") y1.push(u < 0.6 ? x : 0.2);
+      else if (sk === "ldo_eff") y1.push(100 * Math.min(1, Math.max(0.1, v2 / Math.max(0.2, x))));
+      else y1.push((sk === "bipolar_lin" ? -1 : 0) + (sk === "bipolar_lin" ? 2 : 1) * u * Math.max(1, Math.abs(v2) > 0 ? Math.min(25, Math.abs(v2)) : 5));
+    }
+    return { title: nm, xUnit: k1, yUnit: "out", xs, yMin: Math.min(-0.5, safeMin(y1, 1)), yMax: Math.max(2, safeMax(y1, 1)), traces: [{ name: "Characteristic", ys: y1, col: c1, lw: 2 }], kpis: kp };
   }
   const L = p.L*1e-6, C1 = p.C1*1e-12, C2 = p.C2*1e-12;
   const Ceq = (C1*C2)/(C1+C2), f0MHz = 1/(2*Math.PI*Math.sqrt(L*Ceq))/1e6;
