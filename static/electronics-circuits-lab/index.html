@@ -130,8 +130,19 @@
     display: block;
     background: transparent;
   }
-  #schCanvas { height: 215px; }
-  #plotCanvas { height: 215px; cursor: crosshair; }
+  #schCanvas { height: 220px; }
+  #plotCanvas { height: 220px; cursor: crosshair; }
+  html.is-fullscreen, html.is-fullscreen body { height: 100%; }
+  html.is-fullscreen .wrap {
+    min-height: 100vh;
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  html.is-fullscreen #schCanvas,
+  html.is-fullscreen #plotCanvas { height: min(44vh, 420px); }
+  html.is-fullscreen .fig-grid { gap: 24px; }
 
   .working-box {
     margin-top: 8px;
@@ -222,7 +233,7 @@
     <div class="fig-block">
       <div class="fig-cap">
         <span id="schTitle">Schematic</span>
-        <div class="anim-controls"><button class="anim-btn" id="playBtn" type="button" aria-label="Pause" title="Pause"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg></button><button class="anim-btn" id="stopBtn" type="button" aria-label="Stop" title="Stop"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="0.8"/></svg></button></div>
+        <div class="anim-controls"><button class="anim-btn" id="playBtn" type="button" aria-label="Pause" title="Pause"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg></button><button class="anim-btn" id="stopBtn" type="button" aria-label="Stop" title="Stop"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="0.8"/></svg></button><button class="anim-btn" id="fsBtn" type="button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.5V1.5h3M10.5 4.5V1.5h-3M1.5 7.5v3h3M10.5 7.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
       <canvas id="schCanvas"></canvas>
     </div>
@@ -317,6 +328,7 @@ function attachParentKatex() {
 }
 
 function notifyHeight() {
+  if (isFullscreenActive()) return;
   try {
     const h = document.getElementById("appWrap").scrollHeight + 4;
     if (window.frameElement && Math.abs(h - lastHeight) > 2) {
@@ -653,7 +665,7 @@ const S = {
     this.wire(ctx, x+6, y-7, x-3, y-7, 1.3);
     this.wire(ctx, x+6, y+18, x+6, y+7, 1.3);
     this.wire(ctx, x+6, y+7, x-3, y+7, 1.3);
-    if (lbl) this.txt(ctx, lbl, x + (side==="left" ? -19 : 18), y - (side==="left" ? 11 : 0), side==="left" ? "right" : "left", 9.6, isOn ? C_CUR : INK);
+    if (lbl) this.txt(ctx, lbl, x + (side==="left" ? -19 : 18), y + (lbl === "Q₂" ? 13 : (side==="left" ? -13 : 0)), side==="left" ? "right" : "left", 9.6, isOn ? C_CUR : INK);
   },
 };
 
@@ -709,7 +721,7 @@ function drawSchematic(id, p, tNorm, ph) {
 
     // Current flows through Rin -> feedback node -> Rf -> Vout (zero into op-amp input!)
     drawCurrentFlow(ctx, [[x0, 120], [x0, 100], [xNode, 100], [xNode, 50], [xOut-20, 50], [xOut-20, 109]], ph, iRate);
-    vBadge(ctx, "0 V (VGND)", xNode - 2, 132, 0, "center");
+    vBadge(ctx, "0 V (VGND)", xNode + 8, 152, 0, "left");
     vBadge(ctx, `Vout = ${vo.toFixed(1)} V`, xOut - 2, 134, vo, "center");
 
     const clipped = Math.abs(Av * vi) > 10.5;
@@ -742,7 +754,7 @@ function drawSchematic(id, p, tNorm, ph) {
     } else {
       drawCurrentFlow(ctx, [[xD, yB], [xD, yT], [xR, yT], [xR, yB]], ph, rate, C_NEG);
     }
-    vBadge(ctx, `Vsw = ${vSw.toFixed(0)} V`, xD, yT - 20, vSw, "center");
+    vBadge(ctx, `Vsw = ${vSw.toFixed(0)} V`, xD + 16, yT + 22, vSw, "left");
     vBadge(ctx, `${Vout.toFixed(1)} V`, xR, yT - 18, Vout, "center");
 
     workingMsg = isOn
@@ -845,7 +857,7 @@ function drawSchematic(id, p, tNorm, ph) {
     } else {
       drawCurrentFlow(ctx, [[xR, yB], [xR, yM], [xSw, yM], [xSw, yBot]], ph, Math.max(0.25, Math.abs(rate)), C_NEG);
     }
-    vBadge(ctx, swHigh ? "Vsw +12 V" : "Vsw −12 V", xSw + 12, yM - 20, vSw, "left");
+    vBadge(ctx, swHigh ? "Vsw +12 V" : "Vsw −12 V", xSw + 12, yM + 26, vSw, "left");
     vBadge(ctx, `${aud.toFixed(1)} V`, xR, yM - 18, aud, "center");
 
     workingMsg = `Comparator encodes audio (${aud.toFixed(1)} V) into ±12 V PWM pulses; the 2nd-order Butterworth LC filter averages out the 100 kHz carrier, leaving clean audio across the 8 Ω speaker.`;
@@ -1098,7 +1110,7 @@ function drawPlot(sim, tNorm) {
   ctx.clearRect(0, 0, w, h);
   document.getElementById("plotTitle").textContent = sim.title;
 
-  const pad = { l: 42, r: 24, t: 14, b: 26 };
+  const pad = { l: 42, r: 24, t: 26, b: 26 };
   const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
   const xMin = sim.xs[0], xMax = sim.xs[sim.xs.length-1], yMin = sim.yMin, yMax = sim.yMax;
   const mapX = x => pad.l + ((x - xMin)/(xMax - xMin))*pw;
@@ -1120,7 +1132,7 @@ function drawPlot(sim, tNorm) {
     ctx.fillText(`${xv.toFixed(xMax<5?1:0)}${i===5?" "+sim.xUnit:""}`, px, pad.t+ph+5);
   }
 
-  ctx.strokeStyle = "#374151"; ctx.lineWidth = 0.9;
+  ctx.strokeStyle = WIRE; ctx.lineWidth = 0.9;
   ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t+ph); ctx.lineTo(pad.l+pw, pad.t+ph); ctx.stroke();
 
   if (sim.vMarker !== undefined) {
@@ -1146,7 +1158,7 @@ function drawPlot(sim, tNorm) {
   if (cursorNorm !== null && cursorNorm >= 0 && cursorNorm <= 1) {
     const idx = Math.round(cursorNorm * (sim.xs.length - 1));
     const xv = sim.xs[idx], px = mapX(xv);
-    ctx.strokeStyle = hoverNormX !== null ? "#374151" : "rgba(0,63,136,0.45)";
+    ctx.strokeStyle = hoverNormX !== null ? WIRE : (IS_DARK ? "rgba(96,165,250,0.55)" : "rgba(0,63,136,0.45)");
     ctx.lineWidth = 0.9; ctx.setLineDash([3,3]);
     ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t+ph); ctx.stroke();
     ctx.setLineDash([]);
@@ -1161,12 +1173,12 @@ function drawPlot(sim, tNorm) {
     document.getElementById("hoverReadout").textContent = "";
   }
 
-  let lx = pad.l + 8;
+  let lx = pad.l;
   sim.traces.forEach(tr => {
-    ctx.fillStyle = tr.col; ctx.fillRect(lx, pad.t+5, 11, 2);
+    ctx.fillStyle = tr.col; ctx.fillRect(lx, 9, 12, 2.2);
     ctx.fillStyle = INK; ctx.font = `11px ${LATEX_FONT}`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-    ctx.fillText(tr.name, lx+15, pad.t+6);
-    lx += ctx.measureText(tr.name).width + 24;
+    ctx.fillText(tr.name, lx+16, 10);
+    lx += ctx.measureText(tr.name).width + 28;
   });
 }
 
@@ -1263,6 +1275,119 @@ document.getElementById("stopBtn").addEventListener("click", () => {
   syncPlayIcon();
   renderFrame();
 });
+
+const ICON_FS_ENTER = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.5V1.5h3M10.5 4.5V1.5h-3M1.5 7.5v3h3M10.5 7.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_FS_EXIT  = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 1.5v3h-3M7.5 1.5v3h3M4.5 10.5v-3h-3M7.5 10.5v-3h3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let cssFsActive = false;
+let savedWrapStyle = "";
+let savedFrameStyle = "";
+
+function isFullscreenActive() {
+  try {
+    if (cssFsActive || document.fullscreenElement) return true;
+    if (window.parent && window.parent !== window && window.parent.document && window.parent.document.fullscreenElement) return true;
+  } catch (e) {}
+  return cssFsActive;
+}
+
+function syncFsUI() {
+  const active = isFullscreenActive();
+  document.documentElement.classList.toggle("is-fullscreen", active);
+  const btn = document.getElementById("fsBtn");
+  if (btn) {
+    btn.innerHTML = active ? ICON_FS_EXIT : ICON_FS_ENTER;
+    btn.setAttribute("aria-label", active ? "Exit fullscreen" : "Fullscreen");
+    btn.setAttribute("title", active ? "Exit fullscreen" : "Fullscreen");
+  }
+  setTimeout(() => { renderFrame(); }, 40);
+}
+
+function enterCssFullscreen() {
+  cssFsActive = true;
+  try {
+    if (window.frameElement) {
+      const wrap = window.frameElement.parentElement;
+      if (wrap && wrap.tagName === "DIV") {
+        savedWrapStyle = wrap.getAttribute("style") || "";
+        savedFrameStyle = window.frameElement.getAttribute("style") || "";
+        wrap.style.position = "fixed";
+        wrap.style.inset = "0";
+        wrap.style.zIndex = "9999";
+        wrap.style.margin = "0";
+        wrap.style.borderRadius = "0";
+        wrap.style.border = "0";
+        wrap.style.width = "100vw";
+        wrap.style.height = "100vh";
+        wrap.style.overflow = "auto";
+        wrap.style.background = IS_DARK ? "rgba(15, 23, 42, 0.94)" : "rgba(255, 255, 255, 0.95)";
+        window.frameElement.style.height = "100vh";
+      }
+    }
+  } catch (e) {}
+  syncFsUI();
+}
+
+function exitCssFullscreen() {
+  cssFsActive = false;
+  try {
+    if (window.frameElement) {
+      const wrap = window.frameElement.parentElement;
+      if (wrap && wrap.tagName === "DIV" && savedWrapStyle) {
+        wrap.setAttribute("style", savedWrapStyle);
+        window.frameElement.setAttribute("style", savedFrameStyle);
+      }
+      applyThemePalette(detectParentDark());
+      lastHeight = 0;
+      notifyHeight();
+    }
+  } catch (e) {}
+  syncFsUI();
+}
+
+document.getElementById("fsBtn").addEventListener("click", () => {
+  const target = (window.frameElement && window.frameElement.parentElement) ? window.frameElement.parentElement : document.documentElement;
+  let fsEl = document.fullscreenElement;
+  try {
+    if (!fsEl && window.parent && window.parent !== window && window.parent.document) {
+      fsEl = window.parent.document.fullscreenElement;
+    }
+  } catch (e) {}
+  if (cssFsActive) {
+    exitCssFullscreen();
+  } else if (fsEl) {
+    const doc = (window.parent && window.parent !== window && window.parent.document) ? window.parent.document : document;
+    (doc.exitFullscreen || document.exitFullscreen).call(doc).catch(() => exitCssFullscreen());
+  } else if (target.requestFullscreen) {
+    target.requestFullscreen().then(() => {
+      try { if (window.frameElement) window.frameElement.style.height = "100vh"; } catch (e) {}
+      syncFsUI();
+    }).catch(() => enterCssFullscreen());
+  } else {
+    enterCssFullscreen();
+  }
+});
+
+document.addEventListener("fullscreenchange", syncFsUI);
+try {
+  if (window.parent && window.parent !== window && window.parent.document) {
+    window.parent.document.addEventListener("fullscreenchange", () => {
+      const active = !!window.parent.document.fullscreenElement;
+      try {
+        if (!active && window.frameElement) {
+          lastHeight = 0;
+          notifyHeight();
+        } else if (active && window.frameElement) {
+          window.frameElement.style.height = "100vh";
+        }
+      } catch (e) {}
+      syncFsUI();
+    });
+  }
+} catch (e) {}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && cssFsActive) exitCssFullscreen();
+});
+
 
 const plotEl = document.getElementById("plotCanvas");
 plotEl.addEventListener("mousemove", e => {
