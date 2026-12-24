@@ -733,7 +733,7 @@ const S = {
     ctx.fillText(str, x, y);
   },
   resH(ctx, x1, x2, y, lbl="", side="top") {
-    const xm = (x1+x2)/2, L = 36;
+    const xm = (x1+x2)/2, L = Math.min(36, Math.max(14, Math.abs(x2-x1) - 6));
     this.wire(ctx, x1, y, xm-L/2, y); this.wire(ctx, xm+L/2, y, x2, y);
     ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath();
     ctx.moveTo(xm-L/2, y);
@@ -1095,7 +1095,7 @@ function drawSchematic(id, p, tNorm, ph) {
     // Inverter bubble for complementary low-side gate drive
     ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.arc(xHB-20, 144, 3.6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    clkPill(ctx, xGate, yM - 22, swHigh ? "PWM: 1" : "PWM: 0", swHigh, "center");
+    clkPill(ctx, xGate - 8, yM - 28, swHigh ? "PWM: 1" : "PWM: 0", swHigh, "right");
     // Full Complementary MOSFET Half-Bridge (Q1 high-side, Q2 low-side)
     S.wire(ctx, xSw-14, yTop, xSw+16, yTop, 1.6); S.txt(ctx, "+12 V", xSw, yTop-11, "center", 10, C_POS);
     S.wire(ctx, xSw, yTop, xSw, 46);
@@ -1223,7 +1223,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xN-64, yB-34, xN-42, yB-34);
 
     drawCurrentFlow(ctx, [[xOut-14, yMid], [xOut-14, yB-34], [xN-42, yB-34], [xN-42, yMid+10], [xOp-24, yMid+10]], ph, vo / 6.0, C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xOut + 2, yMid - 28, vo, "center");
+    vBadge(ctx, `${vo.toFixed(1)} V`, xOut + 8, yMid, vo, "left");
 
     workingMsg = p.Av >= 3.0
       ? `Loop gain = ${(p.Av/3).toFixed(2)} ≥ 1: the Wien RC bridge selects f₀ = ${(f0/1e3).toFixed(2)} kHz with 0° phase shift, sustaining a pure sinusoidal oscillation.`
@@ -1396,8 +1396,8 @@ function drawSchematic(id, p, tNorm, ph) {
     S.resV(ctx, xN, yM+10, yB, `R₁=${p.R1}k`, "left"); S.gnd(ctx, xN, yB);
 
     drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xN, yFb], [xN, yB]], ph, outHigh ? 0.8 : -0.8, outHigh ? C_CUR : C_NEG);
-    vBadge(ctx, `±Vth = ±${vth.toFixed(2)} V`, xN - 18, yM + 58, vth, "right");
-    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 28, vo, "center");
+    vBadge(ctx, `±Vth = ±${vth.toFixed(2)} V`, xOp + 6, yB - 16, vth, "center");
+    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut + 8, yM, vo, "left");
 
     workingMsg = `Positive feedback sets hysteresis thresholds ±Vth = ±${vth.toFixed(2)} V (window ${(2*vth).toFixed(2)} V), eliminating chatter near zero crossings as output snaps between ±10.5 V.`;
   } else if (id === "ina") {
@@ -1465,7 +1465,7 @@ function drawSchematic(id, p, tNorm, ph) {
     if (isOn) drawCurrentFlow(ctx, [[x0, 110], [x0, yT], [xL, yT], [xL, yB]], ph, rate, C_CUR);
     else drawCurrentFlow(ctx, [[xL, yB], [xL, yT], [xR, yT], [xR, yB]], ph, -rate, C_NEG);
     vBadge(ctx, `${Vout.toFixed(1)} V`, xR, yT - 20, Vout, "center");
-    clkPill(ctx, xQ, yT + 46, isOn ? "PWM: 1" : "PWM: 0", isOn, "center");
+    clkPill(ctx, xQ - 2, yT + 44, isOn ? "PWM: 1" : "PWM: 0", isOn, "right");
     S.txt(ctx, `iL = ${iL.toFixed(2)} A`, xL + 10, yB - 14, "left", 9.4, C_CUR);
 
     workingMsg = isOn
@@ -1616,7 +1616,7 @@ function drawSchematic(id, p, tNorm, ph) {
 
     drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xC, yFb], [xC, yB]], ph, isH ? 0.85 : -0.85, isH ? C_CUR : C_NEG);
     vBadge(ctx, `vC = ${vc.toFixed(1)} V`, xC - 16, yM + 64, vc, "right");
-    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
+    vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut + 8, yM, vo, "left");
 
     workingMsg = `R₁–R₂ positive-feedback divider sets β = R₁/(R₁+R₂) = ${p.beta} (±Vth = ±${vth.toFixed(2)} V); C charges/discharges through R, snapping U₁ cleanly between ±10.5 V.`;
   } else if (id === "hartley") {
@@ -1639,11 +1639,11 @@ function drawSchematic(id, p, tNorm, ph) {
     S.indH(ctx, cx, cx+100, yTank, `L₁=${p.L1}µH`);
     S.wire(ctx, cx, yTank, cx, yB); S.gnd(ctx, cx, yB);
     S.wire(ctx, cx-100, yTank, cx-100, yB-16); S.wire(ctx, cx+100, yTank, cx+100, yB-16);
-    S.capH(ctx, cx-100, cx+100, yB-16, `C = ${p.C} pF`);
+    S.capH(ctx, cx-100, cx+100, yB-16, ""); S.txt(ctx, `C = ${p.C} pF`, cx + 28, yB - 2, "left", 9.8, INK);
 
     drawCurrentFlow(ctx, [[cx-100, yTank], [cx+100, yTank]], ph, tankI, C_CUR);
     drawCurrentFlow(ctx, [[cx-100, yTank], [cx-100, yQ], [xQ-20, yQ]], ph, tankI*0.65, C_POS);
-    vBadge(ctx, `f₀ = ${f0MHz.toFixed(2)} MHz`, cx + 52, yQ + 14, 1, "left");
+    vBadge(ctx, `f₀ = ${f0MHz.toFixed(2)} MHz`, cx + 108, yQ + 14, 1, "left");
 
     workingMsg = `Tapped inductors L₁ + L₂ = ${(p.L1+p.L2).toFixed(1)} µH resonate with C = ${p.C} pF at f₀ = ${f0MHz.toFixed(2)} MHz; Cb prevents the tank tap from DC-shorting the base.`;
   } else if (id === "rchp") {
@@ -1804,7 +1804,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, x1 - 24, yM-9, x1, yM-9); S.dot(ctx, x1, yM-9);
 
     drawCurrentFlow(ctx, [[x1, yM-9], [xOp-24, yM-9], [xOp-24, yFb], [xOut-10, yFb]], ph, vo / 5, C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xOut, yM - 24, vo, "center");
+    vBadge(ctx, `${vo.toFixed(1)} V`, xOut + 8, yM, vo, "left");
 
     workingMsg = p.Av >= 29
       ? `3-stage RC ladder gives −180° shift at f₀ = ${(f0/1e3).toFixed(2)} kHz; inverting gain −Rf/Rin (|Av| = ${p.Av} ≥ 29) supplies the other −180° for sustained sine oscillation.`
