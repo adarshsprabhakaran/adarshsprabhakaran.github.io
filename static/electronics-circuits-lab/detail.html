@@ -193,9 +193,9 @@
   </div>
 </div>
 
-<script src="db_manifest.js?v=33"></script>
-<script src="sim_engine.js?v=33"></script>
-<script src="detail_content.js?v=33"></script>
+<script src="db_manifest.js?v=34"></script>
+<script src="sim_engine.js?v=34"></script>
+<script src="detail_content.js?v=34"></script>
 <script>
 (function () {
   const qs = new URLSearchParams(location.search);
@@ -412,7 +412,7 @@
     if (!meta) { document.getElementById("cTitle").textContent = "Circuit not found."; return; }
     const chId = meta[2], slug = meta[1];
     const sc = document.createElement("script");
-    sc.src = `db_${chId}.js?v=33`;
+    sc.src = `db_${chId}.js?v=34`;
     sc.onload = () => {
       const arr = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
       const circuit = arr.find(x => x.slug === slug) || arr[0];
