@@ -193,9 +193,9 @@
   </div>
 </div>
 
-<script src="db_manifest.js"></script>
-<script src="sim_engine.js"></script>
-<script src="detail_content.js"></script>
+<script src="db_manifest.js?v=33"></script>
+<script src="sim_engine.js?v=33"></script>
+<script src="detail_content.js?v=33"></script>
 <script>
 (function () {
   const qs = new URLSearchParams(location.search);
@@ -333,14 +333,14 @@
     const anchor = `${c.num}-${c.slug}`;
     document.getElementById("backBtn").href = `/techlab/electronics-circuits/#${anchor}`;
 
-    const idx = manifest.findIndex(m => m.slug === c.slug);
+    const idx = manifest.findIndex(m => m[1] === c.slug);
     const prev = idx > 0 ? manifest[idx - 1] : null;
     const next = idx >= 0 && idx < manifest.length - 1 ? manifest[idx + 1] : null;
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
-    if (prev) { prevBtn.href = `?c=${encodeURIComponent(prev.slug)}`; prevBtn.textContent = `← #${prev.num}`; }
+    if (prev) { prevBtn.href = `?c=${encodeURIComponent(prev[1])}`; prevBtn.textContent = `← #${prev[0]}`; }
     else { prevBtn.style.opacity = "0.4"; prevBtn.style.pointerEvents = "none"; }
-    if (next) { nextBtn.href = `?c=${encodeURIComponent(next.slug)}`; nextBtn.textContent = `#${next.num} →`; }
+    if (next) { nextBtn.href = `?c=${encodeURIComponent(next[1])}`; nextBtn.textContent = `#${next[0]} →`; }
     else { nextBtn.style.opacity = "0.4"; nextBtn.style.pointerEvents = "none"; }
 
     buildSliders(c);
@@ -408,18 +408,21 @@
 
   function boot() {
     const manifest = window.__LAB_MANIFEST || [];
-    const meta = manifest.find(m => m.slug === targetSlug) || manifest[0];
+    const meta = manifest.find(m => m[1] === targetSlug) || manifest[0];
     if (!meta) { document.getElementById("cTitle").textContent = "Circuit not found."; return; }
+    const chId = meta[2], slug = meta[1];
     const sc = document.createElement("script");
-    sc.src = `db_${meta.chId}.js`;
+    sc.src = `db_${chId}.js?v=33`;
     sc.onload = () => {
-      const arr = (window.__LAB_CH && window.__LAB_CH[meta.chId]) || [];
-      const circuit = arr.find(x => x.slug === meta.slug) || arr[0];
+      const arr = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
+      const circuit = arr.find(x => x.slug === slug) || arr[0];
       if (circuit) populateDetail(circuit, manifest);
+      else document.getElementById("cTitle").textContent = "Circuit data could not be loaded.";
     };
+    sc.onerror = () => { document.getElementById("cTitle").textContent = "Failed to load chapter data."; };
     document.head.appendChild(sc);
   }
-  window.addEventListener("load", boot);
+  if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
 })();
 </script>
 </body>

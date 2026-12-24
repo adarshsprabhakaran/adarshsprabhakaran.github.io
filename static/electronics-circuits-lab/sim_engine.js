@@ -1343,8 +1343,12 @@ function evalBehavioralFallback(bsc, liveParams, phase) {
       const vreg = Math.min(vdcVal - 1.2, Math.max(1.25, vRange * 0.45 * Math.pow(s0Ratio, 0.2)));
       y1.push(vin); y2.push(vreg + 0.02 * Math.sin(th));
     } else if (mode === "digital") {
-      y1.push(((u * 4 + phase * 0.5) % 1) < 0.5 ? 5 : 0);
-      y2.push(((u * 2 + phase * 0.25) % 1) < 0.5 ? 5 : 0);
+      const vdd = Math.max(1.8, vdcVal || 5);
+      const dutySl = (bsc.sliders || []).find(s => s.prop === "duty");
+      const duty = dutySl ? Math.max(0.1, Math.min(0.9, liveParams[dutySl.id + ".duty"] ?? dutySl.val)) : 0.5;
+      const fScale = Math.max(0.3, Math.min(3.5, s0Ratio));
+      y1.push((((u * 4 * fScale + phase) % 1) + 1) % 1 < duty ? vdd : 0);
+      y2.push((((u * 2 * fScale + phase * 0.5) % 1) + 1) % 1 < 0.5 ? vdd : 0);
     } else if (mode === "dac_adc") {
       const steps = 8, idx = Math.floor(((u + phase * 0.2) % 1) * steps);
       y1.push((idx / (steps - 1)) * 5); y2.push(((u + phase * 0.2) % 1) * 5);
