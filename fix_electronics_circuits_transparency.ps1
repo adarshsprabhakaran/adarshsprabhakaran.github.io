@@ -51,8 +51,8 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -154,8 +154,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -259,8 +259,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -367,8 +367,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -484,8 +484,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -594,8 +594,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -698,8 +698,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -802,8 +802,8 @@ plt.tight_layout(); plt.show()
 
 ### Interactive Circuit Simulation
 
-<div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
+<div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.34); background:rgba(255,255,255,0.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1" allowtransparency="true" style="width:100%; height:560px; border:0; display:block; margin:0; background:transparent; color-scheme:light;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -910,9 +910,9 @@ plt.tight_layout(); plt.show()
    *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance G<sub>m</sub> until |A<sub>v</sub> β| = 1 in steady state.
 '@
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "index.md"), $indexMd, $utf8NoBom)
-Write-Host "Wrote content\Techlab\electronics-circuits\index.md (transparent frosted-glass iframes)" -ForegroundColor Green
+Write-Host "Wrote content\Techlab\electronics-circuits\index.md (matched color-scheme + frosted-glass wrapper)" -ForegroundColor Green
 
-# 3. Write static/electronics-circuits-lab/index.html (transparent LaTeX simulator + Play/Pause & Stop icons)
+# 3. Write static/electronics-circuits-lab/index.html
 $workbenchHtml = @'
 <!DOCTYPE html>
 <html lang="en">
@@ -925,7 +925,7 @@ $workbenchHtml = @'
   :root {
     --latex: "KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif;
     --ink: #111111;
-    --muted: #4b5563;
+    --muted: #1f2937;
     --rule: rgba(17, 24, 39, 0.15);
     --trace1: #003f88;
     --trace2: #b91c1c;
@@ -1036,7 +1036,7 @@ $workbenchHtml = @'
     margin-top: 8px;
     padding: 7px 10px;
     border-left: 2px solid var(--trace1);
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.28);
     font-family: var(--latex);
     font-size: 12.8px;
     color: var(--ink);
@@ -1245,7 +1245,7 @@ function setupCanvas(canvas) {
 const LATEX_FONT = '"KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif';
 const INK = "#111111";
 const WIRE = "#1f2937";
-const MUTED = "#4b5563";
+const MUTED = "#1f2937";
 const C_CUR = "#003f88";
 const C_POS = "#b91c1c";
 const C_NEG = "#15803d";
@@ -2083,7 +2083,7 @@ git config --local gc.auto 0
 git add -A
 $status = git status --porcelain
 if ($status) {
-    git commit -m "Add frosted-glass transparency and icon-only Play/Pause & Stop controls to interactive simulator"
+    git commit -m "Fix Chromium iframe color-scheme mismatch so frosted-glass transparency renders over site background"
 }
 git pull --rebase origin main
 git push origin main
