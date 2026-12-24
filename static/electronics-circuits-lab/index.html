@@ -761,6 +761,49 @@ const S = {
     this.txt(ctx, lbl, x, y-23, "center", 10.5);
     this.txt(ctx, isOn ? "ON" : "OFF", x, y+29, "center", 9.5, isOn ? C_POS : MUTED);
   },
+  diodeLine(ctx, x1, y1, x2, y2, active=false, color=C_CUR) {
+    // Draws a real diode symbol centered along (x1,y1)->(x2,y2), pointing toward (x2,y2)
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, hs = 6.5, hw = 5.5;
+    const col = active ? color : INK;
+    this.wire(ctx, x1, y1, mx - ux*hs, my - uy*hs, 1.35, active ? color : WIRE);
+    this.wire(ctx, mx + ux*hs, my + uy*hs, x2, y2, 1.35, active ? color : WIRE);
+    ctx.fillStyle = active ? COMP_ACTIVE : COMP_FILL;
+    ctx.strokeStyle = col; ctx.lineWidth = active ? 1.65 : 1.35;
+    ctx.beginPath();
+    ctx.moveTo(mx - ux*hs + nx*hw, my - uy*hs + ny*hw);
+    ctx.lineTo(mx - ux*hs - nx*hw, my - uy*hs - ny*hw);
+    ctx.lineTo(mx + ux*hs, my + uy*hs);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    this.wire(ctx, mx + ux*hs + nx*hw, my + uy*hs + ny*hw, mx + ux*hs - nx*hw, my + uy*hs - ny*hw, 1.55, col);
+  },
+  isrcV(ctx, x, y, lbl="", down=true) {
+    // Independent current source circle with arrow
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    const s = down ? 1 : -1;
+    this.wire(ctx, x, y - 6*s, x, y + 5*s, 1.35, C_CUR);
+    ctx.fillStyle = C_CUR; ctx.beginPath();
+    ctx.moveTo(x, y + 7*s); ctx.lineTo(x - 3.2, y + 2*s); ctx.lineTo(x + 3.2, y + 2*s);
+    ctx.closePath(); ctx.fill();
+    if (lbl) this.txt(ctx, lbl, x + 16, y, "left", 9.8, C_CUR);
+  },
+  indV(ctx, x, y1, y2, lbl="", side="left") {
+    const ya = Math.min(y1,y2), yb = Math.max(y1,y2), ym = (ya+yb)/2, n = 4, r = 5.5, tot = n*2*r;
+    this.wire(ctx, x, ya, x, ym-tot/2); this.wire(ctx, x, ym+tot/2, x, yb);
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.45;
+    for (let i=0; i<n; i++) {
+      ctx.beginPath(); ctx.arc(x, ym-tot/2+r+i*2*r, r, -Math.PI/2, Math.PI/2, false); ctx.stroke();
+    }
+    if (lbl) this.txt(ctx, lbl, x + (side==="left" ? -10 : 12), ym, side==="left" ? "right" : "left", 10);
+  },
+  gndIso(ctx, x, y) {
+    // Isolated secondary return (hollow triangle)
+    this.wire(ctx, x, y, x, y+8, 1.25);
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(x-7, y+8); ctx.lineTo(x+7, y+8); ctx.lineTo(x, y+16); ctx.closePath(); ctx.fill(); ctx.stroke();
+  },
   mosfetV(ctx, x, y, lbl="Q1", isOn=true, side="left") {
     // Vertical N-MOSFET: drain top (y-18), source bottom (y+18), gate left (x-18)
     ctx.fillStyle = isOn ? COMP_ACTIVE : COMP_FILL;
@@ -1182,33 +1225,41 @@ function drawSchematic(id, p, tNorm, ph) {
     const vin = p.Vp * Math.sin(2 * Math.PI * 2 * tNorm);
     const vout = Math.max(0, p.Vp - 1.4) * (0.92 + 0.08 * Math.abs(Math.sin(2 * Math.PI * 2 * tNorm)));
 
-    const x0 = cx - 122, xT = cx - 32, xC = cx + 62, xR = cx + 114, yTop = 62, yMid = 118, yBot = 178;
-    S.vsrc(ctx, x0, yMid, `${p.Vp} Vpk`, "ac");
-    S.wire(ctx, x0, yMid-14, x0, yTop); S.wire(ctx, x0, yTop, xT-26, yTop);
-    S.wire(ctx, x0, yMid+14, x0, yBot); S.wire(ctx, x0, yBot, xT-26, yBot);
-    // Diamond bridge diodes D1-D4
-    ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(xT-26, yMid); ctx.lineTo(xT, yMid-38); ctx.lineTo(xT+26, yMid); ctx.lineTo(xT, yMid+38); ctx.closePath();
-    ctx.stroke();
-    S.txt(ctx, "D₁", xT-19, yMid-24, "right", 9.5, posHalf ? C_CUR : MUTED);
-    S.txt(ctx, "D₂", xT+19, yMid-24, "left", 9.5, !posHalf ? C_CUR : MUTED);
-    S.txt(ctx, "D₃", xT-19, yMid+24, "right", 9.5, !posHalf ? C_NEG : MUTED);
-    S.txt(ctx, "D₄", xT+19, yMid+24, "left", 9.5, posHalf ? C_NEG : MUTED);
-    S.wire(ctx, xT-26, yTop, xT-26, yMid); S.wire(ctx, xT-26, yBot, xT-26, yMid);
-    S.dot(ctx, xT-26, yMid); S.dot(ctx, xT+26, yMid); S.dot(ctx, xT, yMid-38); S.dot(ctx, xT, yMid+38);
-    // Output rail & RC filter
-    S.wire(ctx, xT+26, yMid, xR, yMid-38); S.wire(ctx, xT, yMid-38, xR, yMid-38);
-    S.capV(ctx, xC, yMid-38, yBot, `${p.C} µF`, "left"); S.gnd(ctx, xC, yBot);
-    S.resV(ctx, xR, yMid-38, yBot, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yBot);
-    S.wire(ctx, xT, yMid+38, xC, yMid+38); S.gnd(ctx, xT, yMid+38);
-    S.term(ctx, xR, yMid-38);
+    const x0 = cx - 126, xL = cx - 64, xT = cx - 30, xR = cx + 4, xC = cx + 62, xLoad = cx + 114;
+    const yT = 66, yM = 114, yB = 162, yGnd = 186;
+    // AC source feeds Top (xT, yT) and Bottom (xT, yB) vertices cleanly
+    S.vsrc(ctx, x0, yM, `${p.Vp} Vpk`, "ac");
+    S.wire(ctx, x0, yM - 14, x0, yT); S.wire(ctx, x0, yT, xT, yT); S.dot(ctx, xT, yT);
+    S.wire(ctx, x0, yM + 14, x0, yB); S.wire(ctx, x0, yB, xT, yB); S.dot(ctx, xT, yB);
+    // All 4 real diodes pointing toward DC+ (Right vertex xR, yM) from DC- (Left vertex xL, yM)
+    S.diodeLine(ctx, xT, yT, xR, yM, posHalf, C_CUR);     // D1: top -> right
+    S.diodeLine(ctx, xL, yM, xT, yB, posHalf, C_NEG);     // D4: left -> bottom
+    S.diodeLine(ctx, xT, yB, xR, yM, !posHalf, C_CUR);    // D2: bottom -> right
+    S.diodeLine(ctx, xL, yM, xT, yT, !posHalf, C_NEG);    // D3: left -> top
+    S.dot(ctx, xR, yM); S.dot(ctx, xL, yM);
+    S.txt(ctx, "D₁", xT + 22, yT + 14, "left", 9.2, posHalf ? C_CUR : MUTED);
+    S.txt(ctx, "D₂", xT + 22, yB - 14, "left", 9.2, !posHalf ? C_CUR : MUTED);
+    S.txt(ctx, "D₃", xT - 22, yT + 14, "right", 9.2, !posHalf ? C_NEG : MUTED);
+    S.txt(ctx, "D₄", xT - 22, yB - 14, "right", 9.2, posHalf ? C_NEG : MUTED);
+    // DC+ output rail from Right vertex to filter cap C & load RL
+    S.wire(ctx, xR, yM, xC, yM); S.dot(ctx, xC, yM);
+    S.wire(ctx, xC, yM, xLoad, yM); S.term(ctx, xLoad, yM);
+    S.capV(ctx, xC, yM, yGnd, `${p.C} µF`, "left");
+    S.resV(ctx, xLoad, yM, yGnd, `${p.RL} Ω`, "right");
+    // DC- return from Left vertex down to common ground rail (isolated from AC bottom vertex)
+    S.wire(ctx, xL, yM, xL, yGnd);
+    S.wire(ctx, xL, yGnd, xLoad, yGnd);
+    S.gnd(ctx, xC, yGnd);
 
-    drawCurrentFlow(ctx, [[xT, yMid-38], [xR, yMid-38], [xR, yBot]], ph, 0.75, C_CUR);
-    vBadge(ctx, `DC ≈ ${(p.Vp-1.4).toFixed(1)} V`, xR, yMid - 58, vout, "center");
+    if (posHalf) {
+      drawCurrentFlow(ctx, [[xT, yT], [xR, yM], [xLoad, yM], [xLoad, yGnd], [xL, yGnd], [xL, yM], [xT, yB]], ph, 0.72, C_CUR);
+    } else {
+      drawCurrentFlow(ctx, [[xT, yB], [xR, yM], [xLoad, yM], [xLoad, yGnd], [xL, yGnd], [xL, yM], [xT, yT]], ph, 0.72, C_NEG);
+    }
+    vBadge(ctx, `DC ≈ ${(p.Vp-1.4).toFixed(1)} V`, xLoad, yM - 24, vout, "center");
     workingMsg = posHalf
-      ? `Positive half-cycle (${vin.toFixed(1)} V): diagonal pair D₁ & D₄ conduct, charging filter C = ${p.C} µF to Vp − 2·VD ≈ ${(p.Vp-1.4).toFixed(1)} V.`
-      : `Negative half-cycle (${vin.toFixed(1)} V): diagonal pair D₂ & D₃ conduct, keeping load current in the same direction for full-wave DC.`;
+      ? `Positive half-cycle (${vin.toFixed(1)} V): D₁ & D₄ conduct, driving current from AC+ into DC+ and load, returning via DC− to AC−.`
+      : `Negative half-cycle (${vin.toFixed(1)} V): D₂ & D₃ conduct, keeping load current flowing in the same direction for full-wave DC.`;
   } else if (id === "schmitt") {
     const beta = p.R1 / (p.R1 + p.R2);
     const vth = 10.5 * beta;
@@ -1238,23 +1289,41 @@ function drawSchematic(id, p, tNorm, ph) {
     const vd = (p.vdiff * 1e-3) * Math.sin(2 * Math.PI * 2 * tNorm);
     const vo = Math.max(-10.5, Math.min(10.5, gain * vd));
 
-    const x1 = cx - 54, x3 = cx + 52, xOut = cx + 118, yT = 68, yBot = 148, yM = 108;
-    S.opamp(ctx, x1, yT, "A1"); S.opamp(ctx, x1, yBot, "A2");
+    const x1 = cx - 72, xMid = cx - 10, x3 = cx + 48, xOut = cx + 114;
+    const yT = 62, yBot = 152, yM = 107;
+    S.opamp(ctx, x1, yT, "A1");
+    S.opamp(ctx, x1, yBot, "A2");
     S.opamp(ctx, x3, yM, "A3");
-    S.wire(ctx, x1-46, yT-9, x1-24, yT-9); S.txt(ctx, "V₁", x1-52, yT-9, "right", 10);
-    S.wire(ctx, x1-46, yBot+10, x1-24, yBot+10); S.txt(ctx, "V₂", x1-52, yBot+10, "right", 10);
-    S.resV(ctx, x1-34, yT+10, yBot-9, `RG=${p.Rg}k`, "left");
-    S.wire(ctx, x1-34, yT+10, x1-24, yT+10); S.wire(ctx, x1-34, yBot-9, x1-24, yBot-9);
-    S.wire(ctx, x1+26, yT, x3-24, yM-9);
-    S.wire(ctx, x1+26, yBot, x3-24, yM+10);
+    // Input signals V1 (A1 +) and V2 (A2 +)
+    S.wire(ctx, x1-48, yT-9, x1-24, yT-9); S.txt(ctx, "V₁", x1-52, yT-9, "right", 9.8);
+    S.wire(ctx, x1-48, yBot+10, x1-24, yBot+10); S.txt(ctx, "V₂", x1-52, yBot+10, "right", 9.8);
+    // Gain resistor RG between A1(-) and A2(-)
+    S.wire(ctx, x1-34, yT+10, x1-24, yT+10); S.dot(ctx, x1-34, yT+10);
+    S.wire(ctx, x1-34, yBot-9, x1-24, yBot-9); S.dot(ctx, x1-34, yBot-9);
+    S.resV(ctx, x1-34, yT+10, yBot-9, `RG`, "left");
+    // Feedback resistors R1 from A1 out -> A1(-), and A2 out -> A2(-)
+    S.resV(ctx, x1-34, yT+10, yT+26, "R₁", "left");
+    S.wire(ctx, x1-34, yT+26, x1+32, yT+26); S.wire(ctx, x1+32, yT+26, x1+32, yT); S.dot(ctx, x1+32, yT);
+    S.resV(ctx, x1-34, yBot-25, yBot-9, "R₁", "left");
+    S.wire(ctx, x1-34, yBot-25, x1+32, yBot-25); S.wire(ctx, x1+32, yBot-25, x1+32, yBot); S.dot(ctx, x1+32, yBot);
+    // Difference amplifier stage: two R2 inputs, R3 feedback, R3 to GND
+    S.wire(ctx, x1+26, yT, xMid-14, yT); S.wire(ctx, xMid-14, yT, xMid-14, yM-9);
+    S.resH(ctx, xMid-14, x3-24, yM-9, "R₂"); S.dot(ctx, x3-24, yM-9);
+    S.wire(ctx, x1+26, yBot, xMid-14, yBot); S.wire(ctx, xMid-14, yBot, xMid-14, yM+10);
+    S.resH(ctx, xMid-14, x3-24, yM+10, "R₂"); S.dot(ctx, x3-24, yM+10);
+    // R3 feedback (top) and R3 reference to GND (bottom)
+    S.wire(ctx, x3-24, yM-9, x3-24, 52); S.resH(ctx, x3-24, xOut-14, 52, "R₃");
+    S.wire(ctx, xOut-14, 52, xOut-14, yM); S.dot(ctx, xOut-14, yM);
+    S.resV(ctx, x3-24, yM+10, 178, "R₃", "left"); S.gnd(ctx, x3-24, 178);
+    // Output
     S.wire(ctx, x3+26, yM, xOut, yM); S.term(ctx, xOut, yM);
 
-    drawCurrentFlow(ctx, [[x1+26, yT], [x3-24, yM-9]], ph, vd / 0.1, C_CUR);
-    drawCurrentFlow(ctx, [[x1+26, yBot], [x3-24, yM+10]], ph, -vd / 0.1, C_NEG);
+    drawCurrentFlow(ctx, [[x1+26, yT], [xMid-14, yT], [xMid-14, yM-9], [x3-24, yM-9]], ph, vd / 0.1, C_CUR);
+    drawCurrentFlow(ctx, [[x1+26, yBot], [xMid-14, yBot], [xMid-14, yM+10], [x3-24, yM+10]], ph, -vd / 0.1, C_NEG);
     vBadge(ctx, `Av = ${gain.toFixed(1)}×`, x1 + 4, yM, 1, "center");
-    vBadge(ctx, `${vo.toFixed(2)} V`, xOut, yM - 20, vo, "center");
+    vBadge(ctx, `${vo.toFixed(2)} V`, xOut, yM + 22, vo, "center");
 
-    workingMsg = `High-Z input buffers A₁/A₂ reject common-mode noise while setting differential gain Av = 1 + 2R/RG = ${gain.toFixed(1)}×; A₃ outputs Vout = ${vo.toFixed(2)} V referenced to ground.`;
+    workingMsg = `All 7 precision resistors complete the 3-op-amp INA: buffers A₁/A₂ set differential gain Av = 1 + 2R₁/RG = ${gain.toFixed(1)}×, and difference stage A₃ (R₂, R₃) rejects common-mode noise.`;
   } else if (id === "buckboost") {
     const D = p.D / 100, Vout = -p.Vin * (D / (1 - D));
     const Iload = Math.abs(Vout) / p.RL, Iavg = Iload / (1 - D);
@@ -1263,34 +1332,27 @@ function drawSchematic(id, p, tNorm, ph) {
     const iL = isOn ? (Iavg - dIL/2 + (cyc/D)*dIL) : (Iavg + dIL/2 - ((cyc-D)/(1-D))*dIL);
     const rate = Math.max(0.25, Math.min(1.0, iL / Math.max(Iavg + dIL/2, 0.5)));
 
-    const x0 = cx - 122, xQ = cx - 64, xL = cx - 12, xC = cx + 68, xR = cx + 118, yT = 68, yB = 180;
+    const x0 = cx - 122, xQ = cx - 64, xL = cx - 6, xC = cx + 68, xR = cx + 118, yT = 68, yB = 180;
     S.vsrc(ctx, x0, 124, `${p.Vin} V`, "dc");
     S.wire(ctx, x0, 110, x0, yT); S.wire(ctx, x0, 138, x0, yB); S.gnd(ctx, x0, yB);
     S.wire(ctx, x0, yT, xQ-20, yT); S.mosfetH(ctx, xQ, yT, `Q₁ (${p.D}%)`, isOn);
     S.wire(ctx, xQ+20, yT, xL, yT); S.dot(ctx, xL, yT);
-    // Shunt inductor to GND
-    S.indH(ctx, xL-12, xL+12, 124, "");
-    S.wire(ctx, xL, yT, xL, 124); S.wire(ctx, xL, 124, xL, yB); S.gnd(ctx, xL, yB);
-    S.txt(ctx, `${p.L} µH`, xL-14, 124, "right", 10);
-    // Reverse Schottky diode to negative output
-    S.wire(ctx, xL, yT, xC-24, yT);
-    S.wire(ctx, xC-24, yT, xC, yT);
-    ctx.fillStyle = !isOn ? COMP_ACTIVE : COMP_FILL;
-    ctx.strokeStyle = !isOn ? C_CUR : INK; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(xC-12, yT-8); ctx.lineTo(xC-12, yT+8); ctx.lineTo(xC-28, yT); ctx.closePath(); ctx.fill(); ctx.stroke();
-    S.wire(ctx, xC-28, yT-9, xC-28, yT+9, 1.5, !isOn ? C_CUR : INK);
-    S.txt(ctx, "D₁", xC-20, yT-18, "center", 10);
+    // True vertical shunt inductor L1 to GND
+    S.indV(ctx, xL, yT, yB, `${p.L} µH`, "left"); S.gnd(ctx, xL, yB);
+    // Correct polarity: D1 cathode points LEFT (toward switching node) for negative output!
+    S.diodeLine(ctx, xC, yT, xL, yT, !isOn, C_NEG);
+    S.txt(ctx, "D₁", (xL+xC)/2, yT-15, "center", 10);
     S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
     S.capV(ctx, xC, yT, yB, "100 µF", "left"); S.gnd(ctx, xC, yB);
     S.resV(ctx, xR, yT, yB, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yB);
 
     if (isOn) drawCurrentFlow(ctx, [[x0, 110], [x0, yT], [xL, yT], [xL, yB]], ph, rate, C_CUR);
-    else drawCurrentFlow(ctx, [[xL, yB], [xL, yT], [xR, yT], [xR, yB]], ph, rate, C_NEG);
+    else drawCurrentFlow(ctx, [[xL, yB], [xL, yT], [xR, yT], [xR, yB]], ph, -rate, C_NEG);
     vBadge(ctx, `${Vout.toFixed(1)} V`, xR, yT - 20, Vout, "center");
 
     workingMsg = isOn
-      ? `Switch ON (Q₁ closed): +${p.Vin} V ramps current through shunt inductor L₁ to GND (${iL.toFixed(2)} A); D₁ is reverse-biased.`
-      : `Switch OFF (Q₁ open): L₁ reverses polarity, pulling current through D₁ to generate inverted output Vout = ${Vout.toFixed(1)} V.`;
+      ? `Switch ON (Q₁ closed): +${p.Vin} V ramps current downward through L₁ (${iL.toFixed(2)} A); D₁ is reverse-biased.`
+      : `Switch OFF (Q₁ open): L₁ reverses polarity, pulling current through LEFT-pointing D₁ to produce negative Vout = ${Vout.toFixed(1)} V.`;
   } else if (id === "linreg") {
     const Iload = p.Vref / p.RL;
     const vDrop = Math.max(0, p.Vin - p.Vref);
@@ -1359,24 +1421,29 @@ function drawSchematic(id, p, tNorm, ph) {
     const i1 = p.Itail * f1, i2 = p.Itail * (1 - f1);
     const vo1 = 9 - i1 * p.Rc, vo2 = 9 - i2 * p.Rc;
 
-    const x1 = cx - 54, x2 = cx + 54, yTop = 22, yQ = 104, yTail = 148, yB = 190;
-    S.wire(ctx, x1-18, yTop, x2+18, yTop, 1.5); S.txt(ctx, "+9 V", cx, yTop-11, "center", 10, C_POS);
-    S.resV(ctx, x1+9, yTop, yQ-22, `Rc`, "left");
-    S.resV(ctx, x2+9, yTop, yQ-22, `Rc`, "right");
+    const x1 = cx - 56, x2 = cx + 56, yTop = 22, yQ = 96, yTail = 134, ySrc = 162, yB = 190;
+    S.wire(ctx, x1-18, yTop, x2+24, yTop, 1.5); S.txt(ctx, "+9 V", cx + 4, yTop-11, "center", 10, C_POS);
+    S.resV(ctx, x1+9, yTop, yQ-22, "Rc", "left"); S.dot(ctx, x1+9, yQ-22);
+    S.resV(ctx, x2+9, yTop, yQ-22, "Rc", "right"); S.dot(ctx, x2+9, yQ-22);
     S.bjt(ctx, x1, yQ, "Q₁", false, f1 > 0.3);
     S.bjt(ctx, x2, yQ, "Q₂", false, f1 < 0.7);
     S.wire(ctx, x1-20, yQ, x1-40, yQ); S.txt(ctx, "vin+", x1-44, yQ, "right", 9.8);
     S.wire(ctx, x2-20, yQ, x2-40, yQ); S.txt(ctx, "vin−", x2-44, yQ, "right", 9.8);
     S.wire(ctx, x1+9, yQ+22, x1+9, yTail); S.wire(ctx, x2+9, yQ+22, x2+9, yTail);
     S.wire(ctx, x1+9, yTail, x2+9, yTail); S.dot(ctx, cx+9, yTail);
-    S.wire(ctx, cx+9, yTail, cx+9, yB); S.gnd(ctx, cx+9, yB);
-    S.txt(ctx, `ITAIL = ${p.Itail} mA`, cx+9, yTail + 18, "center", 9.8, C_CUR);
+    // Real tail current source symbol to GND
+    S.wire(ctx, cx+9, yTail, cx+9, ySrc-12);
+    S.isrcV(ctx, cx+9, ySrc, `ITAIL = ${p.Itail} mA`, true);
+    S.wire(ctx, cx+9, ySrc+12, cx+9, yB); S.gnd(ctx, cx+9, yB);
+    // Output terminals
+    S.wire(ctx, x1+9, yQ-22, x1-16, yQ-22); S.term(ctx, x1-16, yQ-22);
+    S.wire(ctx, x2+9, yQ-22, x2+36, yQ-22); S.term(ctx, x2+36, yQ-22);
 
     drawCurrentFlow(ctx, [[x1+9, yTop], [x1+9, yTail]], ph, f1, C_CUR);
     drawCurrentFlow(ctx, [[x2+9, yTop], [x2+9, yTail]], ph, 1 - f1, C_NEG);
-    vBadge(ctx, `${(vo1-vo2).toFixed(2)} V`, cx+9, yQ - 44, vo1 - vo2, "center");
+    vBadge(ctx, `vd = ${(vo1-vo2).toFixed(2)} V`, cx+9, yQ - 42, vo1 - vo2, "center");
 
-    workingMsg = `Tail current (${p.Itail} mA) steers smoothly between Q₁ (${i1.toFixed(2)} mA) and Q₂ (${i2.toFixed(2)} mA) according to tanh(vid / 2VT), producing differential output ${(vo1-vo2).toFixed(2)} V.`;
+    workingMsg = `Tail current source (${p.Itail} mA) steers smoothly between Q₁ (${i1.toFixed(2)} mA) and Q₂ (${i2.toFixed(2)} mA) via tanh(vid / 2VT), giving differential output ${(vo1-vo2).toFixed(2)} V.`;
   } else if (id === "zener") {
     const Iin = ((p.Vin - p.Vz) / p.Rs) * 1e3;
     const Iload = (p.Vz / p.RL) * 1e3;
@@ -1408,24 +1475,28 @@ function drawSchematic(id, p, tNorm, ph) {
     const vo = isH ? 10.5 : -10.5;
     const vc = isH ? (-vth + 2 * vth * (cyc * 2)) : (vth - 2 * vth * ((cyc - 0.5) * 2));
 
-    const xC = cx - 80, xOp = cx + 8, xOut = cx + 106, yM = 108, yFb = 48, yB = 186;
+    const xC = cx - 80, xOp = cx + 8, xOut = cx + 106, xDiv = cx - 32;
+    const yM = 104, yFb = 44, yDiv = 148, yB = 188;
     S.opamp(ctx, xOp, yM, "U1");
     S.wire(ctx, xOp+26, yM, xOut, yM); S.dot(ctx, xOut-14, yM); S.term(ctx, xOut, yM);
+    // Negative feedback RC timing path (U1 out -> R -> C -> GND, tapped to U1 -)
     S.wire(ctx, xOut-14, yM, xOut-14, yFb);
     S.resH(ctx, xC, xOut-14, yFb, `R = ${p.R} kΩ`);
     S.wire(ctx, xC, yFb, xC, yM-9); S.dot(ctx, xC, yM-9); S.wire(ctx, xC, yM-9, xOp-24, yM-9);
     S.capV(ctx, xC, yM-9, yB, `C = ${p.C} nF`, "left"); S.gnd(ctx, xC, yB);
-    // Positive feedback divider β
-    S.wire(ctx, xOut-14, yM, xOut-14, yB-28);
-    S.wire(ctx, xOut-14, yB-28, xOp-30, yB-28);
-    S.wire(ctx, xOp-30, yB-28, xOp-30, yM+10); S.wire(ctx, xOp-30, yM+10, xOp-24, yM+10);
-    S.txt(ctx, `β = ${p.beta}`, xOp + 26, yB - 40, "center", 9.8, MUTED);
+    // Positive feedback voltage divider: U1 out -> R2 -> node -> U1(+), node -> R1 -> GND
+    S.wire(ctx, xOut-14, yM, xOut-14, yDiv);
+    S.resH(ctx, xDiv, xOut-14, yDiv, "R₂");
+    S.dot(ctx, xDiv, yDiv);
+    S.wire(ctx, xDiv, yDiv, xDiv, yM+10); S.wire(ctx, xDiv, yM+10, xOp-24, yM+10);
+    S.resV(ctx, xDiv, yDiv, yB, "R₁", "left"); S.gnd(ctx, xDiv, yB);
+    S.txt(ctx, `β = ${p.beta}`, xOp + 26, yDiv + 18, "center", 9.6, MUTED);
 
     drawCurrentFlow(ctx, [[xOut-14, yM], [xOut-14, yFb], [xC, yFb], [xC, yB]], ph, isH ? 0.85 : -0.85, isH ? C_CUR : C_NEG);
-    vBadge(ctx, `vC = ${vc.toFixed(1)} V`, xC, yM + 38, vc, "center");
+    vBadge(ctx, `vC = ${vc.toFixed(1)} V`, xC, yM + 36, vc, "center");
     vBadge(ctx, `${vo > 0 ? "+" : ""}${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
 
-    workingMsg = `C charges/discharges through R toward ${vo > 0 ? "+10.5" : "−10.5"} V; each time vC crosses ±${vth.toFixed(2)} V (±β·Vsat), the comparator snaps polarity for continuous square/triangle oscillation.`;
+    workingMsg = `R₁–R₂ positive-feedback divider sets β = R₁/(R₁+R₂) = ${p.beta} (±Vth = ±${vth.toFixed(2)} V); C charges/discharges through R, snapping U₁ cleanly between ±10.5 V.`;
   } else if (id === "hartley") {
     const Leq = (p.L1 + p.L2) * 1e-6, C = p.C * 1e-12;
     const f0MHz = 1 / (2 * Math.PI * Math.sqrt(Leq * C)) / 1e6;
@@ -1436,9 +1507,11 @@ function drawSchematic(id, p, tNorm, ph) {
     S.resV(ctx, xQ+9, yTop, yQ-22, "Rc", "right");
     S.wire(ctx, xQ-12, yTop, xQ+30, yTop, 1.5); S.txt(ctx, "+9 V", xQ+35, yTop, "left", 10, C_POS);
     S.dot(ctx, xQ+9, yQ-22);
-    S.wire(ctx, xQ+9, yQ+22, xQ+9, yQ+28); S.gnd(ctx, xQ+9, yQ+28);
-    // Tapped L1-L2 inductor tank + parallel C
-    S.wire(ctx, xQ-20, yQ, cx-100, yQ); S.wire(ctx, cx-100, yQ, cx-100, yTank);
+    // Emitter grounded cleanly clear of tank
+    S.wire(ctx, xQ+9, yQ+22, xQ+9, yQ+32); S.gnd(ctx, xQ+9, yQ+32);
+    // DC blocking cap on base & collector coupling to tapped L1-L2 tank
+    S.capH(ctx, cx-88, xQ-20, yQ, "Cb");
+    S.wire(ctx, cx-100, yQ, cx-88, yQ); S.wire(ctx, cx-100, yQ, cx-100, yTank);
     S.wire(ctx, xQ+9, yQ-22, cx+100, yQ-22); S.wire(ctx, cx+100, yQ-22, cx+100, yTank);
     S.indH(ctx, cx-100, cx, yTank, `L₂=${p.L2}µH`); S.dot(ctx, cx, yTank);
     S.indH(ctx, cx, cx+100, yTank, `L₁=${p.L1}µH`);
@@ -1448,9 +1521,9 @@ function drawSchematic(id, p, tNorm, ph) {
 
     drawCurrentFlow(ctx, [[cx-100, yTank], [cx+100, yTank]], ph, tankI, C_CUR);
     drawCurrentFlow(ctx, [[cx-100, yTank], [cx-100, yQ], [xQ-20, yQ]], ph, tankI*0.65, C_POS);
-    vBadge(ctx, `f₀ = ${f0MHz.toFixed(2)} MHz`, cx, yTank - 30, 1, "center");
+    vBadge(ctx, `f₀ = ${f0MHz.toFixed(2)} MHz`, cx + 52, yQ + 14, 1, "left");
 
-    workingMsg = `Tapped inductors L₁ + L₂ = ${(p.L1+p.L2).toFixed(1)} µH resonate with C = ${p.C} pF at f₀ = ${f0MHz.toFixed(2)} MHz, providing 180° tank inversion for Barkhausen oscillation.`;
+    workingMsg = `Tapped inductors L₁ + L₂ = ${(p.L1+p.L2).toFixed(1)} µH resonate with C = ${p.C} pF at f₀ = ${f0MHz.toFixed(2)} MHz; Cb prevents the tank tap from DC-shorting the base.`;
   } else if (id === "rchp") {
     const tau = p.R * 1e3 * p.C * 1e-9;
     const t = tNorm * 6 * tau;
@@ -1491,8 +1564,8 @@ function drawSchematic(id, p, tNorm, ph) {
 
     drawCurrentFlow(ctx, [[x1-9, yTop], [x1-9, yB]], ph, Math.min(1, Iref / 3), C_CUR);
     drawCurrentFlow(ctx, [[x2+9, yTop], [x2+9, yB]], ph, Math.min(1, Iout / 3), C_NEG);
-    vBadge(ctx, `IREF = ${Iref.toFixed(2)} mA`, x1 - 14, 68, Iref, "right");
-    vBadge(ctx, `Iout = ${Iout.toFixed(2)} mA`, x2 + 14, 68, Iout, "left");
+    vBadge(ctx, `IREF = ${Iref.toFixed(2)} mA`, x1 - 24, 44, Iref, "right");
+    vBadge(ctx, `Iout = ${Iout.toFixed(2)} mA`, x2 + 24, 44, Iout, "left");
 
     workingMsg = `Diode-connected Q₁ sets VBE from IREF = ${Iref.toFixed(2)} mA; matched Q₂ shares the same VBE, mirroring ${Iout.toFixed(2)} mA into RL (Vout = ${Vout.toFixed(2)} V).`;
   } else if (id === "cascode") {
@@ -1513,7 +1586,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xQ+9, yQ2-22, xQ+74, yQ2-22); S.term(ctx, xQ+74, yQ2-22);
 
     drawCurrentFlow(ctx, [[xQ+9, yTop], [xQ+9, yB]], ph, 0.55 + 0.35 * Math.sin(2*Math.PI*2*tNorm), C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+74, yQ2-40, vo, "center");
+    vBadge(ctx, `${vo.toFixed(1)} V`, xQ+78, yQ2-4, vo, "left");
 
     workingMsg = `Cascode stacks common-base Q₂ atop common-emitter Q₁, suppressing Miller capacitance for wide bandwidth while maintaining gain Av ≈ −gm·Rc = ${Av.toFixed(1)}×.`;
   } else if (id === "integrator") {
@@ -1545,25 +1618,23 @@ function drawSchematic(id, p, tNorm, ph) {
     const x0 = cx - 122, xT = cx - 16, xC = cx + 72, xR = cx + 118, yT = 66, yB = 180;
     S.vsrc(ctx, x0, 123, `${p.Vin} V`, "dc");
     S.wire(ctx, x0, 109, x0, yT); S.wire(ctx, x0, 137, x0, yB); S.gnd(ctx, x0, yB);
-    // Coupled transformer symbol (primary + core bars + secondary)
+    // Coupled transformer with OPPOSING flyback polarity dots (primary top, secondary bottom)
     S.wire(ctx, x0, yT, xT-16, yT);
     for (let i=0; i<3; i++) { ctx.strokeStyle = INK; ctx.lineWidth = 1.45; ctx.beginPath(); ctx.arc(xT-16, 86+i*14, 7, -Math.PI/2, Math.PI/2); ctx.stroke(); }
+    S.dot(ctx, xT-24, 78, C_POS);
     S.wire(ctx, xT-2, 76, xT-2, 126, 1.3, MUTED); S.wire(ctx, xT+2, 76, xT+2, 126, 1.3, MUTED);
     for (let i=0; i<3; i++) { ctx.strokeStyle = INK; ctx.lineWidth = 1.45; ctx.beginPath(); ctx.arc(xT+16, 86+i*14, 7, Math.PI/2, -Math.PI/2); ctx.stroke(); }
+    S.dot(ctx, xT+24, 122, C_POS);
     S.wire(ctx, xT-16, 121, xT-16, 136);
     S.mosfetV(ctx, xT-22, 154, "Q₁", isOn, "left");
     S.wire(ctx, xT-16, 172, xT-16, yB); S.gnd(ctx, xT-16, yB);
-    // Secondary diode, cap, load
-    S.wire(ctx, xT+16, yT, xC-24, yT);
-    ctx.fillStyle = !isOn ? COMP_ACTIVE : COMP_FILL;
-    ctx.strokeStyle = !isOn ? C_CUR : INK; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(xC-24, yT-8); ctx.lineTo(xC-24, yT+8); ctx.lineTo(xC-8, yT); ctx.closePath(); ctx.fill(); ctx.stroke();
-    S.wire(ctx, xC-8, yT-9, xC-8, yT+9, 1.5, !isOn ? C_CUR : INK);
-    S.txt(ctx, "D₁", xC-16, yT-18, "center", 10);
-    S.wire(ctx, xC-8, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
-    S.capV(ctx, xC, yT, yB, "100 µF", "left"); S.gnd(ctx, xC, yB);
-    S.resV(ctx, xR, yT, yB, "10 Ω", "right"); S.gnd(ctx, xR, yB);
-    S.wire(ctx, xT+16, 121, xT+16, yB); S.gnd(ctx, xT+16, yB);
+    // Secondary diode, cap, load with isolated return symbol
+    S.diodeLine(ctx, xT+16, yT, xC, yT, !isOn, C_NEG);
+    S.txt(ctx, "D₁", (xT+16+xC)/2, yT-15, "center", 10);
+    S.wire(ctx, xC, yT, xR, yT); S.dot(ctx, xC, yT); S.term(ctx, xR, yT);
+    S.capV(ctx, xC, yT, yB, "100 µF", "left"); S.gndIso(ctx, xC, yB);
+    S.resV(ctx, xR, yT, yB, "10 Ω", "right"); S.gndIso(ctx, xR, yB);
+    S.wire(ctx, xT+16, 121, xT+16, yB); S.gndIso(ctx, xT+16, yB);
 
     if (isOn) drawCurrentFlow(ctx, [[x0, yT], [xT-16, yT], [xT-16, yB]], ph, 0.85, C_CUR);
     else drawCurrentFlow(ctx, [[xT+16, yT], [xR, yT], [xR, yB]], ph, 0.85, C_NEG);
@@ -1571,32 +1642,40 @@ function drawSchematic(id, p, tNorm, ph) {
     S.txt(ctx, `${p.n}:1`, xT, 140, "center", 9.6, MUTED);
 
     workingMsg = isOn
-      ? `Primary ON (Q₁ closed, D₁ off): magnetic energy stores in coupled inductor core (turns ${p.n}:1) from ${p.Vin} V input.`
-      : `Primary OFF (Q₁ open, D₁ forward): core reverses polarity and transfers isolated energy to secondary at Vout ≈ ${Vout.toFixed(1)} V.`;
+      ? `Primary ON (Q₁ closed, D₁ off): magnetic energy stores in coupled core (${p.n}:1, opposing dots) from ${p.Vin} V input.`
+      : `Primary OFF (Q₁ open, D₁ forward): isolated secondary releases stored energy to Vout ≈ ${Vout.toFixed(1)} V (separate isolated return).`;
   } else if (id === "phaseshift") {
     const f0 = 1 / (2 * Math.PI * Math.sqrt(6) * p.R * 1e3 * p.C * 1e-9);
     const vo = 5 * Math.sin(2 * Math.PI * 2 * tNorm);
 
-    const x1 = cx - 96, x2 = cx - 44, x3 = cx + 8, xOp = cx + 56, xOut = cx + 114, yM = 104, yB = 180;
+    const x1 = cx - 108, x2 = cx - 64, x3 = cx - 20, xIn = cx + 22, xOp = cx + 60, xOut = cx + 118;
+    const yM = 108, yFb = 48, yB = 182;
     S.opamp(ctx, xOp, yM, "U1");
-    S.wire(ctx, xOp+26, yM, xOut, yM); S.term(ctx, xOut, yM); S.dot(ctx, xOut-12, yM);
-    S.wire(ctx, xOut-12, yM, xOut-12, yB);
-    // 3-stage RC ladder feedback (-180° at f0)
+    S.wire(ctx, xOp+26, yM, xOut, yM); S.dot(ctx, xOut-12, yM); S.term(ctx, xOut, yM);
+    // Real inverting feedback resistor Rf (U1 out -> U1 -)
+    S.wire(ctx, xOut-12, yM, xOut-12, yFb);
+    S.resH(ctx, xOp-24, xOut-12, yFb, "Rf");
+    S.wire(ctx, xOp-24, yFb, xOp-24, yM-9); S.dot(ctx, xOp-24, yM-9);
+    // 3-stage RC ladder (-180° at f0) + Rin into U1 (-)
     S.capH(ctx, x1, x2, yM-9, "C"); S.dot(ctx, x2, yM-9);
     S.capH(ctx, x2, x3, yM-9, "C"); S.dot(ctx, x3, yM-9);
-    S.capH(ctx, x3, xOp-24, yM-9, "C");
+    S.capH(ctx, x3, xIn, yM-9, "C");
+    S.resH(ctx, xIn, xOp-24, yM-9, "Rin");
     S.resV(ctx, x1, yM-9, yB, "R", "left"); S.gnd(ctx, x1, yB);
     S.resV(ctx, x2, yM-9, yB, "R", "left"); S.gnd(ctx, x2, yB);
     S.resV(ctx, x3, yM-9, yB, "R", "left"); S.gnd(ctx, x3, yB);
-    S.wire(ctx, xOp-24, yM+10, xOp-36, yM+10); S.wire(ctx, xOp-36, yM+10, xOp-36, yB-20); S.gnd(ctx, xOp-36, yB-20);
-    S.wire(ctx, xOut-12, yB-8, x1, yB-8); S.wire(ctx, x1, yB-8, x1, yM-9);
+    // Ground U1 (+)
+    S.wire(ctx, xOp-24, yM+10, xOp-36, yM+10); S.wire(ctx, xOp-36, yM+10, xOp-36, 152); S.gnd(ctx, xOp-36, 152);
+    // Feedback return wire from U1 out back to ladder input (x1)
+    S.wire(ctx, xOut-12, yM, xOut-12, yB+2);
+    S.wire(ctx, xOut-12, yB+2, x1, yB+2); S.wire(ctx, x1, yB+2, x1, yM-9);
 
-    drawCurrentFlow(ctx, [[x1, yM-9], [xOp-24, yM-9]], ph, vo / 5, C_CUR);
-    vBadge(ctx, `${vo.toFixed(1)} V`, xOut, yM - 20, vo, "center");
+    drawCurrentFlow(ctx, [[x1, yM-9], [xOp-24, yM-9], [xOp-24, yFb], [xOut-12, yFb]], ph, vo / 5, C_CUR);
+    vBadge(ctx, `${vo.toFixed(1)} V`, xOut, yM - 22, vo, "center");
 
     workingMsg = p.Av >= 29
-      ? `3-stage RC ladder provides −180° shift at f₀ = ${(f0/1e3).toFixed(2)} kHz (attenuation 1/29); gain |Av| = ${p.Av} ≥ 29 sustains clean sine oscillation.`
-      : `Gain |Av| = ${p.Av} < 29 is below Barkhausen threshold for the 3-stage RC ladder, so oscillations decay toward 0 V.`;
+      ? `3-stage RC ladder gives −180° shift at f₀ = ${(f0/1e3).toFixed(2)} kHz; inverting gain −Rf/Rin (|Av| = ${p.Av} ≥ 29) supplies the other −180° for sustained sine oscillation.`
+      : `Inverting gain |Av| = ${p.Av} < 29 is below Barkhausen threshold for the 3-stage RC ladder, so oscillation decays toward 0 V.`;
   }
 
   document.getElementById("workingText").textContent = workingMsg;
