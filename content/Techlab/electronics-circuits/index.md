@@ -21,7 +21,7 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -35,7 +35,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -138,7 +138,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rchp&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rchp&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -152,7 +152,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -166,7 +166,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -182,7 +182,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -287,7 +287,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -301,7 +301,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=integrator&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=integrator&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -315,7 +315,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -355,7 +355,7 @@ X1 n2 out out opamp
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -472,7 +472,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=curmirror&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=curmirror&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -486,7 +486,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=cascode&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=cascode&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -500,7 +500,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -514,7 +514,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -528,7 +528,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -542,7 +542,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -583,7 +583,7 @@ E1 out 0 vp vn 1e5
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -691,7 +691,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -715,7 +715,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -729,7 +729,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=flyback&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=flyback&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -743,7 +743,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -757,7 +757,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -773,7 +773,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -883,7 +883,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -989,7 +989,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1014,7 +1014,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1030,7 +1030,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1134,7 +1134,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1245,7 +1245,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1259,7 +1259,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=phaseshift&embed=1&v=17" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=phaseshift&embed=1&v=18" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory

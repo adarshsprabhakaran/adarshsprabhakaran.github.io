@@ -994,7 +994,7 @@ function drawSchematic(id, p, tNorm, ph) {
     const iL = isOn ? (Iavg - dIL/2 + (cyc/D)*dIL) : (Iavg + dIL/2 - ((cyc-D)/(1-D))*dIL);
     const rate = Math.max(0.25, Math.min(1.0, iL / Math.max(Iavg + dIL/2, 0.5)));
 
-    const x0 = cx - 122, xQ = cx - 60, xD = cx - 14, xC = cx + 72, xR = cx + 120, yT = 66, yB = 168;
+    const x0 = cx - 154, xQ = cx - 80, xD = cx - 16, xC = cx + 88, xR = cx + 148, yT = 66, yB = 168;
     S.vsrc(ctx, x0, 117, `${p.Vin} V`, "dc");
     S.wire(ctx, x0, 103, x0, yT); S.wire(ctx, x0, 131, x0, yB); S.gnd(ctx, x0, yB);
     S.wire(ctx, x0, yT, xQ-20, yT); S.mosfetH(ctx, xQ, yT, `Q₁ (${p.D}%)`, isOn);
@@ -1085,7 +1085,7 @@ function drawSchematic(id, p, tNorm, ph) {
     const xC = cx - 140, xGate = cx - 84, xHB = cx - 32, xSw = xHB + 6;
     const xCap = cx + 88, xR = cx + 148, yM = 104, yTop = 28, yBot = 180, yB = 166;
     // PWM Comparator stage
-    S.opamp(ctx, xC, yM, "CMP");
+    S.opamp(ctx, xC, yM, "C");
     S.wire(ctx, xC-38, yM-9, xC-24, yM-9); S.txt(ctx, "Audio", xC-42, yM-9, "right", 9.8);
     S.wire(ctx, xC-38, yM+10, xC-24, yM+10); S.txt(ctx, "Tri", xC-42, yM+10, "right", 9.8, MUTED);
     // Gate drive split: non-inverted to Q1 (high-side), inverted bubble to Q2 (low-side)
@@ -1095,7 +1095,7 @@ function drawSchematic(id, p, tNorm, ph) {
     // Inverter bubble for complementary low-side gate drive
     ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.arc(xHB-20, 144, 3.6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    clkPill(ctx, xGate - 10, yM - 42, swHigh ? "PWM: 1" : "PWM: 0", swHigh, "center");
+    clkPill(ctx, xGate - 10, yM - 30, swHigh ? "PWM: 1" : "PWM: 0", swHigh, "right");
     // Full Complementary MOSFET Half-Bridge (Q1 high-side, Q2 low-side)
     S.wire(ctx, xSw-14, yTop, xSw+16, yTop, 1.6); S.txt(ctx, "+12 V", xSw, yTop-11, "center", 10, C_POS);
     S.wire(ctx, xSw, yTop, xSw, 46);
@@ -1211,7 +1211,9 @@ function drawSchematic(id, p, tNorm, ph) {
     S.wire(ctx, xOut-14, yMid, xOut-14, yTop);
     S.resH(ctx, xN, xOut-14, yTop, `Rf`);
     S.wire(ctx, xN, yTop, xN, yMid-9); S.wire(ctx, xN, yMid-9, xOp-24, yMid-9); S.dot(ctx, xN, yMid-9);
-    S.resV(ctx, xN, yMid-9, yB-56, "Rg", "left"); S.gnd(ctx, xN, yB-56);
+    S.wire(ctx, xN, yMid-9, xN, yMid+6);
+    ctx.strokeStyle = WIRE; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(xN, yMid+10, 4, -Math.PI/2, Math.PI/2); ctx.stroke();
+    S.resV(ctx, xN, yMid+14, yB-40, "Rg", "left"); S.gnd(ctx, xN, yB-40);
     // Positive feedback Wien RC bridge (series R-C and parallel R-C)
     S.wire(ctx, xOut-14, yMid, xOut-14, yB-38);
     S.capH(ctx, xP, xN - 12, yB-38, `C`);
@@ -1354,7 +1356,7 @@ function drawSchematic(id, p, tNorm, ph) {
     S.txt(ctx, "D₁", xT + 28, yT + 14, "left", 9.2, posHalf ? C_CUR : MUTED);
     S.txt(ctx, "D₂", xT + 18, yB - 10, "left", 9.2, !posHalf ? C_CUR : MUTED);
     S.txt(ctx, "D₃", xT - 28, yT + 14, "right", 9.2, !posHalf ? C_NEG : MUTED);
-    S.txt(ctx, "D₄", xT - 28, yB - 14, "right", 9.2, posHalf ? C_NEG : MUTED);
+    S.txt(ctx, "D₄", xL - 8, yB - 14, "right", 9.2, posHalf ? C_NEG : MUTED);
     // DC+ output rail from Right vertex to filter cap C & load RL
     S.wire(ctx, xR, yM, xC, yM); S.dot(ctx, xC, yM);
     S.wire(ctx, xC, yM, xLoad, yM); S.term(ctx, xLoad, yM);
@@ -1689,8 +1691,8 @@ function drawSchematic(id, p, tNorm, ph) {
 
     drawCurrentFlow(ctx, [[x1+9, yTop], [x1+9, yB]], ph, Math.min(1, Iref / 3), C_CUR);
     drawCurrentFlow(ctx, [[x2+9, yTop], [x2+9, yB]], ph, Math.min(1, Iout / 3), C_NEG);
-    vBadge(ctx, `IREF = ${Iref.toFixed(2)} mA`, x1 - 20, 54, Iref, "right");
-    vBadge(ctx, `Iout = ${Iout.toFixed(2)} mA`, x2 + 28, 54, Iout, "left");
+    vBadge(ctx, `IREF = ${Iref.toFixed(2)} mA`, x1 - 20, 44, Iref, "right");
+    vBadge(ctx, `Iout = ${Iout.toFixed(2)} mA`, x2 + 28, 44, Iout, "left");
 
     workingMsg = `Diode-connected Q₁ sets VBE from IREF = ${Iref.toFixed(2)} mA; matched Q₂ shares the same VBE, mirroring ${Iout.toFixed(2)} mA into RL (Vout = ${Vout.toFixed(2)} V).`;
   } else if (id === "cascode") {
