@@ -467,6 +467,36 @@ const CIRCUITS = [
     { key: "C1", label: "Shunt C₁ (pF)", min: 50, max: 400, step: 10, val: 220 },
     { key: "L", label: "Series L (nH)", min: 100, max: 800, step: 20, val: 470 },
     { key: "C2", label: "Shunt C₂ (pF)", min: 50, max: 400, step: 10, val: 150 }
+  ]},
+  { id: "r2rdac", name: "3-Bit R-2R Ladder DAC", controls: [
+    { key: "code", label: "Digital Code (0–7)", min: 0, max: 7, step: 1, val: 5 },
+    { key: "Vref", label: "Reference Vref (V)", min: 2.5, max: 10, step: 0.5, val: 5 },
+    { key: "R", label: "Base R (kΩ)", min: 1, max: 20, step: 1, val: 10 }
+  ]},
+  { id: "mosfet_cs", name: "Common-Source MOSFET Amp", controls: [
+    { key: "Vgs", label: "Bias VGS (V)", min: 1.0, max: 4.5, step: 0.1, val: 2.5 },
+    { key: "RD", label: "Drain RD (kΩ)", min: 0.5, max: 5, step: 0.5, val: 2 },
+    { key: "Vdd", label: "Supply VDD (V)", min: 5, max: 15, step: 1, val: 10 }
+  ]},
+  { id: "cmos_inv", name: "CMOS Inverter (NMOS+PMOS)", controls: [
+    { key: "Vin", label: "Input Vin (V)", min: 0, max: 5, step: 0.1, val: 2.5 },
+    { key: "Vdd", label: "Supply VDD (V)", min: 3.3, max: 5, step: 0.1, val: 5 },
+    { key: "kp", label: "Beta Ratio βp/βn", min: 0.4, max: 2.5, step: 0.1, val: 1.0 }
+  ]},
+  { id: "sallenkey_hp", name: "Sallen-Key High-Pass Filter", controls: [
+    { key: "R", label: "R (kΩ)", min: 1, max: 50, step: 1, val: 10 },
+    { key: "C", label: "C (nF)", min: 1, max: 47, step: 1, val: 10 },
+    { key: "K", label: "Gain K", min: 1.0, max: 2.5, step: 0.05, val: 1.59 }
+  ]},
+  { id: "voltage_doubler", name: "Half-Wave Voltage Doubler", controls: [
+    { key: "Vp", label: "AC Peak Vp (V)", min: 5, max: 18, step: 1, val: 10 },
+    { key: "C", label: "Cap C (µF)", min: 10, max: 220, step: 10, val: 100 },
+    { key: "RL", label: "Load RL (Ω)", min: 200, max: 2000, step: 100, val: 1000 }
+  ]},
+  { id: "lc_tmatch", name: "RF T-Network Match", controls: [
+    { key: "L1", label: "Series L₁ (nH)", min: 50, max: 500, step: 10, val: 220 },
+    { key: "C", label: "Shunt C (pF)", min: 20, max: 300, step: 10, val: 120 },
+    { key: "L2", label: "Series L₂ (nH)", min: 50, max: 500, step: 10, val: 180 }
   ]}
 ];
 
@@ -2171,6 +2201,126 @@ function drawSchematic(id, p, tNorm, ph) {
     S.txt(ctx, "Harmonic Rejection", cx, yB - 18, "center", 9.4, MUTED);
 
     workingMsg = `Shunt C₁ (${p.C1} pF) – series L (${p.L} nH) – shunt C₂ (${p.C2} pF) forms a low-pass RF Pi-network transforming load impedance and suppressing harmonics.`;
+  } else if (id === "r2rdac") {
+    const code = Math.round(p.code);
+    const b2 = (code >> 2) & 1, b1 = (code >> 1) & 1, b0 = code & 1;
+    const vout = (code / 8) * p.Vref;
+    const x0 = cx - 122, x1 = cx - 52, x2 = cx + 18, xOut = cx + 124;
+    const yT = 82, yB = 166;
+    S.resV(ctx, x0 - 30, yT, yB, "2R", "left"); S.gnd(ctx, x0 - 30, yB);
+    S.wire(ctx, x0 - 30, yT, x0, yT);
+    S.resH(ctx, x0, x1, yT, "R"); S.dot(ctx, x0, yT); S.dot(ctx, x1, yT);
+    S.resH(ctx, x1, x2, yT, "R"); S.dot(ctx, x2, yT);
+    S.resV(ctx, x0, yT, yB - 14, "2R", "left");
+    S.resV(ctx, x1, yT, yB - 14, "2R", "left");
+    S.resV(ctx, x2, yT, yB - 14, "2R", "left");
+    S.wire(ctx, x2, yT, xOut, yT); S.term(ctx, xOut, yT);
+    clkPill(ctx, x0, yB + 8, `B₀:${b0}`, !!b0, "center");
+    clkPill(ctx, x1, yB + 8, `B₁:${b1}`, !!b1, "center");
+    clkPill(ctx, x2, yB + 8, `B₂:${b2}`, !!b2, "center");
+    if (code > 0) drawCurrentFlow(ctx, [[x0, yT], [xOut, yT]], ph, code / 7, C_CUR);
+    vBadge(ctx, `${vout.toFixed(2)} V`, xOut, yT - 22, vout, "center");
+    S.txt(ctx, `Code = ${b2}${b1}${b0}₂ (${code})`, cx - 14, 42, "center", 10, C_POS);
+    workingMsg = `Binary code ${b2}${b1}${b0}₂ (${code}/8) weights each 2R branch into the R-2R ladder: Vout = (${code}/8)·${p.Vref} V = ${vout.toFixed(2)} V.`;
+  } else if (id === "mosfet_cs") {
+    const Vth = 1.2, k = 1.2; // mA/V^2
+    const vov = Math.max(0, p.Vgs - Vth);
+    const idmA = Math.min(p.Vdd / p.RD, 0.5 * k * vov * vov);
+    const vds = Math.max(0.2, p.Vdd - idmA * p.RD);
+    const xQ = cx, yTop = 28, yQ = 112, yB = 186;
+    S.wire(ctx, xQ - 28, yTop, xQ + 38, yTop, 1.5); S.txt(ctx, `VDD = +${p.Vdd} V`, xQ + 44, yTop, "left", 10, C_POS);
+    S.resV(ctx, xQ + 6, yTop, yQ - 18, `RD = ${p.RD} kΩ`, "right"); S.dot(ctx, xQ + 6, yQ - 18);
+    S.mosfetV(ctx, xQ, yQ, "M₁", idmA > 0.05, "left");
+    S.wire(ctx, xQ + 6, yQ + 18, xQ + 6, yB); S.gnd(ctx, xQ + 6, yB);
+    S.wire(ctx, xQ - 16, yQ, xQ - 62, yQ); S.txt(ctx, `VGS=${p.Vgs.toFixed(1)}V`, xQ - 68, yQ, "right", 9.6, C_CUR);
+    S.wire(ctx, xQ + 6, yQ - 18, xQ + 82, yQ - 18); S.term(ctx, xQ + 82, yQ - 18);
+    drawCurrentFlow(ctx, [[xQ + 6, yTop], [xQ + 6, yB]], ph, Math.min(1, idmA / 5), C_CUR);
+    vBadge(ctx, `VDS = ${vds.toFixed(2)} V`, xQ + 90, yQ - 18, vds, "left");
+    S.txt(ctx, `ID = ${idmA.toFixed(2)} mA`, xQ - 26, yB - 20, "right", 9.6, C_NEG);
+    workingMsg = idmA > 0.05
+      ? `VGS (${p.Vgs.toFixed(1)} V) > Vth (1.2 V): M₁ conducts ID = ${idmA.toFixed(2)} mA through RD, biasing VDS = ${vds.toFixed(2)} V.`
+      : `VGS (${p.Vgs.toFixed(1)} V) ≤ Vth (1.2 V): M₁ is in cutoff (ID ≈ 0 mA, VDS = ${p.Vdd} V).`;
+  } else if (id === "cmos_inv") {
+    const vm = (p.Vdd / 2) * (Math.sqrt(p.kp) / (1 + Math.sqrt(p.kp))) + (p.Vdd / 2) * (1 / (1 + Math.sqrt(p.kp)));
+    const pmosOn = p.Vin < p.Vdd - 0.8;
+    const nmosOn = p.Vin > 0.8;
+    const kSlope = 5.5;
+    const vout = p.Vdd / (1 + Math.exp(kSlope * (p.Vin - p.Vdd * (0.42 + 0.08 * Math.min(2, p.kp)))));
+    const xG = cx - 44, xM = cx + 6, xD = xM + 6, xOut = cx + 114;
+    const yTop = 28, yM = 108, yBot = 188;
+    S.wire(ctx, xD - 20, yTop, xD + 22, yTop, 1.5); S.txt(ctx, `VDD = +${p.Vdd.toFixed(1)} V`, xD, yTop - 12, "center", 10, C_POS);
+    S.wire(ctx, xD, yTop, xD, 50); S.mosfetV(ctx, xM, 68, "PMOS", pmosOn, "left");
+    S.wire(ctx, xD, 86, xD, 130); S.dot(ctx, xD, yM);
+    S.mosfetV(ctx, xM, 148, "NMOS", nmosOn, "left"); S.wire(ctx, xD, 166, xD, yBot);
+    S.wire(ctx, xD - 20, yBot, xD + 22, yBot, 1.5); S.txt(ctx, "GND", xD, yBot + 14, "center", 9.6, MUTED);
+    // Common gate drive + PMOS bubble
+    S.wire(ctx, xG, yM, xG, 68); S.wire(ctx, xG, 68, xM - 16, 68);
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.arc(xM - 20, 68, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    S.wire(ctx, xG, yM, xG, 148); S.wire(ctx, xG, 148, xM - 16, 148);
+    S.dot(ctx, xG, yM); S.wire(ctx, xG - 36, yM, xG, yM);
+    S.txt(ctx, `Vin=${p.Vin.toFixed(1)}V`, xG - 42, yM, "right", 9.6, C_CUR);
+    S.wire(ctx, xD, yM, xOut, yM); S.term(ctx, xOut, yM);
+    if (pmosOn) drawCurrentFlow(ctx, [[xD, yTop], [xD, yM], [xOut, yM]], ph, 0.75, C_CUR);
+    if (nmosOn) drawCurrentFlow(ctx, [[xOut, yM], [xD, yM], [xD, yBot]], ph, 0.75, C_NEG);
+    vBadge(ctx, `Vout = ${vout.toFixed(2)} V`, xOut, yM - 22, vout, "center");
+    workingMsg = `Complementary push-pull: Vin = ${p.Vin.toFixed(1)} V drives PMOS ${pmosOn ? "ON" : "OFF"} and NMOS ${nmosOn ? "ON" : "OFF"}, yielding Vout = ${vout.toFixed(2)} V.`;
+  } else if (id === "sallenkey_hp") {
+    const fc = 1 / (2 * Math.PI * p.R * 1e3 * p.C * 1e-9);
+    const x0 = cx - 144, x1 = cx - 54, x2 = cx + 10, xOp = cx + 62, xOut = cx + 132;
+    const yM = 110, yFb = 50, yB = 182;
+    S.vsrc(ctx, x0, yM + 10, "Vin", "ac");
+    S.wire(ctx, x0, yM + 24, x0, yB); S.gnd(ctx, x0, yB);
+    S.capH(ctx, x0, x1, yM + 10, `C=${p.C}nF`); S.dot(ctx, x1, yM + 10);
+    S.capH(ctx, x1, x2, yM + 10, `C=${p.C}nF`); S.dot(ctx, x2, yM + 10);
+    S.wire(ctx, x2, yM + 10, xOp - 24, yM + 10);
+    S.opamp(ctx, xOp, yM, "U1");
+    S.wire(ctx, xOp + 26, yM, xOut, yM); S.term(ctx, xOut, yM); S.dot(ctx, xOut - 14, yM);
+    // Feedback resistor from output to node x1
+    S.wire(ctx, xOut - 14, yM, xOut - 14, yFb); S.resH(ctx, x1, xOut - 14, yFb, `R=${p.R}k`);
+    S.wire(ctx, x1, yFb, x1, yM + 10);
+    // Shunt R to GND at node x2
+    S.resV(ctx, x2, yM + 10, yB, `R=${p.R}k`, "left"); S.gnd(ctx, x2, yB);
+    // Unity feedback to U1(-)
+    S.wire(ctx, xOp + 26, yM, xOp + 34, yM); S.wire(ctx, xOp + 34, yM, xOp + 34, yM - 30);
+    S.wire(ctx, xOp + 34, yM - 30, xOp - 30, yM - 30); S.wire(ctx, xOp - 30, yM - 30, xOp - 30, yM - 9);
+    S.wire(ctx, xOp - 30, yM - 9, xOp - 24, yM - 9);
+    drawCurrentFlow(ctx, [[x0, yM + 10], [xOp - 24, yM + 10]], ph, 0.8, C_CUR);
+    vBadge(ctx, `fc = ${(fc/1e3).toFixed(2)} kHz`, xOut + 8, yM, 1, "left");
+    workingMsg = `2nd-order Sallen-Key high-pass filter (+40 dB/dec stopband): fc = ${(fc/1e3).toFixed(2)} kHz, passband gain K = ${p.K.toFixed(2)}×.`;
+  } else if (id === "voltage_doubler") {
+    const cyc = (tNorm * 2) % 1, neg = cyc >= 0.5;
+    const vout = Math.max(0, 2 * p.Vp - 1.4);
+    const x0 = cx - 142, x1 = cx - 20, x2 = cx + 64, xR = cx + 132, yT = 76, yB = 180;
+    S.vsrc(ctx, x0, 128, `${p.Vp} Vpk`, "ac");
+    S.wire(ctx, x0, 114, x0, yT); S.wire(ctx, x0, 142, x0, yB); S.gnd(ctx, x0, yB);
+    S.capH(ctx, x0, x1, yT, "C₁"); S.dot(ctx, x1, yT);
+    // D1 clamps negative half-cycle upward
+    S.wire(ctx, x1, yT, x1, 120); S.diodeV(ctx, x1, 128, true, false, "D₁", neg); S.wire(ctx, x1, 136, x1, yB); S.gnd(ctx, x1, yB);
+    // D2 passes doubled positive peak into C2
+    S.diodeLine(ctx, x1, yT, x2, yT, !neg, C_CUR);
+    S.txt(ctx, "D₂", (x1 + x2) / 2, yT - 15, "center", 9.8, !neg ? C_CUR : MUTED);
+    S.dot(ctx, x2, yT); S.wire(ctx, x2, yT, xR, yT); S.term(ctx, xR, yT);
+    S.capV(ctx, x2, yT, yB, "C₂", "left"); S.gnd(ctx, x2, yB);
+    S.resV(ctx, xR, yT, yB, `${p.RL} Ω`, "right"); S.gnd(ctx, xR, yB);
+    if (neg) drawCurrentFlow(ctx, [[x1, yB], [x1, yT], [x0, yT]], ph, 0.85, C_NEG);
+    else drawCurrentFlow(ctx, [[x0, yT], [xR, yT], [xR, yB]], ph, 0.85, C_CUR);
+    vBadge(ctx, `≈ ${vout.toFixed(1)} V`, xR, yT - 22, vout, "center");
+    workingMsg = neg
+      ? `Negative half-cycle: D₁ charges C₁ to +${(p.Vp-0.7).toFixed(1)} V while D₂ holds C₂ output near ${vout.toFixed(1)} V.`
+      : `Positive half-cycle: C₁ voltage adds to AC peak, forward-biasing D₂ to double output to ≈ ${vout.toFixed(1)} V.`;
+  } else if (id === "lc_tmatch") {
+    const x0 = cx - 144, xM = cx, xR = cx + 136, yT = 78, yB = 180;
+    S.vsrc(ctx, x0, 129, "RF In", "ac");
+    S.wire(ctx, x0, 115, x0, yT); S.wire(ctx, x0, 143, x0, yB); S.gnd(ctx, x0, yB);
+    S.indH(ctx, x0, xM, yT, `${p.L1} nH`); S.dot(ctx, xM, yT);
+    S.capV(ctx, xM, yT, yB, `${p.C} pF`, "left"); S.gnd(ctx, xM, yB);
+    S.indH(ctx, xM, xR, yT, `${p.L2} nH`); S.term(ctx, xR, yT);
+    S.resV(ctx, xR, yT, yB, "50 Ω", "right"); S.gnd(ctx, xR, yB);
+    drawCurrentFlow(ctx, [[x0, yT], [xR, yT], [xR, yB]], ph, 0.8, C_CUR);
+    vBadge(ctx, "T-Match", xM, yT - 26, 1, "center");
+    S.txt(ctx, "3rd-Order Low-Pass", xM + 10, yB - 18, "left", 9.4, MUTED);
+    workingMsg = `Series L₁ (${p.L1} nH) – shunt C (${p.C} pF) – series L₂ (${p.L2} nH) forms an RF T-network match with steep harmonic roll-off.`;
   }
 
   document.getElementById("workingText").textContent = workingMsg;
@@ -3032,6 +3182,132 @@ function computeSim(id, p) {
         { k: "C₁", v: `${p.C1} pF` },
         { k: "L", v: `${p.L} nH` },
         { k: "C₂", v: `${p.C2} pF` },
+        { k: "Z₀", v: "50 Ω" }
+      ]
+    };
+  }
+  if (id === "r2rdac") {
+    const N = 80, xs = [], y1 = [];
+    for (let i = 0; i < N; i++) {
+      const k = Math.min(7, Math.floor((i / N) * 8));
+      xs.push(i * (7 / (N - 1))); y1.push((k / 8) * p.Vref);
+    }
+    const vo = (Math.round(p.code) / 8) * p.Vref;
+    return {
+      title: "3-Bit R-2R DAC Staircase", xUnit: "code", yUnit: "V", xs, timeDomain: false,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 2.0 }],
+      yMin: -0.5, yMax: p.Vref + 1, vMarker: Math.round(p.code),
+      kpis: [
+        { k: "LSB", v: `${(p.Vref/8).toFixed(3)} V` },
+        { k: "Code", v: `${Math.round(p.code)}` },
+        { k: "Vout", v: `${vo.toFixed(2)} V` },
+        { k: "R", v: `${p.R} kΩ` }
+      ]
+    };
+  }
+  if (id === "mosfet_cs") {
+    const N = 120, Vth = 1.2, k = 1.2, vov = Math.max(0, p.Vgs - Vth);
+    const xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const vds = (i / (N - 1)) * p.Vdd;
+      const idCurve = vds < vov ? k * (vov * vds - 0.5 * vds * vds) : 0.5 * k * vov * vov;
+      const idLoad = Math.max(0, (p.Vdd - vds) / p.RD);
+      xs.push(vds); y1.push(idCurve); y2.push(idLoad);
+    }
+    const ymax = Math.max(4, Math.ceil(Math.max(...y1, ...y2) + 1));
+    return {
+      title: "MOSFET ID–VDS & Load Line", xUnit: "V", yUnit: "mA", xs, timeDomain: false,
+      traces: [{ name: "ID (mA)", ys: y1, col: c1, lw: 1.9 }, { name: "Load Line", ys: y2, col: C_POS, lw: 1.3 }],
+      yMin: 0, yMax: ymax,
+      kpis: [
+        { k: "VGS", v: `${p.Vgs.toFixed(1)} V` },
+        { k: "Vov", v: `${vov.toFixed(1)} V` },
+        { k: "RD", v: `${p.RD} kΩ` },
+        { k: "VDD", v: `${p.Vdd} V` }
+      ]
+    };
+  }
+  if (id === "cmos_inv") {
+    const N = 140, xs = [], y1 = [];
+    const vm = p.Vdd * (0.42 + 0.08 * Math.min(2, p.kp));
+    for (let i = 0; i < N; i++) {
+      const vin = (i / (N - 1)) * p.Vdd;
+      xs.push(vin); y1.push(p.Vdd / (1 + Math.exp(5.5 * (vin - vm))));
+    }
+    const vo = p.Vdd / (1 + Math.exp(5.5 * (p.Vin - vm)));
+    return {
+      title: "CMOS Inverter VTC Curve", xUnit: "V", yUnit: "V", xs, timeDomain: false,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 2.0 }],
+      yMin: -0.4, yMax: p.Vdd + 0.6, vMarker: p.Vin,
+      kpis: [
+        { k: "VM", v: `${vm.toFixed(2)} V` },
+        { k: "Vin", v: `${p.Vin.toFixed(1)} V` },
+        { k: "Vout", v: `${vo.toFixed(2)} V` },
+        { k: "βp/βn", v: `${p.kp.toFixed(1)}` }
+      ]
+    };
+  }
+  if (id === "sallenkey_hp") {
+    const N = 160, fc = 1 / (2 * Math.PI * p.R * 1e3 * p.C * 1e-9), Q = 1 / Math.max(0.15, 3 - p.K);
+    const xs = [], y1 = [];
+    for (let i = 0; i < N; i++) {
+      const f = fc * (0.15 + 3.85 * (i / (N - 1))), r = f / fc;
+      const mag = (p.K * r * r) / Math.sqrt((1 - r * r) ** 2 + (r / Q) ** 2);
+      xs.push(f / 1e3); y1.push(Math.max(-38, 20 * Math.log10(Math.max(0.01, mag))));
+    }
+    const ymax = Math.max(10, Math.ceil(Math.max(...y1) + 3));
+    return {
+      title: `Sallen-Key High-Pass (fc = ${(fc/1e3).toFixed(2)} kHz)`, xUnit: "kHz", yUnit: "dB", xs, timeDomain: false,
+      traces: [{ name: "|H(f)| (dB)", ys: y1, col: c1, lw: 1.9 }],
+      yMin: -40, yMax: ymax, vMarker: fc / 1e3,
+      kpis: [
+        { k: "fc", v: `${(fc/1e3).toFixed(2)} kHz` },
+        { k: "Q", v: `${Q.toFixed(2)}` },
+        { k: "K", v: `${p.K.toFixed(2)}×` },
+        { k: "Slope", v: "+40 dB/dec" }
+      ]
+    };
+  }
+  if (id === "voltage_doubler") {
+    const N = 180, Tms = 40, vGoal = Math.max(0, 2 * p.Vp - 1.4);
+    const tau = p.RL * p.C * 1e-6;
+    const xs = [], y1 = [], y2 = [];
+    let vc = 0;
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), vin = p.Vp * Math.sin(2 * Math.PI * 2 * u);
+      const tgt = vin + Math.max(0, p.Vp - 0.7) - 0.7;
+      if (tgt > vc) vc = tgt; else vc *= Math.exp(-(Tms / N * 1e-3) / Math.max(tau, 0.01));
+      xs.push(u * Tms); y1.push(vin); y2.push(Math.max(0, vc));
+    }
+    return {
+      title: "Half-Wave Voltage Doubler Output", xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "Vin (V)", ys: y1, col: c2, lw: 1.2 }, { name: "Vout (V)", ys: y2, col: c1, lw: 1.9 }],
+      yMin: -p.Vp - 2, yMax: 2 * p.Vp + 2,
+      kpis: [
+        { k: "Vout", v: `≈ ${vGoal.toFixed(1)} V` },
+        { k: "Vp", v: `${p.Vp} V` },
+        { k: "C", v: `${p.C} µF` },
+        { k: "RL", v: `${p.RL} Ω` }
+      ]
+    };
+  }
+  if (id === "lc_tmatch") {
+    const N = 160, xs = [], y1 = [];
+    for (let i = 0; i < N; i++) {
+      const fMHz = 1 + 39 * (i / (N - 1)), w = 2 * Math.PI * fMHz * 1e6;
+      const L = (p.L1 + p.L2) * 1e-9, C = p.C * 1e-12;
+      const xc = 1 / Math.max(1, w * C);
+      const att = 20 * Math.log10(Math.min(1, xc / Math.sqrt(xc * xc + (w * L) ** 2)));
+      xs.push(fMHz); y1.push(Math.max(-38, att));
+    }
+    return {
+      title: "RF T-Network Low-Pass Attenuation", xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
+      traces: [{ name: "|S₂₁| (dB)", ys: y1, col: c1, lw: 1.9 }],
+      yMin: -40, yMax: 2,
+      kpis: [
+        { k: "L₁", v: `${p.L1} nH` },
+        { k: "C", v: `${p.C} pF` },
+        { k: "L₂", v: `${p.L2} nH` },
         { k: "Z₀", v: "50 Ω" }
       ]
     };
