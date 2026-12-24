@@ -21,7 +21,7 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=vdiv&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -35,7 +35,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -138,7 +138,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rchp&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rchp&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -152,7 +152,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rlc&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -166,7 +166,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bridge&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -179,19 +179,19 @@ $$
 
 Single-diode half-wave rectifier with adjustable AC peak, load resistance, and smoothing capacitor showing real-time conduction glow and ripple.
 
-<iframe src="/electronics-circuits-lab/?circuit=halfwave&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=halfwave&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 32. Positive Diode Clamper (DC Restorer)
 
 Series-capacitor, shunt-diode DC restorer shifting an AC waveform upward so its negative peak clamps near −0.7 V.
 
-<iframe src="/electronics-circuits-lab/?circuit=clamper&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=clamper&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 37. Series RLC Band-Stop (Notch) Filter
 
 Shunt series-LC notch filter attenuating a narrow target frequency f₀ while passing low and high frequencies cleanly.
 
-<iframe src="/electronics-circuits-lab/?circuit=bandreject&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=bandreject&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ## Analog & Active Circuits
 
@@ -200,7 +200,7 @@ Shunt series-LC notch filter attenuating a narrow target frequency f₀ while pa
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -305,7 +305,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=noninv&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -319,7 +319,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=integrator&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=integrator&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -333,7 +333,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=sallenkey&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -373,7 +373,7 @@ X1 n2 out out opamp
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -490,7 +490,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=curmirror&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=curmirror&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -504,7 +504,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=cascode&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=cascode&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -518,7 +518,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=diffpair&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -532,7 +532,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=schmitt&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -546,7 +546,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=ina&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -560,7 +560,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=wienbridge&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -598,31 +598,31 @@ E1 out 0 vp vn 1e5
 
 Virtual-ground summing stage combining independent inputs through precision resistors with live dual-branch current animation.
 
-<iframe src="/electronics-circuits-lab/?circuit=sumamp&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=sumamp&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 34. Common-Collector Emitter Follower (BJT Buffer)
 
 High-input-impedance, low-output-impedance voltage buffer tracking the AC input with unity voltage gain (Av ≈ 0.99×).
 
-<iframe src="/electronics-circuits-lab/?circuit=commoncoll&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=commoncoll&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 35. Op-Amp Differentiator
 
 Active RC differentiator converting a triangular wave into a clean bipolar square wave proportional to input slew rate.
 
-<iframe src="/electronics-circuits-lab/?circuit=differentiator&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=differentiator&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 38. Precision Diode Peak Detector
 
 Active op-amp peak detector eliminating the 0.7 V diode drop inside the feedback loop to accurately hold peak amplitude.
 
-<iframe src="/electronics-circuits-lab/?circuit=peakdet&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=peakdet&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 39. Op-Amp Difference Amplifier
 
 Matched four-resistor differential amplifier amplifying V₂ − V₁ while rejecting common-mode signals.
 
-<iframe src="/electronics-circuits-lab/?circuit=diffamp&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=diffamp&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ## Power Electronics
 
@@ -631,7 +631,7 @@ Matched four-resistor differential amplifier amplifying V₂ − V₁ while reje
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -739,7 +739,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=boost&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -763,7 +763,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buckboost&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -777,7 +777,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=flyback&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=flyback&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -791,7 +791,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=zener&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -805,7 +805,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=linreg&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -818,7 +818,7 @@ $$
 
 Four-MOSFET H-bridge reversing motor drive direction with animated forward/reverse current paths and PWM duty control.
 
-<iframe src="/electronics-circuits-lab/?circuit=hbridge&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=hbridge&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ## Audio Amplifiers
 
@@ -827,7 +827,7 @@ Four-MOSFET H-bridge reversing motor drive direction with animated forward/rever
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -937,7 +937,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1043,7 +1043,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=astable555&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1068,7 +1068,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=relaxosc&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1081,13 +1081,13 @@ $$
 
 Triggered NE555 one-shot timer generating a calibrated output pulse of width tW = 1.1·R·C with glowing TRIG and PULSE logic indicators.
 
-<iframe src="/electronics-circuits-lab/?circuit=monostable555&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=monostable555&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ### 41. PWM Comparator Generator
 
 Analog comparator comparing a triangle carrier against an adjustable DC reference to synthesize variable-duty PWM.
 
-<iframe src="/electronics-circuits-lab/?circuit=pwmcomp&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=pwmcomp&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
 
 ## RF & Oscillators
 
@@ -1096,7 +1096,7 @@ Analog comparator comparing a triangle carrier against an adjustable DC referenc
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1200,7 +1200,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory & Key Equations
@@ -1311,7 +1311,7 @@ plt.tight_layout(); plt.show()
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=hartley&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1325,7 +1325,7 @@ $$
 #### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.32); background:rgba(255,255,255,0.48); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:background 0.2s ease, border-color 0.2s ease;">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=phaseshift&embed=1&v=20" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=phaseshift&embed=1&v=21" allowtransparency="true" allowfullscreen style="width:100%; height: 620px; border:0; display:block; margin:0; background:transparent;" loading="lazy" scrolling="no"></iframe>
 </div>
 
 #### Theory
@@ -1338,4 +1338,4 @@ $$
 
 Classic C₁–L–C₂ low-pass Pi-network matching RF stages while rejecting higher-order harmonics.
 
-<iframe src="/electronics-circuits-lab/?circuit=pifilter&embed=1&v=20" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>
+<iframe src="/electronics-circuits-lab/?circuit=pifilter&embed=1&v=21" style="width:100%;height:620px;border:0;border-radius:10px;background:transparent;" loading="lazy"></iframe>

@@ -2314,7 +2314,7 @@ function computeSim(id, p) {
         { name: "PWM Vsw", ys: y2, col: "#9ca3af", lw: 0.85 },
         { name: "Vout", ys: y1, col: c1, lw: 1.9 }
       ],
-      yMin: -13.5, yMax: 13.5,
+      yMin: -Math.max(13.5, Math.ceil(Math.max(...y1.map(Math.abs)) + 1)), yMax: Math.max(13.5, Math.ceil(Math.max(...y1.map(Math.abs)) + 1)),
       kpis: [
         { k: "Vout,pk", v: `${(p.mod*12).toFixed(1)} V` },
         { k: "PL (8 Ω)", v: `${((p.mod*12)**2/16).toFixed(2)} W` },
@@ -2341,7 +2341,7 @@ function computeSim(id, p) {
         { name: "S₁₁ (dB)", ys: y1, col: c1, lw: 1.85 },
         { name: "S₂₁ (dB)", ys: y2, col: c3, lw: 1.65 }
       ],
-      yMin: -45, yMax: 2, vMarker: p.f0,
+      yMin: -62, yMax: 2, vMarker: p.f0,
       kpis: [
         { k: "Q", v: Q.toFixed(3) },
         { k: "L", v: `${(L*1e6).toFixed(2)} µH` },
@@ -2774,27 +2774,6 @@ function computeSim(id, p) {
       kpis: [{ k: "f₀", v: `${(f0/1e3).toFixed(2)} kHz` }, { k: "|Aβ|", v: (p.Av/29).toFixed(2) }, { k: "Min |Av|", v: "29" }, { k: "Status", v: p.Av >= 29 ? "Sustained" : "Decaying" }]
     };
   }
-  const L = p.L*1e-6, C1 = p.C1*1e-12, C2 = p.C2*1e-12;
-  const Ceq = (C1*C2)/(C1+C2), f0MHz = 1/(2*Math.PI*Math.sqrt(L*Ceq))/1e6;
-  const xs = [], y1 = [];
-  const fMin = f0MHz*0.65, fMax = f0MHz*1.35, G1 = 1/1500, G2 = 1/1500, Rl = 2.5;
-  for (let i=0; i<N; i++) {
-    const fMHz = fMin + (i/(N-1))*(fMax - fMin), w = 2*Math.PI*fMHz*1e6;
-    const y12r = G1*G2 - w*w*C1*C2, y12i = w*(G1*C2 + G2*C1);
-    const dr = (G1+G2) + (Rl*y12r - w*L*y12i), di = w*(C1+C2) + (Rl*y12i + w*L*y12r);
-    xs.push(fMHz); y1.push(20*Math.log10((1/Math.sqrt(dr*dr + di*di))/1000));
-  }
-  return {
-    title: `π-Tank |Z₂₁| (f₀ = ${f0MHz.toFixed(2)} MHz)`, xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
-    traces: [{ name: "|Z₂₁| (dB re 1 kΩ)", ys: y1, col: c1, lw: 1.85 }],
-    yMin: -32, yMax: 2, vMarker: f0MHz,
-    kpis: [
-      { k: "f₀", v: `${f0MHz.toFixed(2)} MHz` },
-      { k: "Ceq", v: `${(Ceq*1e12).toFixed(1)} pF` },
-      { k: "C₂/C₁", v: `${(p.C2/p.C1).toFixed(2)}` },
-      { k: "∠Z₂₁(f₀)", v: "−180°" }
-    ]
-  };
   if (id === "halfwave") {
     const N = 180, Tms = 40;
     const vPk = Math.max(0, p.Vp - 0.7);
@@ -2843,20 +2822,17 @@ function computeSim(id, p) {
     };
   }
   if (id === "sumamp") {
-    const N = 120, xs = [], y1 = [], y2 = [], y3 = [];
+    const N = 120, xs = [], y1 = [];
     const vo = Math.max(-10.5, Math.min(10.5, -(p.Rf / 10) * (p.V1 + p.V2)));
     for (let i = 0; i < N; i++) {
-      const t = (i / (N - 1)) * 10;
-      xs.push(t); y1.push(p.V1); y2.push(p.V2); y3.push(vo);
+      const v1s = -5 + (10 * i) / (N - 1);
+      xs.push(v1s);
+      y1.push(Math.max(-10.5, Math.min(10.5, -(p.Rf / 10) * (v1s + p.V2))));
     }
     return {
-      title: "Inverting Summing Output", xUnit: "ms", yUnit: "V", xs, timeDomain: true,
-      traces: [
-        { name: "Vout (V)", ys: y3, col: c1, lw: 2.0 },
-        { name: "V₁ (V)", ys: y1, col: c2, lw: 1.2 },
-        { name: "V₂ (V)", ys: y2, col: C_POS, lw: 1.2 }
-      ],
-      yMin: -12, yMax: 12,
+      title: `Summing Transfer (Vout vs V₁, V₂ = ${p.V2} V)`, xUnit: "V", yUnit: "V", xs, timeDomain: false,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 2.0 }],
+      yMin: -12, yMax: 12, vMarker: p.V1,
       kpis: [
         { k: "V₁+V₂", v: `${(p.V1+p.V2).toFixed(2)} V` },
         { k: "Gain", v: `−${(p.Rf/10).toFixed(2)}×` },
@@ -2944,7 +2920,7 @@ function computeSim(id, p) {
     return {
       title: `Notch Response (f₀ = ${(f0/1e3).toFixed(1)} kHz)`, xUnit: "kHz", yUnit: "dB", xs, timeDomain: false,
       traces: [{ name: "|H(f)| (dB)", ys: y1, col: c1, lw: 1.9 }],
-      yMin: -36, yMax: 2, vMarker: f0 / 1e3,
+      yMin: -42, yMax: 2, vMarker: f0 / 1e3,
       kpis: [
         { k: "f₀", v: `${(f0/1e3).toFixed(1)} kHz` },
         { k: "R", v: `${p.R} Ω` },
@@ -2978,21 +2954,20 @@ function computeSim(id, p) {
   }
   if (id === "diffamp") {
     const N = 120, gain = p.Rf / 10;
-    const vo = Math.max(-10.5, Math.min(10.5, gain * (p.V2 - p.V1)));
-    const xs = [], y1 = [], y2 = [], y3 = [];
+    const vdCur = p.V2 - p.V1;
+    const vo = Math.max(-10.5, Math.min(10.5, gain * vdCur));
+    const xs = [], y1 = [];
     for (let i = 0; i < N; i++) {
-      xs.push((i / (N - 1)) * 10); y1.push(p.V1); y2.push(p.V2); y3.push(vo);
+      const vd = -10 + (20 * i) / (N - 1);
+      xs.push(vd);
+      y1.push(Math.max(-10.5, Math.min(10.5, gain * vd)));
     }
     return {
-      title: "Difference Amplifier Output", xUnit: "ms", yUnit: "V", xs, timeDomain: true,
-      traces: [
-        { name: "Vout (V)", ys: y3, col: c1, lw: 2.0 },
-        { name: "V₁ (V)", ys: y1, col: c2, lw: 1.2 },
-        { name: "V₂ (V)", ys: y2, col: C_POS, lw: 1.2 }
-      ],
-      yMin: -12, yMax: 12,
+      title: "Difference Transfer (Vout vs V₂ − V₁)", xUnit: "V", yUnit: "V", xs, timeDomain: false,
+      traces: [{ name: "Vout (V)", ys: y1, col: c1, lw: 2.0 }],
+      yMin: -12, yMax: 12, vMarker: vdCur,
       kpis: [
-        { k: "V₂−V₁", v: `${(p.V2-p.V1).toFixed(2)} V` },
+        { k: "V₂−V₁", v: `${vdCur.toFixed(2)} V` },
         { k: "Gain", v: `${gain.toFixed(1)}×` },
         { k: "Vout", v: `${vo.toFixed(2)} V` },
         { k: "Rf", v: `${p.Rf} kΩ` }
@@ -3061,6 +3036,27 @@ function computeSim(id, p) {
       ]
     };
   }
+  const L = p.L*1e-6, C1 = p.C1*1e-12, C2 = p.C2*1e-12;
+  const Ceq = (C1*C2)/(C1+C2), f0MHz = 1/(2*Math.PI*Math.sqrt(L*Ceq))/1e6;
+  const xs = [], y1 = [];
+  const fMin = f0MHz*0.65, fMax = f0MHz*1.35, G1 = 1/1500, G2 = 1/1500, Rl = 2.5;
+  for (let i=0; i<N; i++) {
+    const fMHz = fMin + (i/(N-1))*(fMax - fMin), w = 2*Math.PI*fMHz*1e6;
+    const y12r = G1*G2 - w*w*C1*C2, y12i = w*(G1*C2 + G2*C1);
+    const dr = (G1+G2) + (Rl*y12r - w*L*y12i), di = w*(C1+C2) + (Rl*y12i + w*L*y12r);
+    xs.push(fMHz); y1.push(20*Math.log10((1/Math.sqrt(dr*dr + di*di))/1000));
+  }
+  return {
+    title: `π-Tank |Z₂₁| (f₀ = ${f0MHz.toFixed(2)} MHz)`, xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
+    traces: [{ name: "|Z₂₁| (dB re 1 kΩ)", ys: y1, col: c1, lw: 1.85 }],
+    yMin: -36, yMax: 2, vMarker: f0MHz,
+    kpis: [
+      { k: "f₀", v: `${f0MHz.toFixed(2)} MHz` },
+      { k: "Ceq", v: `${(Ceq*1e12).toFixed(1)} pF` },
+      { k: "C₂/C₁", v: `${(p.C2/p.C1).toFixed(2)}` },
+      { k: "∠Z₂₁(f₀)", v: "−180°" }
+    ]
+  };
 }
 
 function drawPlot(sim, tNorm) {
