@@ -52,7 +52,7 @@ Interactive circuit workbench and first-principles engineering reference. Every 
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=rc&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -155,7 +155,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=opamp&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -260,7 +260,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=buck&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -368,7 +368,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=bjt&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -485,7 +485,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classab&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -595,7 +595,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=classd&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -699,7 +699,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=lmatch&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -803,7 +803,7 @@ plt.tight_layout(); plt.show()
 ### Interactive Circuit Simulation
 
 <div style="margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);">
-  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1" style="width:100%; height:680px; border:1px solid #d4d4d8; border-radius:4px; display:block; margin:1rem 0;" loading="lazy" scrolling="no"></iframe>
+  <iframe src="/electronics-circuits-lab/index.html?circuit=colpitts&embed=1" allowtransparency="true" style="width:100%; height:680px; border:1px solid rgba(15,23,42,0.14); border-radius:8px; display:block; margin:1rem 0; background:rgba(255,255,255,0.62); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);" loading="lazy" scrolling="no"></iframe>
 </div>
 
 ### Theory & Key Equations
@@ -910,9 +910,9 @@ plt.tight_layout(); plt.show()
    *Answer:* As amplitude grows, transistor nonlinearity (compression/cutoff on peaks) reduces the effective large-signal transconductance G<sub>m</sub> until |A<sub>v</sub> β| = 1 in steady state.
 '@
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "index.md"), $indexMd, $utf8NoBom)
-Write-Host "Wrote content\Techlab\electronics-circuits\index.md (with layoutBackgroundBlur: true)" -ForegroundColor Green
+Write-Host "Wrote content\Techlab\electronics-circuits\index.md (transparent frosted-glass iframes)" -ForegroundColor Green
 
-# 3. Write static/electronics-circuits-lab/index.html (LaTeX Computer Modern + animated current flow & voltage)
+# 3. Write static/electronics-circuits-lab/index.html (transparent LaTeX simulator + Play/Pause & Stop icons)
 $workbenchHtml = @'
 <!DOCTYPE html>
 <html lang="en">
@@ -926,7 +926,7 @@ $workbenchHtml = @'
     --latex: "KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif;
     --ink: #111111;
     --muted: #4b5563;
-    --rule: #e5e7eb;
+    --rule: rgba(17, 24, 39, 0.15);
     --trace1: #003f88;
     --trace2: #b91c1c;
     --trace3: #15803d;
@@ -935,7 +935,8 @@ $workbenchHtml = @'
   html, body {
     margin: 0;
     padding: 0;
-    background: #ffffff;
+    background: transparent;
+    color-scheme: light;
     color: var(--ink);
     font-family: var(--latex);
     font-size: 14px;
@@ -945,7 +946,7 @@ $workbenchHtml = @'
   }
   .wrap {
     padding: 12px 16px 12px;
-    background: #ffffff;
+    background: transparent;
   }
   .tabs {
     display: flex;
@@ -994,21 +995,39 @@ $workbenchHtml = @'
     font-size: 12px;
     color: var(--muted);
   }
+  .anim-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
   .anim-btn {
-    background: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.45);
     border: 1px solid var(--rule);
-    border-radius: 2px;
-    padding: 1px 8px;
-    font-family: var(--latex);
-    font-size: 11.5px;
+    border-radius: 4px;
     color: var(--ink);
     cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .anim-btn:hover { border-color: var(--ink); }
+  .anim-btn:hover {
+    border-color: var(--ink);
+    background: rgba(255, 255, 255, 0.8);
+  }
+  .anim-btn svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+    display: block;
+  }
   canvas {
     width: 100%;
     display: block;
-    background: #ffffff;
+    background: transparent;
   }
   #schCanvas { height: 215px; }
   #plotCanvas { height: 215px; cursor: crosshair; }
@@ -1017,7 +1036,7 @@ $workbenchHtml = @'
     margin-top: 8px;
     padding: 7px 10px;
     border-left: 2px solid var(--trace1);
-    background: #f9fafb;
+    background: rgba(255, 255, 255, 0.35);
     font-family: var(--latex);
     font-size: 12.8px;
     color: var(--ink);
@@ -1102,7 +1121,7 @@ $workbenchHtml = @'
     <div class="fig-block">
       <div class="fig-cap">
         <span id="schTitle">Schematic</span>
-        <button class="anim-btn" id="playBtn" type="button">Pause</button>
+        <div class="anim-controls"><button class="anim-btn" id="playBtn" type="button" aria-label="Pause" title="Pause"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg></button><button class="anim-btn" id="stopBtn" type="button" aria-label="Stop" title="Stop"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="0.8"/></svg></button></div>
       </div>
       <canvas id="schCanvas"></canvas>
     </div>
@@ -1294,7 +1313,7 @@ function vBadge(ctx, text, x, y, v, align="center") {
   let bx = x - tw/2 - padX;
   if (align === "left") bx = x - padX;
   if (align === "right") bx = x - tw - padX;
-  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.fillStyle = "rgba(255,255,255,0.80)";
   ctx.strokeStyle = "#d1d5db";
   ctx.lineWidth = 0.7;
   ctx.fillRect(bx, y - bh/2, tw + padX*2, bh);
@@ -1315,7 +1334,7 @@ const S = {
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI*2); ctx.fill();
   },
   term(ctx, x, y) {
-    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
+    ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
     ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
   },
   gnd(ctx, x, y) {
@@ -1369,7 +1388,7 @@ const S = {
     if (lbl) this.txt(ctx, lbl, xm, y-15, "center", 11);
   },
   vsrc(ctx, x, y, lbl="", kind="dc") {
-    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     if (kind==="dc") {
       this.txt(ctx, "+", x, y-4.5, "center", 11);
@@ -1389,7 +1408,7 @@ const S = {
   },
   diodeV(ctx, x, y, up=true, schottky=false, lbl="", active=false) {
     const s = up ? -8 : 8;
-    ctx.fillStyle = active ? "#eff6ff" : "#ffffff";
+    ctx.fillStyle = active ? "rgba(239,246,255,0.85)" : "rgba(255,255,255,0.68)";
     ctx.strokeStyle = active ? C_CUR : INK; ctx.lineWidth = active ? 1.7 : 1.35;
     ctx.beginPath(); ctx.moveTo(x-8, y-s); ctx.lineTo(x+8, y-s); ctx.lineTo(x, y+s); ctx.closePath(); ctx.fill(); ctx.stroke();
     this.wire(ctx, x-9, y+s, x+9, y+s, 1.5, active ? C_CUR : INK);
@@ -1400,14 +1419,14 @@ const S = {
     if (lbl) this.txt(ctx, lbl, x+13, y, "left", 10.5);
   },
   opamp(ctx, x, y, lbl="U1") {
-    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = INK; ctx.lineWidth = 1.45;
+    ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = INK; ctx.lineWidth = 1.45;
     ctx.beginPath(); ctx.moveTo(x-24, y-22); ctx.lineTo(x-24, y+22); ctx.lineTo(x+26, y); ctx.closePath(); ctx.fill(); ctx.stroke();
     this.txt(ctx, "−", x-17, y-9, "center", 11);
     this.txt(ctx, "+", x-17, y+10, "center", 10.5);
     this.txt(ctx, lbl, x-2, y, "center", 10, MUTED);
   },
   bjt(ctx, x, y, lbl="2N3904", pnp=false, active=false) {
-    ctx.fillStyle = active ? "#eff6ff" : "#ffffff";
+    ctx.fillStyle = active ? "rgba(239,246,255,0.85)" : "rgba(255,255,255,0.68)";
     ctx.strokeStyle = active ? C_CUR : "#9ca3af"; ctx.lineWidth = active ? 1.3 : 0.9;
     ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     this.wire(ctx, x-6, y-10, x-6, y+10, 1.9);
@@ -1426,7 +1445,7 @@ const S = {
     if (lbl) this.txt(ctx, lbl, x+21, y, "left", 10.5);
   },
   mosfetH(ctx, x, y, lbl="Q1", isOn=true) {
-    ctx.fillStyle = isOn ? "#eff6ff" : "#ffffff";
+    ctx.fillStyle = isOn ? "rgba(239,246,255,0.85)" : "rgba(255,255,255,0.68)";
     ctx.strokeStyle = isOn ? C_CUR : "#9ca3af"; ctx.lineWidth = isOn ? 1.4 : 0.9;
     ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     this.wire(ctx, x-11, y+7.5, x+11, y+7.5, 1.65);
@@ -2004,10 +2023,29 @@ function renderTabs() {
   });
 }
 
+const ICON_PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg>';
+const ICON_PLAY  = '<svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>';
+
+function syncPlayIcon() {
+  const btn = document.getElementById("playBtn");
+  btn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
+  btn.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+  btn.setAttribute("title", isPlaying ? "Pause" : "Play");
+}
+
 document.getElementById("playBtn").addEventListener("click", () => {
   isPlaying = !isPlaying;
-  document.getElementById("playBtn").textContent = isPlaying ? "Pause" : "Play";
+  syncPlayIcon();
   if (!isPlaying) renderFrame();
+});
+
+document.getElementById("stopBtn").addEventListener("click", () => {
+  isPlaying = false;
+  animNorm = 0;
+  chargePhase = 0;
+  hoverNormX = null;
+  syncPlayIcon();
+  renderFrame();
 });
 
 const plotEl = document.getElementById("plotCanvas");
@@ -2040,19 +2078,12 @@ requestAnimationFrame(tick);
 [System.IO.File]::WriteAllText((Join-Path $staticDir "index.html"), $workbenchHtml, $utf8NoBom)
 Write-Host "Wrote static\electronics-circuits-lab\index.html" -ForegroundColor Green
 
-# 3b. Report global Blowfish blur config (read-only diagnostic)
-$paramsPath = Join-Path $repoPath "config\_default\params.toml"
-if (Test-Path $paramsPath) {
-    $blurLine = Select-String -Path $paramsPath -Pattern "layoutBackgroundBlur" | Select-Object -First 1
-    if ($blurLine) { Write-Host ("Global params.toml: " + $blurLine.Line.Trim()) -ForegroundColor DarkCyan }
-}
-
 # 4. Rebase onto remote main and push
 git config --local gc.auto 0
 git add -A
 $status = git status --porcelain
 if ($status) {
-    git commit -m "Add animated current flow, node voltages, working strip, and layoutBackgroundBlur front matter"
+    git commit -m "Add frosted-glass transparency and icon-only Play/Pause & Stop controls to interactive simulator"
 }
 git pull --rebase origin main
 git push origin main
