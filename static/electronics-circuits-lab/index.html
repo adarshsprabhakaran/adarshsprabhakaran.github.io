@@ -437,6 +437,36 @@ const CIRCUITS = [
     { key: "R", label: "Timing R (kΩ)", min: 10, max: 200, step: 10, val: 100 },
     { key: "C", label: "Timing C (µF)", min: 1, max: 47, step: 1, val: 10 },
     { key: "Vcc", label: "Supply VCC (V)", min: 5, max: 15, step: 1, val: 9 }
+  ]},
+  { id: "bandreject", name: "Series RLC Band-Stop (Notch)", controls: [
+    { key: "R", label: "Load R (Ω)", min: 10, max: 200, step: 10, val: 50 },
+    { key: "L", label: "Inductor L (µH)", min: 20, max: 300, step: 10, val: 100 },
+    { key: "C", label: "Cap C (nF)", min: 10, max: 330, step: 10, val: 100 }
+  ]},
+  { id: "peakdet", name: "Precision Diode Peak Detector", controls: [
+    { key: "Vp", label: "Input Peak (V)", min: 1, max: 8, step: 0.5, val: 5 },
+    { key: "C", label: "Hold C (µF)", min: 1, max: 47, step: 1, val: 10 },
+    { key: "RL", label: "Bleed RL (kΩ)", min: 10, max: 100, step: 10, val: 50 }
+  ]},
+  { id: "diffamp", name: "Op-Amp Difference Amplifier", controls: [
+    { key: "V1", label: "Input V₁ (V)", min: -5, max: 5, step: 0.5, val: 1.5 },
+    { key: "V2", label: "Input V₂ (V)", min: -5, max: 5, step: 0.5, val: 4.0 },
+    { key: "Rf", label: "Gain Rf (kΩ)", min: 10, max: 50, step: 5, val: 20 }
+  ]},
+  { id: "hbridge", name: "DC Motor H-Bridge Driver", controls: [
+    { key: "Vcc", label: "Motor Vsup (V)", min: 6, max: 24, step: 2, val: 12 },
+    { key: "dir", label: "Direction (−1/1)", min: -1, max: 1, step: 2, val: 1 },
+    { key: "D", label: "PWM Duty (%)", min: 10, max: 90, step: 5, val: 65 }
+  ]},
+  { id: "pwmcomp", name: "PWM Comparator Generator", controls: [
+    { key: "Vref", label: "DC Ref Vref (V)", min: 0.5, max: 4.5, step: 0.25, val: 2.5 },
+    { key: "Vtri", label: "Tri Peak (V)", min: 3, max: 6, step: 0.5, val: 5 },
+    { key: "Vcc", label: "Rail VCC (V)", min: 5, max: 12, step: 1, val: 9 }
+  ]},
+  { id: "pifilter", name: "RF Pi-Network Match", controls: [
+    { key: "C1", label: "Shunt C₁ (pF)", min: 50, max: 400, step: 10, val: 220 },
+    { key: "L", label: "Series L (nH)", min: 100, max: 800, step: 20, val: 470 },
+    { key: "C2", label: "Shunt C₂ (pF)", min: 50, max: 400, step: 10, val: 150 }
   ]}
 ];
 
@@ -449,10 +479,11 @@ let hoverNormX = null;
 let lastPlotData = null;
 
 // Animation state
-let isPlaying = true;
-let animNorm = 0.0;        // 0..1 normalized position along plot/cycle
+let isPlaying = false;
+let animNorm = 0.22;       // representative active snapshot while stopped
 let chargePhase = 0.0;     // accumulated phase for current-flow dots
 let lastFrameTs = null;
+let rafId = null;
 let lastHeight = 0;
 
 function attachParentKatex() {
@@ -2007,6 +2038,139 @@ function drawSchematic(id, p, tNorm, ph) {
     workingMsg = isHigh
       ? `One-shot active: C charges toward 2/3·VCC (${(p.Vcc*2/3).toFixed(1)} V) for tW = 1.1·R·C = ${(tWms/1000).toFixed(2)} s; OUT holds HIGH (+${p.Vcc} V).`
       : `Idle state: discharge transistor holds vC = 0 V and OUT = 0 V until a negative TRIG pulse arrives.`;
+  } else if (id === "bandreject") {
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(p.L * 1e-6 * p.C * 1e-9));
+    const x0 = cx - 140, xL = cx - 16, xR = cx + 116, yT = 76, yM = 128, yB = 182;
+    S.vsrc(ctx, x0, 129, "Vin", "ac");
+    S.wire(ctx, x0, 115, x0, yT); S.wire(ctx, x0, 143, x0, yB); S.gnd(ctx, x0, yB);
+    S.resH(ctx, x0, xL, yT, `${p.R} Ω`); S.dot(ctx, xL, yT);
+    // Shunt series LC notch branch to GND
+    S.indV(ctx, xL, yT, yM, `${p.L} µH`, "left");
+    S.capV(ctx, xL, yM, yB, `${p.C} nF`, "left"); S.gnd(ctx, xL, yB);
+    S.wire(ctx, xL, yT, xR, yT); S.term(ctx, xR, yT);
+    S.resV(ctx, xR, yT, yB, "Load", "right"); S.gnd(ctx, xR, yB);
+
+    const dip = Math.abs(Math.sin(Math.PI * tNorm));
+    drawCurrentFlow(ctx, [[x0, yT], [xL, yT], [xL, yB]], ph, 0.3 + 0.6 * dip, C_NEG);
+    drawCurrentFlow(ctx, [[x0, yT], [xR, yT], [xR, yB]], ph, 0.85 - 0.6 * dip, C_CUR);
+    vBadge(ctx, `f₀ = ${(f0/1e3).toFixed(1)} kHz`, xL, yT - 20, 1, "center");
+    vBadge(ctx, "Notch Out", xR, yT - 20, 0.5, "center");
+
+    workingMsg = `At resonance f₀ = ${(f0/1e3).toFixed(1)} kHz, the shunt series LC leg drops to ~0 Ω, shunting the unwanted frequency straight to ground.`;
+  } else if (id === "peakdet") {
+    const vin = p.Vp * Math.sin(2 * Math.PI * 2 * tNorm);
+    const conducting = vin > 0.2 && Math.sin(2 * Math.PI * 2 * tNorm) > 0.7;
+    const vHold = p.Vp * (conducting ? 1.0 : 0.96);
+
+    const x0 = cx - 146, xOp = cx - 44, xD = cx + 18, xC = cx + 68, xR = cx + 132;
+    const yM = 104, yFb = 48, yB = 182;
+    S.vsrc(ctx, x0, yM - 9, `${p.Vp} V`, "ac");
+    S.wire(ctx, x0, yM + 5, x0, yB); S.gnd(ctx, x0, yB);
+    S.wire(ctx, x0, yM - 9, xOp - 24, yM - 9);
+    S.opamp(ctx, xOp, yM, "U1");
+    // Precision diode in feedback loop
+    S.diodeLine(ctx, xOp + 26, yM, xC, yM, conducting, C_CUR);
+    S.txt(ctx, "D₁", (xOp + 26 + xC) / 2, yM - 15, "center", 9.8, conducting ? C_CUR : MUTED);
+    S.dot(ctx, xC, yM); S.wire(ctx, xC, yM, xR, yM); S.term(ctx, xR, yM);
+    // Unity feedback from cap back to U1(-)
+    S.wire(ctx, xC, yM, xC, yFb); S.wire(ctx, xC, yFb, xOp - 38, yFb);
+    S.wire(ctx, xOp - 38, yFb, xOp - 38, yM + 10); S.wire(ctx, xOp - 38, yM + 10, xOp - 24, yM + 10);
+    // Hold cap and bleed resistor
+    S.capV(ctx, xC, yM, yB, `${p.C} µF`, "left"); S.gnd(ctx, xC, yB);
+    S.resV(ctx, xR, yM, yB, `${p.RL}k`, "right"); S.gnd(ctx, xR, yB);
+
+    if (conducting) drawCurrentFlow(ctx, [[xOp + 26, yM], [xC, yM], [xC, yB]], ph, 0.85, C_CUR);
+    vBadge(ctx, `Vpk = ${vHold.toFixed(1)} V`, xR, yM - 22, vHold, "center");
+
+    workingMsg = conducting
+      ? `Input exceeds held voltage: U₁ drives D₁ forward-biased, canceling its 0.7 V drop inside feedback to track ${vHold.toFixed(1)} V.`
+      : `Input below peak: D₁ turns OFF cleanly while C holds ${vHold.toFixed(1)} V with slow bleed through RL = ${p.RL} kΩ.`;
+  } else if (id === "diffamp") {
+    const gain = p.Rf / 10;
+    const vo = Math.max(-10.5, Math.min(10.5, gain * (p.V2 - p.V1)));
+
+    const xS = cx - 134, xN = cx - 32, xOp = cx + 32, xOut = cx + 128;
+    const yM = 104, yFb = 44, yB = 182;
+    S.opamp(ctx, xOp, yM, "U1");
+    S.resH(ctx, xS, xN, yM - 9, "R₁=10k"); S.txt(ctx, `${p.V1} V`, xS - 8, yM - 9, "right", 9.6, C_CUR);
+    S.resH(ctx, xS, xN, yM + 10, "R₁=10k", "bottom"); S.txt(ctx, `${p.V2} V`, xS - 8, yM + 10, "right", 9.6, C_NEG);
+    S.wire(ctx, xN, yM - 9, xOp - 24, yM - 9); S.dot(ctx, xN, yM - 9);
+    S.wire(ctx, xN, yM + 10, xOp - 24, yM + 10); S.dot(ctx, xN, yM + 10);
+    // Feedback Rf and reference Rf to GND
+    S.wire(ctx, xN, yM - 9, xN, yFb); S.resH(ctx, xN, xOut - 16, yFb, `Rf=${p.Rf}k`);
+    S.wire(ctx, xOut - 16, yFb, xOut - 16, yM); S.dot(ctx, xOut - 16, yM);
+    S.resV(ctx, xN, yM + 10, yB, `Rf=${p.Rf}k`, "left"); S.gnd(ctx, xN, yB);
+    S.wire(ctx, xOp + 26, yM, xOut, yM); S.term(ctx, xOut, yM);
+
+    drawCurrentFlow(ctx, [[xS, yM - 9], [xN, yM - 9], [xN, yFb], [xOut - 16, yFb]], ph, p.V1 / 5, C_CUR);
+    drawCurrentFlow(ctx, [[xS, yM + 10], [xN, yM + 10], [xN, yB]], ph, p.V2 / 5, C_NEG);
+    vBadge(ctx, `${vo.toFixed(2)} V`, xOut + 8, yM, vo, "left");
+
+    workingMsg = `Matched resistor bridge rejects common-mode voltage: Vout = (${p.Rf}/10)·(V₂ − V₁) = ${vo.toFixed(2)} V.`;
+  } else if (id === "hbridge") {
+    const D = p.D / 100, cyc = (tNorm * 3) % 1, pwmOn = cyc < D;
+    const fwd = p.dir >= 0;
+    const xL = cx - 72, xR = cx + 72, yTop = 32, yBot = 186, yM = 109;
+
+    S.wire(ctx, xL - 26, yTop, xR + 26, yTop, 1.6); S.txt(ctx, `+${p.Vcc} V`, cx, yTop - 12, "center", 10, C_POS);
+    S.wire(ctx, xL - 26, yBot, xR + 26, yBot, 1.6); S.txt(ctx, "GND", cx, yBot + 14, "center", 9.6, MUTED);
+    // Left half-bridge (Q1 high, Q3 low)
+    S.wire(ctx, xL, yTop, xL, 54); S.mosfetV(ctx, xL - 6, 72, "Q₁", pwmOn && fwd, "left");
+    S.wire(ctx, xL, 90, xL, 128); S.dot(ctx, xL, yM);
+    S.mosfetV(ctx, xL - 6, 146, "Q₃", pwmOn && !fwd, "left"); S.wire(ctx, xL, 164, xL, yBot);
+    // Right half-bridge (Q2 high, Q4 low)
+    S.wire(ctx, xR, yTop, xR, 54); S.mosfetV(ctx, xR + 6, 72, "Q₂", pwmOn && !fwd, "right");
+    S.wire(ctx, xR, 90, xR, 128); S.dot(ctx, xR, yM);
+    S.mosfetV(ctx, xR + 6, 146, "Q₄", pwmOn && fwd, "right"); S.wire(ctx, xR, 164, xR, yBot);
+    // DC Motor symbol in center
+    S.wire(ctx, xL, yM, cx - 22, yM); S.wire(ctx, cx + 22, yM, xR, yM);
+    ctx.fillStyle = COMP_FILL; ctx.strokeStyle = pwmOn ? (fwd ? C_CUR : C_NEG) : INK; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(cx, yM, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    S.txt(ctx, "M", cx, yM, "center", 12, INK);
+    clkPill(ctx, cx, yM - 34, pwmOn ? (fwd ? "FWD: 1" : "REV: 1") : "PWM: 0", pwmOn, "center");
+
+    if (pwmOn && fwd) {
+      drawCurrentFlow(ctx, [[xL, yTop], [xL, yM], [xR, yM], [xR, yBot]], ph, 0.85, C_CUR);
+    } else if (pwmOn && !fwd) {
+      drawCurrentFlow(ctx, [[xR, yTop], [xR, yM], [xL, yM], [xL, yBot]], ph, 0.85, C_NEG);
+    }
+    workingMsg = pwmOn
+      ? (fwd ? `Forward drive (Q₁ & Q₄ ON): +${(p.Vcc*D).toFixed(1)} V avg across motor (Duty ${p.D}%).` : `Reverse drive (Q₂ & Q₃ ON): −${(p.Vcc*D).toFixed(1)} V avg across motor (Duty ${p.D}%).`)
+      : `PWM OFF (freewheel interval): MOSFETs open, average motor voltage scales with duty cycle (${p.D}%).`;
+  } else if (id === "pwmcomp") {
+    const u = (tNorm * 2) % 1;
+    const tri = u < 0.5 ? (2 * p.Vtri * u) : (2 * p.Vtri * (1 - u));
+    const isHigh = p.Vref > tri;
+    const duty = Math.max(0, Math.min(100, (p.Vref / p.Vtri) * 100));
+
+    const xOp = cx, xOut = cx + 114, yM = 104;
+    S.opamp(ctx, xOp, yM, "C");
+    S.wire(ctx, cx - 86, yM - 9, xOp - 24, yM - 9); S.txt(ctx, `Tri (${p.Vtri} Vpk)`, cx - 92, yM - 9, "right", 9.6, C_NEG);
+    S.wire(ctx, cx - 86, yM + 10, xOp - 24, yM + 10); S.txt(ctx, `Vref = ${p.Vref.toFixed(2)} V`, cx - 92, yM + 10, "right", 9.6, C_CUR);
+    S.wire(ctx, xOp + 26, yM, xOut, yM); S.term(ctx, xOut, yM);
+    drawCurrentFlow(ctx, [[xOp + 26, yM], [xOut, yM]], ph, isHigh ? 0.9 : 0.0, C_CUR);
+    vBadge(ctx, isHigh ? `+${p.Vcc} V` : "0 V", xOut, yM - 22, isHigh ? p.Vcc : 0, "center");
+    clkPill(ctx, xOut, yM + 26, `D = ${duty.toFixed(0)}%`, isHigh, "center");
+
+    workingMsg = isHigh
+      ? `Vref (${p.Vref.toFixed(2)} V) > Tri (${tri.toFixed(2)} V): comparator snaps HIGH (+${p.Vcc} V), duty cycle = ${duty.toFixed(0)}%.`
+      : `Vref (${p.Vref.toFixed(2)} V) < Tri (${tri.toFixed(2)} V): comparator snaps LOW (0 V), duty cycle = ${duty.toFixed(0)}%.`;
+  } else if (id === "pifilter") {
+    const x0 = cx - 142, x1 = cx - 56, x2 = cx + 56, xR = cx + 132, yT = 76, yB = 180;
+    S.vsrc(ctx, x0, 128, "RF In", "ac");
+    S.wire(ctx, x0, 114, x0, yT); S.wire(ctx, x0, 142, x0, yB); S.gnd(ctx, x0, yB);
+    S.wire(ctx, x0, yT, x1, yT); S.dot(ctx, x1, yT);
+    S.capV(ctx, x1, yT, yB, `${p.C1} pF`, "left"); S.gnd(ctx, x1, yB);
+    S.indH(ctx, x1, x2, yT, `${p.L} nH`); S.dot(ctx, x2, yT);
+    S.capV(ctx, x2, yT, yB, `${p.C2} pF`, "right"); S.gnd(ctx, x2, yB);
+    S.wire(ctx, x2, yT, xR, yT); S.term(ctx, xR, yT);
+    S.resV(ctx, xR, yT, yB, "50 Ω", "right"); S.gnd(ctx, xR, yB);
+
+    drawCurrentFlow(ctx, [[x0, yT], [xR, yT], [xR, yB]], ph, 0.8, C_CUR);
+    vBadge(ctx, "Π-Match", cx, yT - 42, 1, "center");
+    S.txt(ctx, "Harmonic Rejection", cx, yB - 18, "center", 9.4, MUTED);
+
+    workingMsg = `Shunt C₁ (${p.C1} pF) – series L (${p.L} nH) – shunt C₂ (${p.C2} pF) forms a low-pass RF Pi-network transforming load impedance and suppressing harmonics.`;
   }
 
   document.getElementById("workingText").textContent = workingMsg;
@@ -2767,6 +2931,136 @@ function computeSim(id, p) {
       ]
     };
   }
+  if (id === "bandreject") {
+    const N = 160, f0 = 1 / (2 * Math.PI * Math.sqrt(p.L * 1e-6 * p.C * 1e-9));
+    const xs = [], y1 = [];
+    for (let i = 0; i < N; i++) {
+      const f = f0 * (0.2 + 2.6 * (i / (N - 1)));
+      const w = 2 * Math.PI * f;
+      const X = Math.abs(w * p.L * 1e-6 - 1 / (w * p.C * 1e-9));
+      const mag = X / Math.sqrt(p.R * p.R + X * X);
+      xs.push(f / 1e3); y1.push(20 * Math.log10(Math.max(0.01, mag)));
+    }
+    return {
+      title: `Notch Response (f₀ = ${(f0/1e3).toFixed(1)} kHz)`, xUnit: "kHz", yUnit: "dB", xs, timeDomain: false,
+      traces: [{ name: "|H(f)| (dB)", ys: y1, col: c1, lw: 1.9 }],
+      yMin: -36, yMax: 2, vMarker: f0 / 1e3,
+      kpis: [
+        { k: "f₀", v: `${(f0/1e3).toFixed(1)} kHz` },
+        { k: "R", v: `${p.R} Ω` },
+        { k: "L", v: `${p.L} µH` },
+        { k: "C", v: `${p.C} nF` }
+      ]
+    };
+  }
+  if (id === "peakdet") {
+    const N = 180, Tms = 40;
+    const tau = (p.RL * 1e3) * (p.C * 1e-6);
+    const xs = [], y1 = [], y2 = [];
+    let vh = 0;
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1);
+      const vin = p.Vp * Math.sin(2 * Math.PI * 2 * u);
+      if (vin > vh) vh = vin; else vh *= Math.exp(-(Tms / N * 1e-3) / Math.max(tau, 0.01));
+      xs.push(u * Tms); y1.push(vin); y2.push(vh);
+    }
+    return {
+      title: "Precision Peak Detector Tracking", xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "Vin (V)", ys: y1, col: c2, lw: 1.2 }, { name: "Vhold (V)", ys: y2, col: c1, lw: 1.9 }],
+      yMin: -p.Vp - 1, yMax: p.Vp + 2,
+      kpis: [
+        { k: "Vpk", v: `${p.Vp.toFixed(1)} V` },
+        { k: "τ", v: `${(p.RL*p.C).toFixed(0)} ms` },
+        { k: "Drop", v: "≈ 0 V" },
+        { k: "RL", v: `${p.RL} kΩ` }
+      ]
+    };
+  }
+  if (id === "diffamp") {
+    const N = 120, gain = p.Rf / 10;
+    const vo = Math.max(-10.5, Math.min(10.5, gain * (p.V2 - p.V1)));
+    const xs = [], y1 = [], y2 = [], y3 = [];
+    for (let i = 0; i < N; i++) {
+      xs.push((i / (N - 1)) * 10); y1.push(p.V1); y2.push(p.V2); y3.push(vo);
+    }
+    return {
+      title: "Difference Amplifier Output", xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [
+        { name: "Vout (V)", ys: y3, col: c1, lw: 2.0 },
+        { name: "V₁ (V)", ys: y1, col: c2, lw: 1.2 },
+        { name: "V₂ (V)", ys: y2, col: C_POS, lw: 1.2 }
+      ],
+      yMin: -12, yMax: 12,
+      kpis: [
+        { k: "V₂−V₁", v: `${(p.V2-p.V1).toFixed(2)} V` },
+        { k: "Gain", v: `${gain.toFixed(1)}×` },
+        { k: "Vout", v: `${vo.toFixed(2)} V` },
+        { k: "Rf", v: `${p.Rf} kΩ` }
+      ]
+    };
+  }
+  if (id === "hbridge") {
+    const N = 180, D = p.D / 100, sgn = p.dir >= 0 ? 1 : -1;
+    const xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1);
+      const on = ((u * 3) % 1) < D;
+      xs.push(u * 30); y1.push(on ? sgn * p.Vcc : 0); y2.push(sgn * p.Vcc * D);
+    }
+    return {
+      title: `H-Bridge Motor Drive (${sgn > 0 ? "FWD" : "REV"})`, xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "VMotor (V)", ys: y1, col: c1, lw: 1.9 }, { name: "Vavg (V)", ys: y2, col: C_POS, lw: 1.3 }],
+      yMin: -p.Vcc - 3, yMax: p.Vcc + 3,
+      kpis: [
+        { k: "Dir", v: sgn > 0 ? "FWD" : "REV" },
+        { k: "Duty", v: `${p.D}%` },
+        { k: "Vavg", v: `${(sgn*p.Vcc*D).toFixed(1)} V` },
+        { k: "Vsup", v: `${p.Vcc} V` }
+      ]
+    };
+  }
+  if (id === "pwmcomp") {
+    const N = 180, duty = Math.max(0, Math.min(100, (p.Vref / p.Vtri) * 100));
+    const xs = [], y1 = [], y2 = [];
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), cyc = (u * 2) % 1;
+      const tri = cyc < 0.5 ? (2 * p.Vtri * cyc) : (2 * p.Vtri * (1 - cyc));
+      xs.push(u * 20); y1.push(tri); y2.push(p.Vref > tri ? p.Vcc : 0);
+    }
+    return {
+      title: `PWM Generator (Duty = ${duty.toFixed(0)}%)`, xUnit: "ms", yUnit: "V", xs, timeDomain: true,
+      traces: [{ name: "PWM (V)", ys: y2, col: c1, lw: 1.9 }, { name: "Tri (V)", ys: y1, col: c2, lw: 1.3 }],
+      yMin: -1, yMax: p.Vcc + 2,
+      kpis: [
+        { k: "Duty", v: `${duty.toFixed(0)}%` },
+        { k: "Vref", v: `${p.Vref.toFixed(2)} V` },
+        { k: "Vtri", v: `${p.Vtri} V` },
+        { k: "VCC", v: `${p.Vcc} V` }
+      ]
+    };
+  }
+  if (id === "pifilter") {
+    const N = 160, xs = [], y1 = [];
+    for (let i = 0; i < N; i++) {
+      const fMHz = 1 + 29 * (i / (N - 1));
+      const w = 2 * Math.PI * fMHz * 1e6;
+      const L = p.L * 1e-9, C2 = p.C2 * 1e-12;
+      const zLoad = 1 / Math.sqrt(1/2500 + (w*C2)**2);
+      const att = 20 * Math.log10(Math.min(1, zLoad / Math.sqrt(zLoad**2 + (w*L)**2)));
+      xs.push(fMHz); y1.push(Math.max(-36, att));
+    }
+    return {
+      title: "RF Pi-Network Low-Pass Attenuation", xUnit: "MHz", yUnit: "dB", xs, timeDomain: false,
+      traces: [{ name: "|S₂₁| (dB)", ys: y1, col: c1, lw: 1.9 }],
+      yMin: -36, yMax: 2,
+      kpis: [
+        { k: "C₁", v: `${p.C1} pF` },
+        { k: "L", v: `${p.L} nH` },
+        { k: "C₂", v: `${p.C2} pF` },
+        { k: "Z₀", v: "50 Ω" }
+      ]
+    };
+  }
 }
 
 function drawPlot(sim, tNorm) {
@@ -2869,15 +3163,14 @@ function renderFrame() {
 }
 
 function tick(ts) {
+  if (!isPlaying) { rafId = null; return; }
   if (lastFrameTs === null) lastFrameTs = ts;
   const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
   lastFrameTs = ts;
-  if (isPlaying) {
-    animNorm = (animNorm + dt * 0.16) % 1.0;
-    chargePhase += dt * 42;
-    renderFrame();
-  }
-  requestAnimationFrame(tick);
+  animNorm = (animNorm + dt * 0.16) % 1.0;
+  chargePhase += dt * 42;
+  renderFrame();
+  rafId = requestAnimationFrame(tick);
 }
 
 function renderControls() {
@@ -2929,11 +3222,18 @@ function syncPlayIcon() {
 document.getElementById("playBtn").addEventListener("click", () => {
   isPlaying = !isPlaying;
   syncPlayIcon();
-  if (!isPlaying) renderFrame();
+  if (isPlaying) {
+    lastFrameTs = null;
+    if (rafId === null) rafId = requestAnimationFrame(tick);
+  } else {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    renderFrame();
+  }
 });
 
 document.getElementById("stopBtn").addEventListener("click", () => {
   isPlaying = false;
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
   animNorm = 0;
   chargePhase = 0;
   hoverNormX = null;
@@ -3070,6 +3370,7 @@ initState();
 renderTabs();
 renderControls();
 renderStaticMeta();
+syncPlayIcon();
 renderFrame();
 if (document.fonts) {
   Promise.all([
@@ -3077,7 +3378,6 @@ if (document.fonts) {
     document.fonts.ready
   ]).then(() => renderFrame()).catch(() => {});
 }
-requestAnimationFrame(tick);
 </script>
 </body>
 </html>
