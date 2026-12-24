@@ -954,11 +954,19 @@ const PLAY_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2
 const PAUSE_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg>';
 
 function postHeight() {
-  if (!isEmbed || !window.parent || window.parent === window) return;
+  if (!isEmbed) return;
   try {
-    const h = Math.ceil(document.getElementById("appWrap").scrollHeight) + 6;
-    window.parent.postMessage({ type: "ec-lab-resize", slug: reqSlug, height: h }, "*");
+    const wrap = document.getElementById("appWrap");
+    const h = Math.max(420, Math.ceil(wrap.getBoundingClientRect().height) + 10);
+    if (window.frameElement) {
+      window.frameElement.style.height = h + "px";
+    } else if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "ec-lab-resize", slug: reqSlug, height: h }, "*");
+    }
   } catch (e) {}
+}
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(() => postHeight()).observe(document.getElementById("appWrap"));
 }
 
 function syncPlayBtn() {
@@ -1080,7 +1088,7 @@ function loadChapterAndSelect(chId, slug) {
     if (found) selectCircuit(found);
   };
   if (window.__LAB_CH && window.__LAB_CH[chId]) done();
-  else loadScript("db_" + chId + ".js?v=29", done);
+  else loadScript("db_" + chId + ".js?v=30", done);
 }
 
 const tabsEl = document.getElementById("tabs");
@@ -1088,7 +1096,7 @@ if (isEmbed) {
   tabsEl.classList.add("hidden");
   loadChapterAndSelect(reqCh, reqSlug);
 } else {
-  loadScript("db_manifest.js?v=29", () => {
+  loadScript("db_manifest.js?v=30", () => {
     const mf = window.__LAB_MANIFEST || [];
     const sel = document.createElement("select");
     let initCh = reqCh, initSlug = reqSlug;
