@@ -237,6 +237,13 @@ function solveMnaCircuit(bsc, liveParams, numSteps = 120) {
 
   // State arrays for capacitors (prev voltage) and inductors (prev current)
   const capV = new Float64Array(parts.length);
+  const hasSource = parts.some(pt => ['vdc','vsin','vpulse','vsquare','vpwl','idc','isin','ifunc','vfunc'].includes(pt.t));
+  for (let pi = 0; pi < parts.length; pi++) {
+    if (parts[pi].t === 'cap') {
+      if (parts[pi].p && Number.isFinite(parts[pi].p.ic)) capV[pi] = parts[pi].p.ic;
+      else if (!hasSource && Number.isFinite(bsc.vRange)) capV[pi] = bsc.vRange;
+    }
+  }
   const indI = new Float64Array(parts.length);
   const nodeHistory = Array.from({ length: N + 1 }, () => new Float64Array(numSteps));
   const V = new Float64Array(N + 1); // V[0] = 0 always

@@ -25,9 +25,9 @@
   .cd-sim-frame { width: 100%; min-height: 780px; border: 0; border-radius: 10px; display: block; background: transparent; }
 </style>
 
-<script src="/electronics-circuits-lab/db_manifest.js?v=35"></script>
-<script src="/electronics-circuits-lab/sim_engine.js?v=35"></script>
-<script src="/electronics-circuits-lab/detail_content.js?v=35"></script>
+<script src="/electronics-circuits-lab/db_manifest.js?v=36"></script>
+<script src="/electronics-circuits-lab/sim_engine.js?v=36"></script>
+<script src="/electronics-circuits-lab/detail_content.js?v=36"></script>
 <script>
 (function() {
   const params = new URLSearchParams(window.location.search);
@@ -45,7 +45,7 @@
 
   const root = document.getElementById('cd-root');
   const script = document.createElement('script');
-  script.src = `/electronics-circuits-lab/db_${chId}.js?v=35`;
+  script.src = `/electronics-circuits-lab/db_${chId}.js?v=36`;
   script.onload = function() {
     const chList = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
     const circuit = chList.find(c => c.slug === cSlug) || chList[0];
@@ -75,7 +75,7 @@
       </div>
 
       <div class="cd-card" style="padding:0.5rem;">
-        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&embed=1&v=35" allowtransparency="true" allowfullscreen></iframe>
+        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&embed=1&v=36" allowtransparency="true" allowfullscreen></iframe>
       </div>
 
       <div class="cd-card">
@@ -90,9 +90,6 @@
       </div>
     `;
 
-    if (detailData.bomHtml) {
-      html += `<div class="cd-card"><h3>Bill of Materials (BOM) &amp; Net Connections</h3>${detailData.bomHtml}</div>`;
-    }
     if (detailData.appsHtml) {
       html += `<div class="cd-card"><h3>Practical Industry Applications &amp; Hardware Interfaces</h3>${detailData.appsHtml}</div>`;
     }
