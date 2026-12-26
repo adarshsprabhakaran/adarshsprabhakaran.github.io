@@ -17,11 +17,10 @@
     width: 100%;
     margin: 0 auto;
     font-family: inherit;
-    font-size: 0.8rem;
-    line-height: 1.48;
+    font-size: 1rem;
+    line-height: 1.55;
     color: #000000;
   }
-  #cd-root .katex { font-size: 0.88em; }
   html.dark #cd-root {
     color: #ffffff;
   }
@@ -49,7 +48,7 @@
     gap: 0.4rem;
     padding: 0.4rem 0.85rem;
     border-radius: 7px;
-    font-size: 0.72rem;
+    font-size: 0.85rem;
     font-weight: 600;
     text-decoration: none;
     border: 1px solid rgba(148,163,184,0.4);
@@ -81,15 +80,15 @@
   }
   .cd-card h2, .cd-card h3 {
     margin-top: 0;
-    margin-bottom: 0.65rem;
-    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.12rem;
     font-weight: 700;
     font-family: inherit;
     color: inherit;
   }
   #cd-root p, #cd-root li, #cd-root .cd-qa-ans, #cd-root .cd-qa summary {
-    font-size: 0.78rem;
-    line-height: 1.48;
+    font-size: 0.96rem;
+    line-height: 1.55;
   }
   .cd-desc {
     margin: 0 0 1rem;
@@ -113,7 +112,7 @@
     overflow-x: auto;
   }
   html.dark .cd-eq-item { background: #1e293b; color: #ffffff; }
-  .cd-eq-title { font-weight: 600; font-size: 0.74rem; margin-bottom: 0.35rem; opacity: 0.9; }
+  .cd-eq-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; opacity: 0.9; }
   .cd-two-col {
     display: grid;
     grid-template-columns: 1fr;
@@ -128,7 +127,7 @@
   .cd-tab {
     padding: 0.35rem 0.85rem;
     border-radius: 6px;
-    font-size: 0.74rem;
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
     border: 1px solid rgba(148,163,184,0.4);
@@ -142,7 +141,7 @@
     padding: 1rem;
     border-radius: 8px;
     overflow-x: auto;
-    font-size: 0.72rem;
+    font-size: 0.84rem;
     line-height: 1.5;
     background: #f8fafc;
     color: #000000;
@@ -150,7 +149,7 @@
     margin: 0;
   }
   html.dark .cd-pre { background: #020617; color: #ffffff; }
-  .cd-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+  .cd-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   .cd-table th, .cd-table td {
     padding: 0.55rem 0.65rem;
     border-bottom: 1px solid rgba(148,163,184,0.26);
@@ -197,16 +196,16 @@
     margin: 0.6rem 0.75rem 0;
     padding: 0.45rem 0.8rem;
     border-radius: 6px;
-    font-size: 0.74rem;
+    font-size: 0.88rem;
     font-weight: 600;
     background: rgba(37,99,235,0.14);
     border-left: 3px solid #2563eb;
   }
 </style>
 
-<script src="/electronics-circuits-lab/db_manifest.js?v=40"></script>
-<script src="/electronics-circuits-lab/sim_engine.js?v=40"></script>
-<script src="/electronics-circuits-lab/detail_content.js?v=40"></script>
+<script src="/electronics-circuits-lab/db_manifest.js?v=41"></script>
+<script src="/electronics-circuits-lab/sim_engine.js?v=41"></script>
+<script src="/electronics-circuits-lab/detail_content.js?v=41"></script>
 <script>
 (function() {
   const params = new URLSearchParams(window.location.search);
@@ -224,7 +223,7 @@
 
   const root = document.getElementById('cd-root');
   const script = document.createElement('script');
-  script.src = `/electronics-circuits-lab/db_${chId}.js?v=40`;
+  script.src = `/electronics-circuits-lab/db_${chId}.js?v=41`;
   script.onload = function() {
     const chList = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
     const circuit = chList.find(c => c.slug === cSlug) || chList[0];
@@ -246,7 +245,7 @@
     let html = `
       <div class="cd-nav">
         <a class="cd-btn" href="/techlab/electronics-circuits/#${anchor}">&larr; Back to Electronics Circuits</a>
-        <div style="font-weight:700; font-size: 0.72rem;">#${num}. ${escapeHtml(name)} <span style="opacity:0.7; font-weight:500; font-size: 0.72rem;">(${escapeHtml(cat)})</span></div>
+        <div style="font-weight:700; font-size: 0.85rem;">#${num}. ${escapeHtml(name)} <span style="opacity:0.7; font-weight:500; font-size: 0.85rem;">(${escapeHtml(cat)})</span></div>
         <div style="display:flex; gap:0.5rem;">
           ${prev ? `<a class="cd-btn" href="/techlab/electronics-circuits-detail/?c=${prev[1]}">&larr; Prev</a>` : ''}
           ${next ? `<a class="cd-btn" href="/techlab/electronics-circuits-detail/?c=${next[1]}">Next &rarr;</a>` : ''}
@@ -255,7 +254,7 @@
 
       <div class="cd-card" style="padding:0.5rem;">
         <div id="cd-active-banner" class="cd-banner"></div>
-        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&detail=1&v=40" allowtransparency="true" allowfullscreen></iframe>
+        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&detail=1&v=41" allowtransparency="true" allowfullscreen></iframe>
       </div>
 
       <div class="cd-card">

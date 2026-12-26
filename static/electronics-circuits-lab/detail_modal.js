@@ -2,7 +2,7 @@
   if (window.__ECL_MODAL_INIT) return;
   window.__ECL_MODAL_INIT = true;
 
-  const V = "40";
+  const V = "41";
   const loadedScripts = new Map();
   let prevOverflow = "";
   let isOpen = false;
@@ -147,8 +147,8 @@
         flex-direction: column;
         overflow: hidden;
         font-family: inherit;
-        font-size: 0.8rem;
-        line-height: 1.48;
+        font-size: 1rem;
+        line-height: 1.55;
         background: #ffffff;
         color: #000000;
         border: 1px solid rgba(148, 163, 184, 0.38);
@@ -160,14 +160,21 @@
         color: #ffffff;
         border-color: rgba(148, 163, 184, 0.28);
       }
-      #ecl-modal-box .katex { font-size: 0.88em; }
+      html.focus-mode #ecl-modal-box canvas,
+      #ecl-modal-box #ecl-m-schCanvas,
+      #ecl-modal-box #ecl-m-plotCanvas {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        height: 340px !important;
+      }
       .ecl-m-header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 0.65rem;
-        padding: 0.6rem 1rem;
+        gap: 0.75rem;
+        padding: 0.7rem 1.05rem;
         border-bottom: 1px solid rgba(148, 163, 184, 0.28);
         background: #f8fafc;
         flex-shrink: 0;
@@ -177,20 +184,20 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.55rem;
+        gap: 0.65rem;
         min-width: 0;
       }
-      .ecl-m-title { font-weight: 700; font-size: 0.86rem; line-height: 1.3; }
-      .ecl-m-cat { opacity: 0.72; font-weight: 500; font-size: 0.72rem; }
-      .ecl-m-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+      .ecl-m-title { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+      .ecl-m-cat { opacity: 0.72; font-weight: 500; font-size: 0.85rem; }
+      .ecl-m-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
       .ecl-m-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.3rem;
-        padding: 0.32rem 0.7rem;
+        gap: 0.35rem;
+        padding: 0.38rem 0.8rem;
         border-radius: 7px;
-        font-size: 0.72rem;
+        font-size: 0.85rem;
         font-weight: 600;
         border: 1px solid rgba(148, 163, 184, 0.42);
         background: transparent;
@@ -200,20 +207,20 @@
       }
       .ecl-m-btn:hover { background: rgba(37, 99, 235, 0.14); border-color: #2563eb; }
       .ecl-m-close {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         padding: 0;
-        font-size: 1.15rem;
+        font-size: 1.35rem;
         line-height: 1;
         border-radius: 8px;
         font-weight: 700;
       }
       .ecl-m-close:hover { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #ef4444; }
-      .ecl-m-body { flex: 1 1 auto; overflow-y: auto; padding: 0.9rem 1.15rem 1.8rem; }
+      .ecl-m-body { flex: 1 1 auto; overflow-y: auto; padding: 1rem 1.25rem 2rem; }
       .ecl-m-container { max-width: 1360px; width: 100%; margin: 0 auto; }
       .ecl-m-card {
-        margin: 0.85rem 0;
-        padding: 1rem 1.15rem;
+        margin: 1rem 0;
+        padding: 1.15rem 1.25rem;
         border-radius: 12px;
         border: 1px solid rgba(148, 163, 184, 0.3);
         background: #ffffff;
@@ -224,7 +231,7 @@
         color: #ffffff;
         border-color: rgba(148, 163, 184, 0.25);
       }
-      .ecl-m-card h3 { margin: 0 0 0.65rem; font-size: 0.9rem; font-weight: 700; font-family: inherit; }
+      .ecl-m-card h3 { margin: 0 0 0.75rem; font-size: 1.12rem; font-weight: 700; font-family: inherit; }
       .ecl-m-sim-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
       @media (min-width: 820px) {
         .ecl-m-sim-grid { grid-template-columns: 1.15fr 1fr; }
@@ -233,18 +240,18 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.74rem;
+        font-size: 0.88rem;
         font-weight: 600;
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.45rem;
         gap: 0.5rem;
       }
-      .ecl-m-sim-btns { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .ecl-m-sim-btns { display: inline-flex; align-items: center; gap: 0.38rem; }
       .ecl-m-sim-btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.25rem;
-        padding: 0.24rem 0.55rem;
-        font-size: 0.72rem;
+        gap: 0.3rem;
+        padding: 0.28rem 0.65rem;
+        font-size: 0.85rem;
         font-weight: 600;
         border-radius: 6px;
         border: 1px solid rgba(148, 163, 184, 0.42);
@@ -261,20 +268,20 @@
         background: transparent;
       }
       #ecl-m-plotCanvas { cursor: crosshair; }
-      #ecl-m-hover { font-size: 0.72rem; font-weight: 400; opacity: 0.85; }
+      #ecl-m-hover { font-size: 0.82rem; font-weight: 400; opacity: 0.85; }
       .ecl-m-controls {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 10px 18px;
-        margin-top: 0.75rem;
-        padding-top: 0.7rem;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px 20px;
+        margin-top: 0.85rem;
+        padding-top: 0.8rem;
         border-top: 1px solid rgba(148, 163, 184, 0.26);
       }
       .ecl-m-ctrl label {
         display: flex;
         justify-content: space-between;
-        font-size: 0.74rem;
-        margin-bottom: 2px;
+        font-size: 0.88rem;
+        margin-bottom: 3px;
       }
       .ecl-m-ctrl input[type="range"] {
         width: 100%;
@@ -284,53 +291,53 @@
       .ecl-m-readouts {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px 18px;
-        margin-top: 0.65rem;
-        padding-top: 0.55rem;
+        gap: 8px 20px;
+        margin-top: 0.75rem;
+        padding-top: 0.65rem;
         border-top: 1px solid rgba(148, 163, 184, 0.24);
-        font-size: 0.74rem;
+        font-size: 0.88rem;
         opacity: 0.92;
       }
       .ecl-m-banner {
         display: none;
-        margin: 0 0 0.65rem;
-        padding: 0.4rem 0.75rem;
+        margin: 0 0 0.7rem;
+        padding: 0.45rem 0.8rem;
         border-radius: 6px;
-        font-size: 0.74rem;
+        font-size: 0.88rem;
         font-weight: 600;
         background: rgba(37, 99, 235, 0.14);
         border-left: 3px solid #2563eb;
       }
       #ecl-modal-box p, #ecl-modal-box li, #ecl-modal-box .cd-qa-ans, #ecl-modal-box .cd-qa summary {
-        font-size: 0.78rem;
-        line-height: 1.48;
+        font-size: 0.96rem;
+        line-height: 1.55;
       }
-      #ecl-modal-box .cd-eq-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+      #ecl-modal-box .cd-eq-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
       @media (min-width: 820px) { #ecl-modal-box .cd-eq-grid { grid-template-columns: repeat(2, 1fr); } }
-      #ecl-modal-box .cd-eq-item { padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); background: #f8fafc; overflow-x: auto; }
+      #ecl-modal-box .cd-eq-item { padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); background: #f8fafc; overflow-x: auto; }
       html.dark #ecl-modal-box .cd-eq-item { background: #1e293b; color: #ffffff; }
-      #ecl-modal-box .cd-eq-title { font-weight: 600; font-size: 0.74rem; margin-bottom: 0.3rem; opacity: 0.9; }
-      #ecl-modal-box .cd-two-col { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      #ecl-modal-box .cd-eq-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; opacity: 0.9; }
+      #ecl-modal-box .cd-two-col { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
       @media (min-width: 900px) { #ecl-modal-box .cd-two-col { grid-template-columns: 1fr 1.2fr; } }
-      #ecl-modal-box .cd-list { margin: 0; padding-left: 1.15rem; }
-      #ecl-modal-box .cd-list li { margin-bottom: 0.5rem; }
-      #ecl-modal-box .cd-tabs { display: flex; gap: 0.45rem; margin-bottom: 0.65rem; flex-wrap: wrap; align-items: center; }
-      #ecl-modal-box .cd-tab { padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(148,163,184,0.4); background: transparent; color: inherit; font-family: inherit; }
+      #ecl-modal-box .cd-list { margin: 0; padding-left: 1.2rem; }
+      #ecl-modal-box .cd-list li { margin-bottom: 0.6rem; }
+      #ecl-modal-box .cd-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; align-items: center; }
+      #ecl-modal-box .cd-tab { padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(148,163,184,0.4); background: transparent; color: inherit; font-family: inherit; }
       #ecl-modal-box .cd-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
-      #ecl-modal-box .cd-pre { padding: 0.85rem; border-radius: 8px; overflow-x: auto; font-size: 0.72rem; line-height: 1.45; background: #f8fafc; color: #000000; border: 1px solid rgba(148,163,184,0.28); margin: 0; }
+      #ecl-modal-box .cd-pre { padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5; background: #f8fafc; color: #000000; border: 1px solid rgba(148,163,184,0.28); margin: 0; }
       html.dark #ecl-modal-box .cd-pre { background: #020617; color: #ffffff; }
-      #ecl-modal-box .cd-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
-      #ecl-modal-box .cd-table th, #ecl-modal-box .cd-table td { padding: 0.45rem 0.55rem; border-bottom: 1px solid rgba(148,163,184,0.26); text-align: left; vertical-align: top; }
-      #ecl-modal-box .cd-problem { padding: 0.85rem 0.95rem; border-radius: 9px; border: 1px solid rgba(148,163,184,0.3); margin-bottom: 0.75rem; background: #f8fafc; }
+      #ecl-modal-box .cd-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      #ecl-modal-box .cd-table th, #ecl-modal-box .cd-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid rgba(148,163,184,0.26); text-align: left; vertical-align: top; }
+      #ecl-modal-box .cd-problem { padding: 1rem 1.1rem; border-radius: 9px; border: 1px solid rgba(148,163,184,0.3); margin-bottom: 0.9rem; background: #f8fafc; }
       html.dark #ecl-modal-box .cd-problem { background: #1e293b; color: #ffffff; }
-      #ecl-modal-box .cd-prob-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; font-size: 0.78rem; }
-      #ecl-modal-box .cd-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.32rem 0.75rem; border-radius: 7px; font-size: 0.72rem; font-weight: 600; border: 1px solid rgba(148,163,184,0.4); cursor: pointer; background: transparent; color: inherit; font-family: inherit; }
+      #ecl-modal-box .cd-prob-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.55rem; font-size: 0.95rem; }
+      #ecl-modal-box .cd-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.85rem; border-radius: 7px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(148,163,184,0.4); cursor: pointer; background: transparent; color: inherit; font-family: inherit; }
       #ecl-modal-box .cd-btn-primary { background: #2563eb; color: #ffffff !important; border-color: #2563eb; }
-      #ecl-modal-box .cd-step { margin: 0.3rem 0; overflow-x: auto; }
-      #ecl-modal-box .cd-qa { margin-bottom: 0.6rem; padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: #f8fafc; }
+      #ecl-modal-box .cd-step { margin: 0.35rem 0; overflow-x: auto; }
+      #ecl-modal-box .cd-qa { margin-bottom: 0.7rem; padding: 0.7rem 0.95rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: #f8fafc; }
       html.dark #ecl-modal-box .cd-qa { background: #1e293b; color: #ffffff; }
       #ecl-modal-box .cd-qa summary { cursor: pointer; font-weight: 600; }
-      #ecl-modal-box .cd-qa-ans { margin-top: 0.45rem; opacity: 0.95; }
+      #ecl-modal-box .cd-qa-ans { margin-top: 0.55rem; opacity: 0.95; }
     `;
     document.head.appendChild(style);
   }
@@ -399,7 +406,9 @@
 
   if (typeof MutationObserver !== "undefined") {
     new MutationObserver(() => {
-      if (isOpen && modalCircuit && !modalPlaying) renderModalSim();
+      if (isOpen && modalCircuit && !modalPlaying) {
+        requestAnimationFrame(() => renderModalSim());
+      }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
 
@@ -506,7 +515,7 @@
 
       <div class="ecl-m-card">
         <h3>Working Principle &amp; Key Equations</h3>
-        <p style="margin:0 0 0.8rem;">${escapeHtml(c.desc || "")}</p>
+        <p style="margin:0 0 0.9rem;">${escapeHtml(c.desc || "")}</p>
         <div class="cd-eq-grid">${detailData.equationsHtml || ""}</div>
       </div>
 

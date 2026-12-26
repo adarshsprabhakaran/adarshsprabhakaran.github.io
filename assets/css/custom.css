@@ -118,7 +118,7 @@ html.focus-mode.dark main {
 }
 
 /* Hide ALL background canvases, background SVGs/PNGs, and hero overlays site-wide (keep RF & Audio canvases) */
-html.focus-mode canvas:not(#rf-app canvas):not(.aa-fig canvas),
+html.focus-mode canvas:not(#rf-app canvas):not(.aa-fig canvas):not(#ecl-modal-box canvas):not(#cd-root canvas),
 html.focus-mode img[src*="background"],
 html.focus-mode [id*="background"],
 html.focus-mode [class*="hero_background"],
