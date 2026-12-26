@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
 <style>
   :root {
+    --ui-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --latex: "KaTeX_Main", "Computer Modern", "CMU Serif", "Latin Modern Roman", serif;
     --ink: #000000;
     --muted: #111827;
@@ -40,16 +41,16 @@
     margin: 0; padding: 0;
     background: var(--card-bg);
     color: var(--ink);
-    font-family: var(--latex);
+    font-family: var(--ui-font);
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   .wrap { padding: 12px 16px 14px; background: transparent; }
   .tabs { display: flex; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 10px; align-items: center; }
   .tabs.hidden { display: none; }
-  .tabs select { font-family: var(--latex); font-size: 13px; background: var(--btn-bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; max-width: 100%; }
+  .tabs select { font-family: var(--ui-font); font-size: 13px; background: var(--btn-bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; max-width: 100%; }
   .fig-grid { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
   html.is-fullscreen .fig-grid { grid-template-columns: 1.18fr 1fr; gap: 24px; }
   .fig-cap { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 5px; gap: 8px; }
@@ -65,41 +66,59 @@
   html.is-fullscreen .wrap { min-height: 100vh; padding: 20px 28px; display: flex; flex-direction: column; justify-content: center; }
   html.is-fullscreen #schCanvas, html.is-fullscreen #plotCanvas { height: min(48vh, 440px); }
   html.is-fullscreen .fig-grid { gap: 24px; }
-  .working-box { margin-top: 8px; padding: 7px 10px; border-left: 2.5px solid var(--trace1); background: var(--wk-bg); font-family: var(--latex); font-size: 12.6px; color: var(--ink); border-radius: 0 4px 4px 0; }
+  .working-box { margin-top: 8px; padding: 7px 10px; border-left: 2.5px solid var(--trace1); background: var(--wk-bg); font-family: var(--ui-font); font-size: 12.6px; color: var(--ink); border-radius: 0 4px 4px 0; }
   .working-box .wk-label { color: var(--trace1); font-weight: 700; margin-right: 4px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px 18px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
-  .ctrl label { display: flex; justify-content: space-between; font-family: var(--latex); font-size: 12.5px; color: var(--ink); margin-bottom: 3px; }
+  .ctrl label { display: flex; justify-content: space-between; font-family: var(--ui-font); font-size: 12.5px; color: var(--ink); margin-bottom: 3px; }
   .ctrl label strong { font-weight: 700; color: var(--ink); }
   .ctrl input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: var(--slider-track); outline: none; margin: 6px 0 2px; cursor: pointer; }
   .ctrl input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: none; cursor: pointer; }
   .ctrl input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: none; cursor: pointer; }
-  .readout-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); font-family: var(--latex); font-size: 12.6px; color: var(--muted); }
+  .readout-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); font-family: var(--ui-font); font-size: 12.6px; color: var(--muted); }
   .readout-strip span strong { color: var(--ink); font-weight: 700; }
-.eye-btn{background:#2563eb !important;border-color:#2563eb !important;color:#ffffff !important;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
-.eye-btn:hover{background:#1d4ed8 !important;border-color:#1d4ed8 !important;}
+  .eye-btn{background:#2563eb !important;border-color:#2563eb !important;color:#ffffff !important;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+  .eye-btn:hover{background:#1d4ed8 !important;border-color:#1d4ed8 !important;}
 </style>
 
 <style id="embed-compact-style">
-  body.embed-compact #scopeCanvas,
-  body.embed-compact .scope-wrap,
-  body.embed-compact .oscilloscope-panel,
-  body.embed-compact #sliders,
-  body.embed-compact .sliders-grid,
-  body.embed-compact .kpi-strip,
-  body.embed-compact #kpiStrip,
-  body.embed-compact .op-box,
-  body.embed-compact #opBox,
-  body.embed-compact a[href*="detail"],
-  body.embed-compact #btnDetail,
-  body.embed-compact .btn-detail { display: none !important; }
+  body.embed-compact .tabs,
+  body.embed-compact .fig-block:nth-child(2),
+  body.embed-compact #plotCanvas,
+  body.embed-compact #controls,
+  body.embed-compact #readouts,
+  body.embed-compact .readout-strip,
+  body.embed-compact #workingBox,
+  body.embed-compact .working-box,
+  body.embed-compact #detailBtn,
+  body.embed-compact .eye-btn { display: none !important; }
+  body.embed-compact .fig-grid,
+  body.embed-compact .grid-2 { grid-template-columns: 1fr !important; }
+  body.embed-compact #schCanvas { height: 356px; }
+
+  body.detail-mode .tabs,
+  body.detail-mode #detailBtn,
+  body.detail-mode .eye-btn { display: none !important; }
+  @media (min-width: 820px) {
+    body.detail-mode .fig-grid { grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    body.detail-mode #schCanvas,
+    body.detail-mode #plotCanvas { height: 380px; }
+  }
 </style>
 <script>
-  if (new URLSearchParams(window.location.search).get('embed') === '1') {
-    document.addEventListener('DOMContentLoaded', () => {
-      document.body.classList.add('embed-compact');
-      if (window.frameElement) window.frameElement.style.height = '380px';
+  (function() {
+    var usp = new URLSearchParams(window.location.search);
+    var isEmb = usp.get('embed') === '1';
+    var isDet = usp.get('detail') === '1';
+    document.addEventListener('DOMContentLoaded', function() {
+      if (isEmb) {
+        document.body.classList.add('embed-compact');
+        if (window.frameElement) window.frameElement.style.height = '430px';
+      } else if (isDet) {
+        document.body.classList.add('detail-mode');
+        if (window.frameElement) window.frameElement.style.height = '680px';
+      }
     });
-  }
+  })();
 </script>
 </head>
 <body>
@@ -112,7 +131,7 @@
         <div class="anim-controls">
           <button class="anim-btn" id="playBtn" type="button" aria-label="Play" title="Play"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg></button>
           <button class="anim-btn" id="stopBtn" type="button" aria-label="Stop" title="Stop"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="0.8"/></svg></button>
-          <a class="anim-btn eye-btn" id="detailBtn" href="detail.html" target="_blank" rel="noopener" aria-label="Open detailed engineering page" title="Open Detailed Engineering Page (Application Notes, Interfaces & Interactive Problems)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a>
+          <a class="anim-btn eye-btn" id="detailBtn" href="/techlab/electronics-circuits-detail/" target="_blank" rel="noopener" aria-label="Open detailed engineering page" title="Open Detailed Engineering Page (Application Notes, Interfaces & Interactive Problems)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a>
           <button class="anim-btn" id="fsBtn" type="button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.5V1.5h3M10.5 4.5V1.5h-3M1.5 7.5v3h3M10.5 7.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
@@ -130,14 +149,13 @@
   <div class="controls" id="controls"></div>
   <div class="readout-strip" id="readouts"></div>
 </div>
-<script src="sim_engine.js?v=37"></script>
+<script src="sim_engine.js?v=38"></script>
 <script>
 
 function syncTheme() {
   const _dBtn = document.getElementById("detailBtn");
-  if (_dBtn && typeof activeCircuit !== "undefined" && activeCircuit && activeCircuit.slug) {
-    const _dk = document.documentElement.classList.contains("dark");
-    _dBtn.href = "detail.html?c=" + encodeURIComponent(activeCircuit.slug) + "&theme=" + (_dk ? "dark" : "light");
+  if (_dBtn && typeof current !== "undefined" && current && current.slug) {
+    _dBtn.href = "/techlab/electronics-circuits-detail/?c=" + encodeURIComponent(current.slug);
   }
   let dark = false;
   try {
@@ -166,6 +184,7 @@ try {
 // Core MNA solver, KCL current flow, schematic & oscilloscope loaded from sim_engine.js
 const paramsURL = new URLSearchParams(window.location.search);
 const isEmbed = paramsURL.get("embed") === "1";
+const isDetail = paramsURL.get("detail") === "1";
 const reqSlug = paramsURL.get("circuit");
 const reqCh = paramsURL.get("ch") || "ch0";
 let current = null;
@@ -186,10 +205,11 @@ const PLAY_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2
 const PAUSE_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg>';
 
 function postHeight() {
-  if (!isEmbed) return;
+  if (!isEmbed && !isDetail) return;
   try {
     const wrap = document.getElementById("appWrap");
-    const h = Math.max(780, Math.ceil(wrap.getBoundingClientRect().height) + 10);
+    const floor = isEmbed ? 430 : 680;
+    const h = Math.max(floor, Math.ceil(wrap.getBoundingClientRect().height) + 10);
     if (window.frameElement) window.frameElement.style.height = h + "px";
   } catch (e) {}
 }
@@ -218,10 +238,12 @@ function renderOnce() {
   if (!current) return;
   const s = sizeCanvas(schCanvas);
   drawBscSchematic(s.ctx, s.w, s.h, current, liveParams, phase, isPlaying, isDark);
-  lastSim = evalBscCircuit(current, liveParams, phase);
-  const p = sizeCanvas(plotCanvas);
-  drawPlot(p.ctx, p.w, p.h, lastSim, isDark, hoverIdx);
-  document.getElementById("readouts").innerHTML = lastSim.kpis.map(([k, v]) => "<span>" + k + ": <strong>" + v + "</strong></span>").join("");
+  if (!isEmbed) {
+    lastSim = evalBscCircuit(current, liveParams, phase);
+    const p = sizeCanvas(plotCanvas);
+    drawPlot(p.ctx, p.w, p.h, lastSim, isDark, hoverIdx);
+    document.getElementById("readouts").innerHTML = lastSim.kpis.map(([k, v]) => "<span>" + k + ": <strong>" + v + "</strong></span>").join("");
+  }
 }
 
 function tick(ts) {
@@ -275,8 +297,7 @@ plotCanvas.addEventListener("mouseleave", () => {
 function selectCircuit(c) {
   const dBtn = document.getElementById("detailBtn");
   if (dBtn && c && c.slug) {
-    const isDk = document.documentElement.classList.contains("dark");
-    dBtn.href = "detail.html?c=" + encodeURIComponent(c.slug) + "&theme=" + (isDk ? "dark" : "light");
+    dBtn.href = "/techlab/electronics-circuits-detail/?c=" + encodeURIComponent(c.slug);
   }
   current = c;
   liveParams = Object.create(null);
@@ -321,15 +342,15 @@ function loadChapterAndSelect(chId, slug) {
     if (found) selectCircuit(found);
   };
   if (window.__LAB_CH && window.__LAB_CH[chId]) done();
-  else loadScript("db_" + chId + ".js?v=37", done);
+  else loadScript("db_" + chId + ".js?v=38", done);
 }
 
 const tabsEl = document.getElementById("tabs");
-if (isEmbed) {
+if (isEmbed || isDetail) {
   tabsEl.classList.add("hidden");
   loadChapterAndSelect(reqCh, reqSlug);
 } else {
-  loadScript("db_manifest.js?v=37", () => {
+  loadScript("db_manifest.js?v=38", () => {
     const mf = window.__LAB_MANIFEST || [];
     const sel = document.createElement("select");
     let initCh = reqCh, initSlug = reqSlug;
@@ -349,6 +370,32 @@ if (isEmbed) {
   });
 }
 window.addEventListener("resize", () => { if (!isPlaying) renderOnce(); postHeight(); });
+window.addEventListener("message", (ev) => {
+  if (!ev || !ev.data || ev.data.type !== "ECL_APPLY_PRESET" || !current) return;
+  const p = ev.data.params || {};
+  const ctrls = document.getElementById("controls");
+  const inputs = ctrls ? ctrls.querySelectorAll('input[type="range"]') : [];
+  let idx = 0;
+  for (const sl of current.sliders) {
+    const k = sl.id + "." + sl.prop;
+    if (Object.prototype.hasOwnProperty.call(p, k)) {
+      liveParams[k] = Number(p[k]);
+      if (inputs[idx]) {
+        inputs[idx].value = liveParams[k];
+        const st = inputs[idx].previousElementSibling && inputs[idx].previousElementSibling.querySelector("strong");
+        if (st) st.textContent = fmtEng(liveParams[k], sl.unit);
+      }
+    }
+    idx++;
+  }
+  if (typeof ev.data.phase === "number") phase = ev.data.phase;
+  if (ev.data.play) {
+    if (!isPlaying) startAnim();
+    else renderOnce();
+  } else {
+    renderOnce();
+  }
+});
 
 </script>
 </body>

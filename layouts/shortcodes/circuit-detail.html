@@ -3,31 +3,201 @@
 </div>
 
 <style>
-  .cd-root { font-family: inherit; color: #111827; }
-  html.dark .cd-root { color: #ffffff; }
-  .cd-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: rgba(248,250,252,0.7); }
-  html.dark .cd-nav { background: rgba(15,23,42,0.75); border-color: rgba(148,163,184,0.25); }
-  .cd-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 7px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(148,163,184,0.35); cursor: pointer; background: transparent; color: inherit; }
+  article,
+  article > header,
+  article > section,
+  article > section > div,
+  .article-content,
+  .max-w-prose {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  #cd-root {
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    font-family: inherit;
+    color: #000000;
+  }
+  html.dark #cd-root {
+    color: #ffffff;
+  }
+  .cd-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(148,163,184,0.34);
+    background: #ffffff;
+    color: #000000;
+  }
+  html.dark .cd-nav {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: rgba(148,163,184,0.28);
+  }
+  .cd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(148,163,184,0.4);
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+  }
   .cd-btn:hover { background: rgba(37,99,235,0.12); border-color: #2563eb; }
-  .cd-btn-primary { background: #2563eb; color: #ffffff !important; border-color: #2563eb; }
+  .cd-btn-primary {
+    background: #2563eb;
+    color: #ffffff !important;
+    border-color: #2563eb;
+  }
   .cd-btn-primary:hover { background: #1d4ed8; }
-  .cd-card { margin: 1.25rem 0; padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(148,163,184,0.3); background: #ffffff; }
-  html.dark .cd-card { background: #0f172a; border-color: rgba(148,163,184,0.25); }
-  .cd-card h2, .cd-card h3 { margin-top: 0; font-family: inherit; }
-  .cd-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
-  .cd-tab { padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(148,163,184,0.35); background: transparent; color: inherit; }
+  .cd-card {
+    margin: 1.25rem 0;
+    padding: 1.25rem 1.35rem;
+    border-radius: 12px;
+    border: 1px solid rgba(148,163,184,0.32);
+    background: #ffffff;
+    color: #000000;
+    font-family: inherit;
+  }
+  html.dark .cd-card {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: rgba(148,163,184,0.26);
+  }
+  .cd-card h2, .cd-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    font-family: inherit;
+    color: inherit;
+  }
+  .cd-desc {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+    color: #111827;
+  }
+  html.dark .cd-desc { color: #f1f5f9; }
+  .cd-eq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  @media (min-width: 820px) {
+    .cd-eq-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .cd-eq-item {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148,163,184,0.28);
+    background: #f8fafc;
+    overflow-x: auto;
+  }
+  html.dark .cd-eq-item { background: #1e293b; color: #ffffff; }
+  .cd-eq-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; opacity: 0.9; }
+  .cd-two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .cd-two-col { grid-template-columns: 1fr 1.2fr; }
+  }
+  .cd-list { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+  .cd-list li { margin-bottom: 0.65rem; }
+  .cd-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .cd-tab {
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(148,163,184,0.4);
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+  }
   .cd-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
-  .cd-pre { position: relative; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; background: #f8fafc; color: #0f172a; border: 1px solid rgba(148,163,184,0.28); }
-  html.dark .cd-pre { background: #020617; color: #e2e8f0; }
+  .cd-pre {
+    position: relative;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    background: #f8fafc;
+    color: #000000;
+    border: 1px solid rgba(148,163,184,0.28);
+    margin: 0;
+  }
+  html.dark .cd-pre { background: #020617; color: #ffffff; }
   .cd-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  .cd-table th, .cd-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid rgba(148,163,184,0.25); text-align: left; }
-  .cd-problem { padding: 0.9rem 1rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); margin-bottom: 0.85rem; }
-  .cd-sim-frame { width: 100%; min-height: 780px; border: 0; border-radius: 10px; display: block; background: transparent; }
+  .cd-table th, .cd-table td {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid rgba(148,163,184,0.26);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cd-problem {
+    padding: 1rem 1.1rem;
+    border-radius: 9px;
+    border: 1px solid rgba(148,163,184,0.3);
+    margin-bottom: 0.9rem;
+    background: #f8fafc;
+  }
+  html.dark .cd-problem { background: #1e293b; color: #ffffff; }
+  .cd-prob-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+  .cd-step { margin: 0.35rem 0; overflow-x: auto; }
+  .cd-qa {
+    margin-bottom: 0.7rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148,163,184,0.3);
+    background: #f8fafc;
+  }
+  html.dark .cd-qa { background: #1e293b; color: #ffffff; }
+  .cd-qa summary { cursor: pointer; font-weight: 600; line-height: 1.45; }
+  .cd-qa-ans { margin-top: 0.55rem; line-height: 1.55; opacity: 0.95; }
+  .cd-sim-frame {
+    width: 100%;
+    height: 680px;
+    border: 0;
+    border-radius: 10px;
+    display: block;
+    background: transparent;
+  }
+  .cd-banner {
+    display: none;
+    margin: 0.6rem 0.75rem 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(37,99,235,0.14);
+    border-left: 3px solid #2563eb;
+  }
 </style>
 
-<script src="/electronics-circuits-lab/db_manifest.js?v=37"></script>
-<script src="/electronics-circuits-lab/sim_engine.js?v=37"></script>
-<script src="/electronics-circuits-lab/detail_content.js?v=37"></script>
+<script src="/electronics-circuits-lab/db_manifest.js?v=38"></script>
+<script src="/electronics-circuits-lab/sim_engine.js?v=38"></script>
+<script src="/electronics-circuits-lab/detail_content.js?v=38"></script>
 <script>
 (function() {
   const params = new URLSearchParams(window.location.search);
@@ -39,13 +209,13 @@
     document.getElementById('cd-loading').textContent = 'Circuit not found.';
     return;
   }
-  const [num, cSlug, chId, name, cat] = entry;
+  const [num, cSlug, chId] = entry;
   const prev = idx > 0 ? manifest[idx - 1] : null;
   const next = idx < manifest.length - 1 ? manifest[idx + 1] : null;
 
   const root = document.getElementById('cd-root');
   const script = document.createElement('script');
-  script.src = `/electronics-circuits-lab/db_${chId}.js?v=37`;
+  script.src = `/electronics-circuits-lab/db_${chId}.js?v=38`;
   script.onload = function() {
     const chList = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
     const circuit = chList.find(c => c.slug === cSlug) || chList[0];
@@ -60,22 +230,29 @@
   function renderDetailPage(root, c, entry, prev, next) {
     const [num, cSlug, chId, name, cat] = entry;
     const anchor = `${num}-${cSlug}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-    const detailData = window.buildCircuitDetailContent ? window.buildCircuitDetailContent(c) : {};
+    const detailData = window.buildCircuitDetailContent ? window.buildCircuitDetailContent(c, window.__ECL_ENGINE || null) : {};
     const ltspiceCode = window.generateLtspiceNetlist ? window.generateLtspiceNetlist(c) : '';
     const pythonCode = window.generatePythonScript ? window.generatePythonScript(c) : '';
 
     let html = `
       <div class="cd-nav">
-        <a class="cd-btn" href="/techlab/electronics-circuits/#${anchor}">← Back to Circuit #${num}</a>
-        <div style="font-weight:700; font-size:1.05rem;">#${num}. ${name} <span style="opacity:0.65; font-weight:500; font-size:0.85rem;">(${cat})</span></div>
+        <a class="cd-btn" href="/techlab/electronics-circuits/#${anchor}">&larr; Back to Electronics Circuits</a>
+        <div style="font-weight:700; font-size:1.08rem;">#${num}. ${escapeHtml(name)} <span style="opacity:0.7; font-weight:500; font-size:0.86rem;">(${escapeHtml(cat)})</span></div>
         <div style="display:flex; gap:0.5rem;">
-          ${prev ? `<a class="cd-btn" href="/techlab/electronics-circuits-detail/?c=${prev[1]}">← Prev</a>` : ''}
-          ${next ? `<a class="cd-btn" href="/techlab/electronics-circuits-detail/?c=${next[1]}">Next →</a>` : ''}
+          ${prev ? `<a class="cd-btn" href="/techlab/electronics-circuits-detail/?c=${prev[1]}">&larr; Prev</a>` : ''}
+          ${next ? `<a class="cd-btn" href="/techlab/electronics-circuits-detail/?c=${next[1]}">Next &rarr;</a>` : ''}
         </div>
       </div>
 
       <div class="cd-card" style="padding:0.5rem;">
-        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&v=37" allowtransparency="true" allowfullscreen></iframe>
+        <div id="cd-active-banner" class="cd-banner"></div>
+        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&detail=1&v=38" allowtransparency="true" allowfullscreen></iframe>
+      </div>
+
+      <div class="cd-card">
+        <h3>Working Principle &amp; Key Equations</h3>
+        <p class="cd-desc">${escapeHtml(c.desc || '')}</p>
+        <div class="cd-eq-grid">${detailData.equationsHtml || ''}</div>
       </div>
 
       <div class="cd-card">
@@ -88,17 +265,25 @@
         <pre id="cd-code-cir" class="cd-pre"><code>${escapeHtml(ltspiceCode)}</code></pre>
         <pre id="cd-code-py" class="cd-pre" style="display:none;"><code>${escapeHtml(pythonCode)}</code></pre>
       </div>
-    `;
 
-    if (detailData.appsHtml) {
-      html += `<div class="cd-card"><h3>Practical Industry Applications &amp; Hardware Interfaces</h3>${detailData.appsHtml}</div>`;
-    }
-    if (detailData.problemsHtml) {
-      html += `<div class="cd-card"><h3>Worked Numerical Problems</h3>${detailData.problemsHtml}</div>`;
-    }
-    if (detailData.interviewHtml) {
-      html += `<div class="cd-card"><h3>GATE &amp; Core Technical Interview Questions</h3>${detailData.interviewHtml}</div>`;
-    }
+      <div class="cd-card">
+        <h3>Practical Industry Applications &amp; Hardware Interfaces</h3>
+        <div class="cd-two-col">
+          <div>${detailData.appsHtml || ''}</div>
+          <div style="overflow-x:auto;">${detailData.interfacesHtml || ''}</div>
+        </div>
+      </div>
+
+      <div class="cd-card">
+        <h3>Worked Numerical Problems</h3>
+        ${detailData.problemsHtml || ''}
+      </div>
+
+      <div class="cd-card">
+        <h3>GATE &amp; Core Technical Interview Questions</h3>
+        ${detailData.interviewHtml || ''}
+      </div>
+    `;
 
     root.innerHTML = html;
 
@@ -127,15 +312,44 @@
       });
     }
 
-    // Re-render KaTeX if available
-    if (window.renderMathInElement) {
-      window.renderMathInElement(root, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ]
+    // Animate Problem on Simulator buttons
+    root.querySelectorAll('.cd-anim-prob').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const iframe = document.getElementById('cd-sim-iframe');
+        const banner = document.getElementById('cd-active-banner');
+        let preset = { params: {}, phase: 0.2 };
+        try { preset = JSON.parse(btn.getAttribute('data-preset') || '{}'); } catch (e) {}
+        if (banner) {
+          banner.textContent = 'Active Problem Simulation: ' + (btn.getAttribute('data-label') || '');
+          banner.style.display = 'block';
+        }
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage({
+            type: 'ECL_APPLY_PRESET',
+            params: preset.params || {},
+            phase: typeof preset.phase === 'number' ? preset.phase : 0.2,
+            play: true
+          }, '*');
+          iframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
+    });
+
+    // Render KaTeX equations (retry briefly if deferred script loads later)
+    function runKatex(tries) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(root, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } else if (tries > 0) {
+        setTimeout(() => runKatex(tries - 1), 150);
+      }
     }
+    runKatex(20);
   }
 
   function escapeHtml(s) {
