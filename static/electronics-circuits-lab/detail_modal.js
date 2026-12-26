@@ -2,10 +2,24 @@
   if (window.__ECL_MODAL_INIT) return;
   window.__ECL_MODAL_INIT = true;
 
-  const V = "39";
+  const V = "40";
   const loadedScripts = new Map();
   let prevOverflow = "";
   let isOpen = false;
+
+  // In-modal simulator state
+  let modalCircuit = null;
+  let modalParams = Object.create(null);
+  let modalPlaying = false;
+  let modalRaf = null;
+  let modalPhase = 0;
+  let modalLastTs = 0;
+  let modalHoverIdx = -1;
+  let modalLastSim = null;
+
+  const PLAY_SVG = '<svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>';
+  const PAUSE_SVG = '<svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg>';
+  const STOP_SVG = '<svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="0.8"/></svg>';
 
   function loadScriptOnce(src) {
     if (loadedScripts.has(src)) return loadedScripts.get(src);
@@ -26,6 +40,85 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function isDarkMode() {
+    return document.documentElement.classList.contains("dark");
+  }
+
+  function stopModalAnim(resetPhase) {
+    modalPlaying = false;
+    if (modalRaf !== null) {
+      cancelAnimationFrame(modalRaf);
+      modalRaf = null;
+    }
+    if (resetPhase) modalPhase = 0;
+    const playBtn = document.getElementById("ecl-m-playBtn");
+    if (playBtn) {
+      playBtn.innerHTML = PLAY_SVG + " Play";
+      playBtn.setAttribute("aria-label", "Play");
+    }
+  }
+
+  function startModalAnim() {
+    if (modalPlaying || !isOpen || !modalCircuit) return;
+    modalPlaying = true;
+    modalLastTs = 0;
+    const playBtn = document.getElementById("ecl-m-playBtn");
+    if (playBtn) {
+      playBtn.innerHTML = PAUSE_SVG + " Pause";
+      playBtn.setAttribute("aria-label", "Pause");
+    }
+    modalRaf = requestAnimationFrame(modalTick);
+  }
+
+  function modalTick(ts) {
+    if (!modalPlaying || !isOpen || !modalCircuit) {
+      modalRaf = null;
+      return;
+    }
+    if (!modalLastTs) modalLastTs = ts;
+    const dt = Math.min(0.05, (ts - modalLastTs) / 1000);
+    modalLastTs = ts;
+    modalPhase = (modalPhase + dt * 0.55) % 1000;
+    renderModalSim();
+    modalRaf = requestAnimationFrame(modalTick);
+  }
+
+  function sizeModalCanvas(canvas, defaultW, defaultH) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width || defaultW));
+    const h = Math.max(220, Math.round(rect.height || defaultH));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function renderModalSim() {
+    const eng = window.__ECL_ENGINE;
+    const schCanvas = document.getElementById("ecl-m-schCanvas");
+    const plotCanvas = document.getElementById("ecl-m-plotCanvas");
+    if (!eng || !modalCircuit || !schCanvas || !plotCanvas || !isOpen) return;
+
+    const dark = isDarkMode();
+    const s = sizeModalCanvas(schCanvas, 560, 340);
+    eng.drawBscSchematic(s.ctx, s.w, s.h, modalCircuit, modalParams, modalPhase, modalPlaying, dark);
+
+    modalLastSim = eng.evalBscCircuit(modalCircuit, modalParams, modalPhase);
+    const p = sizeModalCanvas(plotCanvas, 480, 340);
+    eng.drawPlot(p.ctx, p.w, p.h, modalLastSim, dark, modalHoverIdx);
+
+    const readoutsEl = document.getElementById("ecl-m-readouts");
+    if (readoutsEl && modalLastSim && modalLastSim.kpis) {
+      readoutsEl.innerHTML = modalLastSim.kpis
+        .map(([k, v]) => `<span>${escapeHtml(k)}: <strong>${escapeHtml(v)}</strong></span>`)
+        .join("");
+    }
   }
 
   function injectStyles() {
@@ -54,6 +147,8 @@
         flex-direction: column;
         overflow: hidden;
         font-family: inherit;
+        font-size: 0.8rem;
+        line-height: 1.48;
         background: #ffffff;
         color: #000000;
         border: 1px solid rgba(148, 163, 184, 0.38);
@@ -65,51 +160,37 @@
         color: #ffffff;
         border-color: rgba(148, 163, 184, 0.28);
       }
+      #ecl-modal-box .katex { font-size: 0.88em; }
       .ecl-m-header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.7rem 1rem;
+        gap: 0.65rem;
+        padding: 0.6rem 1rem;
         border-bottom: 1px solid rgba(148, 163, 184, 0.28);
         background: #f8fafc;
         flex-shrink: 0;
       }
-      html.dark .ecl-m-header {
-        background: #020617;
-      }
+      html.dark .ecl-m-header { background: #020617; }
       .ecl-m-title-wrap {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.65rem;
+        gap: 0.55rem;
         min-width: 0;
       }
-      .ecl-m-title {
-        font-weight: 700;
-        font-size: 1.05rem;
-        line-height: 1.3;
-      }
-      .ecl-m-cat {
-        opacity: 0.72;
-        font-weight: 500;
-        font-size: 0.85rem;
-      }
-      .ecl-m-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        flex-shrink: 0;
-      }
+      .ecl-m-title { font-weight: 700; font-size: 0.86rem; line-height: 1.3; }
+      .ecl-m-cat { opacity: 0.72; font-weight: 500; font-size: 0.72rem; }
+      .ecl-m-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
       .ecl-m-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.35rem;
-        padding: 0.38rem 0.8rem;
+        gap: 0.3rem;
+        padding: 0.32rem 0.7rem;
         border-radius: 7px;
-        font-size: 0.85rem;
+        font-size: 0.72rem;
         font-weight: 600;
         border: 1px solid rgba(148, 163, 184, 0.42);
         background: transparent;
@@ -118,31 +199,21 @@
         font-family: inherit;
       }
       .ecl-m-btn:hover { background: rgba(37, 99, 235, 0.14); border-color: #2563eb; }
-      .ecl-m-btn-primary { background: #2563eb; color: #ffffff !important; border-color: #2563eb; }
-      .ecl-m-btn-primary:hover { background: #1d4ed8; }
       .ecl-m-close {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         padding: 0;
-        font-size: 1.35rem;
+        font-size: 1.15rem;
         line-height: 1;
         border-radius: 8px;
         font-weight: 700;
       }
       .ecl-m-close:hover { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #ef4444; }
-      .ecl-m-body {
-        flex: 1 1 auto;
-        overflow-y: auto;
-        padding: 1rem 1.25rem 2rem;
-      }
-      .ecl-m-container {
-        max-width: 1360px;
-        width: 100%;
-        margin: 0 auto;
-      }
+      .ecl-m-body { flex: 1 1 auto; overflow-y: auto; padding: 0.9rem 1.15rem 1.8rem; }
+      .ecl-m-container { max-width: 1360px; width: 100%; margin: 0 auto; }
       .ecl-m-card {
-        margin: 1rem 0;
-        padding: 1.15rem 1.25rem;
+        margin: 0.85rem 0;
+        padding: 1rem 1.15rem;
         border-radius: 12px;
         border: 1px solid rgba(148, 163, 184, 0.3);
         background: #ffffff;
@@ -153,51 +224,113 @@
         color: #ffffff;
         border-color: rgba(148, 163, 184, 0.25);
       }
-      .ecl-m-card h3 { margin: 0 0 0.75rem; font-size: 1.12rem; font-family: inherit; }
-      .ecl-m-iframe {
+      .ecl-m-card h3 { margin: 0 0 0.65rem; font-size: 0.9rem; font-weight: 700; font-family: inherit; }
+      .ecl-m-sim-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+      @media (min-width: 820px) {
+        .ecl-m-sim-grid { grid-template-columns: 1.15fr 1fr; }
+      }
+      .ecl-m-panel-cap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.74rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        gap: 0.5rem;
+      }
+      .ecl-m-sim-btns { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .ecl-m-sim-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.24rem 0.55rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        border-radius: 6px;
+        border: 1px solid rgba(148, 163, 184, 0.42);
+        background: rgba(148, 163, 184, 0.08);
+        color: inherit;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .ecl-m-sim-btn:hover { background: rgba(37, 99, 235, 0.14); border-color: #2563eb; }
+      #ecl-m-schCanvas, #ecl-m-plotCanvas {
         width: 100%;
-        height: 640px;
-        border: 0;
-        border-radius: 10px;
+        height: 340px;
         display: block;
         background: transparent;
       }
+      #ecl-m-plotCanvas { cursor: crosshair; }
+      #ecl-m-hover { font-size: 0.72rem; font-weight: 400; opacity: 0.85; }
+      .ecl-m-controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px 18px;
+        margin-top: 0.75rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.26);
+      }
+      .ecl-m-ctrl label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.74rem;
+        margin-bottom: 2px;
+      }
+      .ecl-m-ctrl input[type="range"] {
+        width: 100%;
+        cursor: pointer;
+        accent-color: #2563eb;
+      }
+      .ecl-m-readouts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin-top: 0.65rem;
+        padding-top: 0.55rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.24);
+        font-size: 0.74rem;
+        opacity: 0.92;
+      }
       .ecl-m-banner {
         display: none;
-        margin: 0 0 0.6rem;
-        padding: 0.45rem 0.8rem;
+        margin: 0 0 0.65rem;
+        padding: 0.4rem 0.75rem;
         border-radius: 6px;
-        font-size: 0.85rem;
+        font-size: 0.74rem;
         font-weight: 600;
         background: rgba(37, 99, 235, 0.14);
         border-left: 3px solid #2563eb;
       }
-      #ecl-modal-box .cd-eq-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+      #ecl-modal-box p, #ecl-modal-box li, #ecl-modal-box .cd-qa-ans, #ecl-modal-box .cd-qa summary {
+        font-size: 0.78rem;
+        line-height: 1.48;
+      }
+      #ecl-modal-box .cd-eq-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
       @media (min-width: 820px) { #ecl-modal-box .cd-eq-grid { grid-template-columns: repeat(2, 1fr); } }
-      #ecl-modal-box .cd-eq-item { padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); background: #f8fafc; overflow-x: auto; }
+      #ecl-modal-box .cd-eq-item { padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); background: #f8fafc; overflow-x: auto; }
       html.dark #ecl-modal-box .cd-eq-item { background: #1e293b; color: #ffffff; }
-      #ecl-modal-box .cd-eq-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; opacity: 0.9; }
-      #ecl-modal-box .cd-two-col { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+      #ecl-modal-box .cd-eq-title { font-weight: 600; font-size: 0.74rem; margin-bottom: 0.3rem; opacity: 0.9; }
+      #ecl-modal-box .cd-two-col { display: grid; grid-template-columns: 1fr; gap: 1rem; }
       @media (min-width: 900px) { #ecl-modal-box .cd-two-col { grid-template-columns: 1fr 1.2fr; } }
-      #ecl-modal-box .cd-list { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
-      #ecl-modal-box .cd-list li { margin-bottom: 0.6rem; }
-      #ecl-modal-box .cd-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; align-items: center; }
-      #ecl-modal-box .cd-tab { padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(148,163,184,0.4); background: transparent; color: inherit; font-family: inherit; }
+      #ecl-modal-box .cd-list { margin: 0; padding-left: 1.15rem; }
+      #ecl-modal-box .cd-list li { margin-bottom: 0.5rem; }
+      #ecl-modal-box .cd-tabs { display: flex; gap: 0.45rem; margin-bottom: 0.65rem; flex-wrap: wrap; align-items: center; }
+      #ecl-modal-box .cd-tab { padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(148,163,184,0.4); background: transparent; color: inherit; font-family: inherit; }
       #ecl-modal-box .cd-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
-      #ecl-modal-box .cd-pre { padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5; background: #f8fafc; color: #000000; border: 1px solid rgba(148,163,184,0.28); margin: 0; }
+      #ecl-modal-box .cd-pre { padding: 0.85rem; border-radius: 8px; overflow-x: auto; font-size: 0.72rem; line-height: 1.45; background: #f8fafc; color: #000000; border: 1px solid rgba(148,163,184,0.28); margin: 0; }
       html.dark #ecl-modal-box .cd-pre { background: #020617; color: #ffffff; }
-      #ecl-modal-box .cd-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-      #ecl-modal-box .cd-table th, #ecl-modal-box .cd-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid rgba(148,163,184,0.26); text-align: left; vertical-align: top; }
-      #ecl-modal-box .cd-problem { padding: 1rem 1.1rem; border-radius: 9px; border: 1px solid rgba(148,163,184,0.3); margin-bottom: 0.9rem; background: #f8fafc; }
+      #ecl-modal-box .cd-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+      #ecl-modal-box .cd-table th, #ecl-modal-box .cd-table td { padding: 0.45rem 0.55rem; border-bottom: 1px solid rgba(148,163,184,0.26); text-align: left; vertical-align: top; }
+      #ecl-modal-box .cd-problem { padding: 0.85rem 0.95rem; border-radius: 9px; border: 1px solid rgba(148,163,184,0.3); margin-bottom: 0.75rem; background: #f8fafc; }
       html.dark #ecl-modal-box .cd-problem { background: #1e293b; color: #ffffff; }
-      #ecl-modal-box .cd-prob-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.55rem; }
-      #ecl-modal-box .cd-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.85rem; border-radius: 7px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(148,163,184,0.4); cursor: pointer; background: transparent; color: inherit; font-family: inherit; }
+      #ecl-modal-box .cd-prob-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; font-size: 0.78rem; }
+      #ecl-modal-box .cd-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.32rem 0.75rem; border-radius: 7px; font-size: 0.72rem; font-weight: 600; border: 1px solid rgba(148,163,184,0.4); cursor: pointer; background: transparent; color: inherit; font-family: inherit; }
       #ecl-modal-box .cd-btn-primary { background: #2563eb; color: #ffffff !important; border-color: #2563eb; }
-      #ecl-modal-box .cd-step { margin: 0.35rem 0; overflow-x: auto; }
-      #ecl-modal-box .cd-qa { margin-bottom: 0.7rem; padding: 0.7rem 0.95rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: #f8fafc; }
+      #ecl-modal-box .cd-step { margin: 0.3rem 0; overflow-x: auto; }
+      #ecl-modal-box .cd-qa { margin-bottom: 0.6rem; padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: #f8fafc; }
       html.dark #ecl-modal-box .cd-qa { background: #1e293b; color: #ffffff; }
-      #ecl-modal-box .cd-qa summary { cursor: pointer; font-weight: 600; line-height: 1.45; }
-      #ecl-modal-box .cd-qa-ans { margin-top: 0.55rem; line-height: 1.55; opacity: 0.95; }
+      #ecl-modal-box .cd-qa summary { cursor: pointer; font-weight: 600; }
+      #ecl-modal-box .cd-qa-ans { margin-top: 0.45rem; opacity: 0.95; }
     `;
     document.head.appendChild(style);
   }
@@ -240,6 +373,10 @@
   }
 
   function closeModal() {
+    stopModalAnim(true);
+    modalCircuit = null;
+    modalLastSim = null;
+    modalHoverIdx = -1;
     const backdrop = document.getElementById("ecl-modal-backdrop");
     const box = document.getElementById("ecl-modal-box");
     if (backdrop) backdrop.classList.remove("open");
@@ -256,7 +393,18 @@
     if (e.key === "Escape" && isOpen) closeModal();
   });
 
+  window.addEventListener("resize", () => {
+    if (isOpen && modalCircuit && !modalPlaying) renderModalSim();
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => {
+      if (isOpen && modalCircuit && !modalPlaying) renderModalSim();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  }
+
   async function openModalForSlug(slug) {
+    stopModalAnim(true);
     const { backdrop, box } = ensureModalDom();
     if (!isOpen) {
       prevOverflow = document.body.style.overflow || "";
@@ -318,19 +466,47 @@
       return;
     }
 
-    const detailData = window.buildCircuitDetailContent ? window.buildCircuitDetailContent(c, window.__ECL_ENGINE || null) : {};
+    modalCircuit = c;
+    modalParams = Object.create(null);
+    for (const sl of (c.sliders || [])) modalParams[sl.id + "." + sl.prop] = sl.val;
+    modalPhase = 0;
+    modalHoverIdx = -1;
+
+    const eng = window.__ECL_ENGINE;
+    const detailData = window.buildCircuitDetailContent ? window.buildCircuitDetailContent(c, eng || null) : {};
     const ltspiceCode = window.generateLtspiceNetlist ? window.generateLtspiceNetlist(c) : "";
     const pythonCode = window.generatePythonScript ? window.generatePythonScript(c) : "";
+    const hasSliders = Array.isArray(c.sliders) && c.sliders.length > 0;
 
     contentEl.innerHTML = `
-      <div class="ecl-m-card" style="padding:0.5rem;">
+      <div class="ecl-m-card">
         <div id="ecl-m-banner" class="ecl-m-banner"></div>
-        <iframe id="ecl-modal-iframe" class="ecl-m-iframe" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&detail=1&v=${V}" allowtransparency="true" allowfullscreen></iframe>
+        <div class="ecl-m-sim-grid">
+          <div>
+            <div class="ecl-m-panel-cap">
+              <span>${c.num}. ${escapeHtml(c.name)}</span>
+              <span class="ecl-m-sim-btns">
+                <button type="button" id="ecl-m-playBtn" class="ecl-m-sim-btn" aria-label="Play">${PLAY_SVG} Play</button>
+                <button type="button" id="ecl-m-stopBtn" class="ecl-m-sim-btn" aria-label="Stop and Reset">${STOP_SVG} Stop</button>
+              </span>
+            </div>
+            <canvas id="ecl-m-schCanvas"></canvas>
+          </div>
+          <div>
+            <div class="ecl-m-panel-cap">
+              <span>Oscilloscope &amp; Response</span>
+              <span id="ecl-m-hover"></span>
+            </div>
+            <canvas id="ecl-m-plotCanvas"></canvas>
+          </div>
+        </div>
+        ${hasSliders ? '<div id="ecl-m-controls" class="ecl-m-controls"></div>' : ''}
+        <div id="ecl-m-readouts" class="ecl-m-readouts"></div>
       </div>
 
       <div class="ecl-m-card">
         <h3>Working Principle &amp; Key Equations</h3>
-        <p style="margin:0 0 1rem; line-height:1.6;">${escapeHtml(c.desc || "")}</p>
+        <p style="margin:0 0 0.8rem;">${escapeHtml(c.desc || "")}</p>
         <div class="cd-eq-grid">${detailData.equationsHtml || ""}</div>
       </div>
 
@@ -364,6 +540,66 @@
       </div>
     `;
 
+    // Build parameter adjustment sliders
+    const sliderInputs = new Map();
+    const ctrlsEl = document.getElementById("ecl-m-controls");
+    if (ctrlsEl && hasSliders) {
+      for (const sl of c.sliders) {
+        const k = sl.id + "." + sl.prop;
+        const div = document.createElement("div");
+        div.className = "ecl-m-ctrl";
+        const lbl = document.createElement("label");
+        const valStrong = document.createElement("strong");
+        valStrong.textContent = eng ? eng.fmtEng(sl.val, sl.unit) : `${sl.val} ${sl.unit || ""}`;
+        lbl.appendChild(document.createTextNode(sl.label + " "));
+        lbl.appendChild(valStrong);
+
+        const inp = document.createElement("input");
+        inp.type = "range";
+        inp.min = sl.min;
+        inp.max = sl.max;
+        inp.step = sl.step;
+        inp.value = sl.val;
+        inp.addEventListener("input", () => {
+          const nv = parseFloat(inp.value);
+          modalParams[k] = nv;
+          valStrong.textContent = eng ? eng.fmtEng(nv, sl.unit) : `${nv} ${sl.unit || ""}`;
+          if (!modalPlaying) renderModalSim();
+        });
+        sliderInputs.set(k, { inp, valStrong, sl });
+        div.appendChild(lbl);
+        div.appendChild(inp);
+        ctrlsEl.appendChild(div);
+      }
+    }
+
+    // Play / Stop handlers
+    const playBtn = document.getElementById("ecl-m-playBtn");
+    const stopBtn = document.getElementById("ecl-m-stopBtn");
+    if (playBtn) playBtn.addEventListener("click", () => { if (modalPlaying) stopModalAnim(false); else startModalAnim(); });
+    if (stopBtn) stopBtn.addEventListener("click", () => { stopModalAnim(true); renderModalSim(); });
+
+    // Plot hover crosshair
+    const plotCanvas = document.getElementById("ecl-m-plotCanvas");
+    const hoverEl = document.getElementById("ecl-m-hover");
+    if (plotCanvas) {
+      plotCanvas.addEventListener("mousemove", (e) => {
+        if (!modalLastSim || !modalLastSim.xs || !modalLastSim.xs.length) return;
+        const rect = plotCanvas.getBoundingClientRect();
+        const u = Math.max(0, Math.min(1, (e.clientX - rect.left - 44) / Math.max(1, rect.width - 58)));
+        modalHoverIdx = Math.round(u * (modalLastSim.xs.length - 1));
+        if (hoverEl) {
+          hoverEl.textContent = modalLastSim.traces.map(tr => `${tr.name}=${tr.y[modalHoverIdx].toFixed(2)}V`).join("  ");
+        }
+        if (!modalPlaying) renderModalSim();
+      });
+      plotCanvas.addEventListener("mouseleave", () => {
+        modalHoverIdx = -1;
+        if (hoverEl) hoverEl.textContent = "";
+        if (!modalPlaying) renderModalSim();
+      });
+    }
+
     const bodyEl = document.getElementById("ecl-m-body");
     if (bodyEl) bodyEl.scrollTop = 0;
 
@@ -392,28 +628,34 @@
       });
     }
 
-    // Animate Problem on Simulator
+    // Direct Worked-Problem Preset Binding
     contentEl.querySelectorAll(".cd-anim-prob").forEach(btn => {
       btn.addEventListener("click", () => {
-        const iframe = document.getElementById("ecl-modal-iframe");
         const banner = document.getElementById("ecl-m-banner");
         let preset = { params: {}, phase: 0.2 };
         try { preset = JSON.parse(btn.getAttribute("data-preset") || "{}"); } catch (e) {}
+        const p = preset.params || {};
+        for (const [k, v] of Object.entries(p)) {
+          modalParams[k] = Number(v);
+          const entryCtrl = sliderInputs.get(k);
+          if (entryCtrl) {
+            entryCtrl.inp.value = modalParams[k];
+            entryCtrl.valStrong.textContent = eng ? eng.fmtEng(modalParams[k], entryCtrl.sl.unit) : `${modalParams[k]} ${entryCtrl.sl.unit || ""}`;
+          }
+        }
+        if (typeof preset.phase === "number") modalPhase = preset.phase;
         if (banner) {
           banner.textContent = "Active Problem Simulation: " + (btn.getAttribute("data-label") || "");
           banner.style.display = "block";
         }
-        if (iframe && iframe.contentWindow) {
-          iframe.contentWindow.postMessage({
-            type: "ECL_APPLY_PRESET",
-            params: preset.params || {},
-            phase: typeof preset.phase === "number" ? preset.phase : 0.2,
-            play: true
-          }, "*");
-          iframe.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        if (bodyEl) bodyEl.scrollTo({ top: 0, behavior: "smooth" });
+        if (!modalPlaying) startModalAnim();
+        else renderModalSim();
       });
     });
+
+    // Guaranteed non-zero canvas render after mount
+    requestAnimationFrame(() => renderModalSim());
 
     // Render KaTeX
     function runKatex(tries) {
@@ -447,4 +689,5 @@
 
   window.__ECL_OPEN_MODAL = openModalForSlug;
   window.__ECL_CLOSE_MODAL = closeModal;
+  window.__ECL_RENDER_MODAL_SIM = renderModalSim;
 })();
