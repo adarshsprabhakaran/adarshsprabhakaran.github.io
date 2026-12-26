@@ -368,3 +368,88 @@
     };
   };
 })();
+
+// === LTspice (.cir) & Python (.py) Code Generators ===
+window.generateLtspiceNetlist = function(c) {
+  if (!c) return '';
+  const parts = c.parts || [];
+  const wires = c.wires || [];
+  const labels = c.labels || [];
+  const parent = new Map();
+  const key = (x, y) => `${x},${y}`;
+  const find = (k) => {
+    if (!parent.has(k)) parent.set(k, k);
+    if (parent.get(k) !== k) parent.set(k, find(parent.get(k)));
+    return parent.get(k);
+  };
+  const union = (a, b) => {
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) parent.set(ra, rb);
+  };
+  for (const w of wires) {
+    if (w.length >= 4) union(key(w[0], w[1]), key(w[2], w[3]));
+  }
+  const gndRoots = new Set();
+  for (const p of parts) {
+    if (p.t === 'gnd' && p.pins?.[0]) gndRoots.add(find(key(p.pins[0][0], p.pins[0][1])));
+  }
+  const labelMap = new Map();
+  for (const lb of labels) {
+    labelMap.set(find(key(lb[1], lb[2])), String(lb[0]).replace(/\s+/g, '_'));
+  }
+  let nIdx = 1;
+  const nodeName = (pin) => {
+    const r = find(key(pin[0], pin[1]));
+    if (gndRoots.has(r)) return '0';
+    if (!labelMap.has(r)) labelMap.set(r, `N${String(nIdx++).padStart(3, '0')}`);
+    return labelMap.get(r);
+  };
+  const lines = [`* #${c.num} ${c.name} (${c.cat})`];
+  for (const p of parts) {
+    if (p.t === 'gnd' || p.t === 'tp') continue;
+    const nodes = (p.pins || []).map(nodeName);
+    const pr = p.p || {};
+    if (p.t === 'res' && nodes.length >= 2) lines.push(`${p.id} ${nodes[0]} ${nodes[1]} ${pr.r ?? 1000}`);
+    else if (p.t === 'cap' && nodes.length >= 2) lines.push(`${p.id} ${nodes[0]} ${nodes[1]} ${pr.c ?? 1e-6}`);
+    else if (p.t === 'ind' && nodes.length >= 2) lines.push(`${p.id} ${nodes[0]} ${nodes[1]} ${pr.l ?? 1e-3}`);
+    else if (p.t === 'vdc' && nodes.length >= 2) lines.push(`${p.id} ${nodes[0]} ${nodes[1]} DC ${pr.v ?? 5}`);
+    else if (p.t === 'vsin' && nodes.length >= 2) lines.push(`${p.id} ${nodes[0]} ${nodes[1]} SIN(0 ${pr.amp ?? 1} ${pr.freq ?? 1000})`);
+    else if (p.t === 'vpulse' && nodes.length >= 2) lines.push(`${p.id} ${nodes[0]} ${nodes[1]} PULSE(${pr.v1 ?? 0} ${pr.v2 ?? 5} 0 1n 1n ${pr.width ?? 5e-3} ${pr.period ?? 10e-3})`);
+    else if (p.t === 'vsquare' && nodes.length >= 2) {
+      const per = 1 / (pr.freq || 1000);
+      lines.push(`${p.id} ${nodes[0]} ${nodes[1]} PULSE(${pr.vlo ?? 0} ${pr.vhi ?? 5} 0 1n 1n ${per / 2} ${per})`);
+    } else if (p.t === 'diode' || p.t === 'led') lines.push(`${p.id} ${nodes[0] || '0'} ${nodes[1] || '0'} D1N4148`);
+    else if (nodes.length >= 2) lines.push(`X_${p.id} ${nodes.join(' ')} ${p.t.toUpperCase()}`);
+  }
+  lines.push('.model D1N4148 D(Is=2.52n Rs=0.568 N=1.752)');
+  lines.push(c.ac ? '.tran 0 10m 0 10u' : '.tran 0 20m 0 20u');
+  lines.push('.end');
+  return lines.join('\n');
+};
+
+window.generatePythonScript = function(c) {
+  if (!c) return '';
+  const probes = (c.probes || ['V_out']).map(p => `"${p}"`).join(', ');
+  const sliders = (c.sliders || []).map(s => `${s.id}_${s.prop} = ${s.val}  # ${s.label} (${s.unit || 'unitless'})`).join('\n');
+  return `import numpy as np
+import matplotlib.pyplot as plt
+
+# Circuit #${c.num}: ${c.name} (${c.cat})
+${sliders || '# No tunable parameters'}
+
+t = np.linspace(0, 0.02, 1000)
+# Representative transient response for ${c.slug}
+v_range = ${c.vRange || 5}
+${c.ac ? `y = v_range * 0.5 * np.sin(2 * np.pi * 1000 * t)` : `y = v_range * (1 - np.exp(-t / 0.002))`}
+
+plt.figure(figsize=(8, 4))
+plt.plot(t * 1e3, y, label=${probes.split(',')[0] || '"Signal"'})
+plt.title("#${c.num} ${c.name}")
+plt.xlabel("Time (ms)")
+plt.ylabel("Voltage (V)")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.show()
+`;
+};

@@ -1,0 +1,148 @@
+<div id="cd-root" class="cd-root" style="font-family: inherit;">
+  <div id="cd-loading" style="padding: 2rem; text-align: center; opacity: 0.75;">Loading circuit engineering workbench...</div>
+</div>
+
+<style>
+  .cd-root { font-family: inherit; color: #111827; }
+  html.dark .cd-root { color: #ffffff; }
+  .cd-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: rgba(248,250,252,0.7); }
+  html.dark .cd-nav { background: rgba(15,23,42,0.75); border-color: rgba(148,163,184,0.25); }
+  .cd-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 7px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(148,163,184,0.35); cursor: pointer; background: transparent; color: inherit; }
+  .cd-btn:hover { background: rgba(37,99,235,0.12); border-color: #2563eb; }
+  .cd-btn-primary { background: #2563eb; color: #ffffff !important; border-color: #2563eb; }
+  .cd-btn-primary:hover { background: #1d4ed8; }
+  .cd-card { margin: 1.25rem 0; padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(148,163,184,0.3); background: #ffffff; }
+  html.dark .cd-card { background: #0f172a; border-color: rgba(148,163,184,0.25); }
+  .cd-card h2, .cd-card h3 { margin-top: 0; font-family: inherit; }
+  .cd-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .cd-tab { padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(148,163,184,0.35); background: transparent; color: inherit; }
+  .cd-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .cd-pre { position: relative; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; background: #f8fafc; color: #0f172a; border: 1px solid rgba(148,163,184,0.28); }
+  html.dark .cd-pre { background: #020617; color: #e2e8f0; }
+  .cd-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .cd-table th, .cd-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid rgba(148,163,184,0.25); text-align: left; }
+  .cd-problem { padding: 0.9rem 1rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); margin-bottom: 0.85rem; }
+  .cd-sim-frame { width: 100%; min-height: 780px; border: 0; border-radius: 10px; display: block; background: transparent; }
+</style>
+
+<script src="/electronics-circuits-lab/db_manifest.js?v=35"></script>
+<script src="/electronics-circuits-lab/sim_engine.js?v=35"></script>
+<script src="/electronics-circuits-lab/detail_content.js?v=35"></script>
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('c') || 'voltage-divider';
+  const manifest = window.__LAB_MANIFEST || [];
+  const idx = manifest.findIndex(m => m[1] === slug);
+  const entry = idx >= 0 ? manifest[idx] : manifest[0];
+  if (!entry) {
+    document.getElementById('cd-loading').textContent = 'Circuit not found.';
+    return;
+  }
+  const [num, cSlug, chId, name, cat] = entry;
+  const prev = idx > 0 ? manifest[idx - 1] : null;
+  const next = idx < manifest.length - 1 ? manifest[idx + 1] : null;
+
+  const root = document.getElementById('cd-root');
+  const script = document.createElement('script');
+  script.src = `/electronics-circuits-lab/db_${chId}.js?v=35`;
+  script.onload = function() {
+    const chList = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
+    const circuit = chList.find(c => c.slug === cSlug) || chList[0];
+    if (!circuit) {
+      document.getElementById('cd-loading').textContent = 'Circuit data unavailable.';
+      return;
+    }
+    renderDetailPage(root, circuit, entry, prev, next);
+  };
+  document.head.appendChild(script);
+
+  function renderDetailPage(root, c, entry, prev, next) {
+    const [num, cSlug, chId, name, cat] = entry;
+    const anchor = `${num}-${cSlug}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    const detailData = window.buildCircuitDetailContent ? window.buildCircuitDetailContent(c) : {};
+    const ltspiceCode = window.generateLtspiceNetlist ? window.generateLtspiceNetlist(c) : '';
+    const pythonCode = window.generatePythonScript ? window.generatePythonScript(c) : '';
+
+    let html = `
+      <div class="cd-nav">
+        <a class="cd-btn" href="/techlab/electronics-circuits/#${anchor}">← Back to Circuit #${num}</a>
+        <div style="font-weight:700; font-size:1.05rem;">#${num}. ${name} <span style="opacity:0.65; font-weight:500; font-size:0.85rem;">(${cat})</span></div>
+        <div style="display:flex; gap:0.5rem;">
+          ${prev ? `<a class="cd-btn" href="/techlab/electronics-circuits/detail/?c=${prev[1]}">← Prev</a>` : ''}
+          ${next ? `<a class="cd-btn" href="/techlab/electronics-circuits/detail/?c=${next[1]}">Next →</a>` : ''}
+        </div>
+      </div>
+
+      <div class="cd-card" style="padding:0.5rem;">
+        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&embed=1&v=35" allowtransparency="true" allowfullscreen></iframe>
+      </div>
+
+      <div class="cd-card">
+        <h3>Simulation Code (Generated from Netlist)</h3>
+        <div class="cd-tabs">
+          <button type="button" class="cd-tab active" data-tab="cir">LTspice Netlist (.cir)</button>
+          <button type="button" class="cd-tab" data-tab="py">Python Script (.py)</button>
+          <button type="button" class="cd-btn" id="cd-copy-code" style="margin-left:auto;">Copy Code</button>
+        </div>
+        <pre id="cd-code-cir" class="cd-pre"><code>${escapeHtml(ltspiceCode)}</code></pre>
+        <pre id="cd-code-py" class="cd-pre" style="display:none;"><code>${escapeHtml(pythonCode)}</code></pre>
+      </div>
+    `;
+
+    if (detailData.bomHtml) {
+      html += `<div class="cd-card"><h3>Bill of Materials (BOM) &amp; Net Connections</h3>${detailData.bomHtml}</div>`;
+    }
+    if (detailData.appsHtml) {
+      html += `<div class="cd-card"><h3>Practical Industry Applications &amp; Hardware Interfaces</h3>${detailData.appsHtml}</div>`;
+    }
+    if (detailData.problemsHtml) {
+      html += `<div class="cd-card"><h3>Worked Numerical Problems</h3>${detailData.problemsHtml}</div>`;
+    }
+    if (detailData.interviewHtml) {
+      html += `<div class="cd-card"><h3>GATE &amp; Core Technical Interview Questions</h3>${detailData.interviewHtml}</div>`;
+    }
+
+    root.innerHTML = html;
+
+    // Tab switching
+    const tabs = root.querySelectorAll('.cd-tab');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.getAttribute('data-tab');
+        document.getElementById('cd-code-cir').style.display = t === 'cir' ? 'block' : 'none';
+        document.getElementById('cd-code-py').style.display = t === 'py' ? 'block' : 'none';
+      });
+    });
+
+    // Copy button
+    const copyBtn = document.getElementById('cd-copy-code');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const activeTab = root.querySelector('.cd-tab.active')?.getAttribute('data-tab') || 'cir';
+        const code = activeTab === 'cir' ? ltspiceCode : pythonCode;
+        navigator.clipboard?.writeText(code).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 1500);
+        });
+      });
+    }
+
+    // Re-render KaTeX if available
+    if (window.renderMathInElement) {
+      window.renderMathInElement(root, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ]
+      });
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+})();
+</script>
