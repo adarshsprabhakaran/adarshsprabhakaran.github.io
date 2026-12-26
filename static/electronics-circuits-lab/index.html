@@ -78,6 +78,29 @@
 .eye-btn{background:#2563eb !important;border-color:#2563eb !important;color:#ffffff !important;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
 .eye-btn:hover{background:#1d4ed8 !important;border-color:#1d4ed8 !important;}
 </style>
+
+<style id="embed-compact-style">
+  body.embed-compact #scopeCanvas,
+  body.embed-compact .scope-wrap,
+  body.embed-compact .oscilloscope-panel,
+  body.embed-compact #sliders,
+  body.embed-compact .sliders-grid,
+  body.embed-compact .kpi-strip,
+  body.embed-compact #kpiStrip,
+  body.embed-compact .op-box,
+  body.embed-compact #opBox,
+  body.embed-compact a[href*="detail"],
+  body.embed-compact #btnDetail,
+  body.embed-compact .btn-detail { display: none !important; }
+</style>
+<script>
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.add('embed-compact');
+      if (window.frameElement) window.frameElement.style.height = '380px';
+    });
+  }
+</script>
 </head>
 <body>
 <div class="wrap" id="appWrap">
@@ -107,7 +130,7 @@
   <div class="controls" id="controls"></div>
   <div class="readout-strip" id="readouts"></div>
 </div>
-<script src="sim_engine.js?v=36"></script>
+<script src="sim_engine.js?v=37"></script>
 <script>
 
 function syncTheme() {
@@ -298,7 +321,7 @@ function loadChapterAndSelect(chId, slug) {
     if (found) selectCircuit(found);
   };
   if (window.__LAB_CH && window.__LAB_CH[chId]) done();
-  else loadScript("db_" + chId + ".js?v=36", done);
+  else loadScript("db_" + chId + ".js?v=37", done);
 }
 
 const tabsEl = document.getElementById("tabs");
@@ -306,7 +329,7 @@ if (isEmbed) {
   tabsEl.classList.add("hidden");
   loadChapterAndSelect(reqCh, reqSlug);
 } else {
-  loadScript("db_manifest.js?v=36", () => {
+  loadScript("db_manifest.js?v=37", () => {
     const mf = window.__LAB_MANIFEST || [];
     const sel = document.createElement("select");
     let initCh = reqCh, initSlug = reqSlug;
