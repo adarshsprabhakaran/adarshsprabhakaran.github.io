@@ -149,14 +149,11 @@
   <div class="controls" id="controls"></div>
   <div class="readout-strip" id="readouts"></div>
 </div>
-<script src="sim_engine.js?v=38"></script>
+<script src="sim_engine.js?v=39"></script>
 <script>
 
+let current = null;
 function syncTheme() {
-  const _dBtn = document.getElementById("detailBtn");
-  if (_dBtn && typeof current !== "undefined" && current && current.slug) {
-    _dBtn.href = "/techlab/electronics-circuits-detail/?c=" + encodeURIComponent(current.slug);
-  }
   let dark = false;
   try {
     if (window.parent && window.parent !== window && window.parent.document && window.parent.document.documentElement) {
@@ -187,7 +184,6 @@ const isEmbed = paramsURL.get("embed") === "1";
 const isDetail = paramsURL.get("detail") === "1";
 const reqSlug = paramsURL.get("circuit");
 const reqCh = paramsURL.get("ch") || "ch0";
-let current = null;
 let liveParams = Object.create(null);
 let isPlaying = false;
 let rafId = null;
@@ -342,7 +338,7 @@ function loadChapterAndSelect(chId, slug) {
     if (found) selectCircuit(found);
   };
   if (window.__LAB_CH && window.__LAB_CH[chId]) done();
-  else loadScript("db_" + chId + ".js?v=38", done);
+  else loadScript("db_" + chId + ".js?v=39", done);
 }
 
 const tabsEl = document.getElementById("tabs");
@@ -350,7 +346,7 @@ if (isEmbed || isDetail) {
   tabsEl.classList.add("hidden");
   loadChapterAndSelect(reqCh, reqSlug);
 } else {
-  loadScript("db_manifest.js?v=38", () => {
+  loadScript("db_manifest.js?v=39", () => {
     const mf = window.__LAB_MANIFEST || [];
     const sel = document.createElement("select");
     let initCh = reqCh, initSlug = reqSlug;

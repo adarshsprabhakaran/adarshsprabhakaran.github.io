@@ -195,9 +195,9 @@
   }
 </style>
 
-<script src="/electronics-circuits-lab/db_manifest.js?v=38"></script>
-<script src="/electronics-circuits-lab/sim_engine.js?v=38"></script>
-<script src="/electronics-circuits-lab/detail_content.js?v=38"></script>
+<script src="/electronics-circuits-lab/db_manifest.js?v=39"></script>
+<script src="/electronics-circuits-lab/sim_engine.js?v=39"></script>
+<script src="/electronics-circuits-lab/detail_content.js?v=39"></script>
 <script>
 (function() {
   const params = new URLSearchParams(window.location.search);
@@ -215,7 +215,7 @@
 
   const root = document.getElementById('cd-root');
   const script = document.createElement('script');
-  script.src = `/electronics-circuits-lab/db_${chId}.js?v=38`;
+  script.src = `/electronics-circuits-lab/db_${chId}.js?v=39`;
   script.onload = function() {
     const chList = (window.__LAB_CH && window.__LAB_CH[chId]) || [];
     const circuit = chList.find(c => c.slug === cSlug) || chList[0];
@@ -246,7 +246,7 @@
 
       <div class="cd-card" style="padding:0.5rem;">
         <div id="cd-active-banner" class="cd-banner"></div>
-        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&detail=1&v=38" allowtransparency="true" allowfullscreen></iframe>
+        <iframe id="cd-sim-iframe" class="cd-sim-frame" src="/electronics-circuits-lab/index.html?ch=${chId}&circuit=${cSlug}&detail=1&v=39" allowtransparency="true" allowfullscreen></iframe>
       </div>
 
       <div class="cd-card">
