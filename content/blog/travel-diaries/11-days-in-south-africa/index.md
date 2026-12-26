@@ -4,6 +4,7 @@ date: 2026-12-26
 tags: ["Travel Diaries", "South Africa"]
 series: ["Travel Diaries"]
 showTableOfContents: true
+heroStyle: "travel-south-africa"
 ---
 
 ## The Preparation — 24th July

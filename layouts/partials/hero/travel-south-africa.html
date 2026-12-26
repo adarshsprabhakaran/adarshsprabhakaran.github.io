@@ -1,0 +1,729 @@
+{{ $.Store.Set "suppressBackgroundCanvas" true }}
+<div id="hero" class="h-[140px] md:h-[180px]"></div>
+<div
+  id="travel-animated-background"
+  class="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none"
+  aria-hidden="true">
+  <svg
+    id="sa-scene-svg"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1600 900"
+    preserveAspectRatio="xMidYMid slice"
+    class="h-full w-full block">
+    <defs>
+      <linearGradient id="sa-sky-grad" x1="0" y1="0" x2="0.15" y2="1">
+        <stop id="sa-sky-stop-0" offset="0%" stop-color="#0d2a45" />
+        <stop id="sa-sky-stop-1" offset="42%" stop-color="#374868" />
+        <stop id="sa-sky-stop-2" offset="78%" stop-color="#c96843" />
+        <stop id="sa-sky-stop-3" offset="100%" stop-color="#f0a856" />
+      </linearGradient>
+
+      <radialGradient id="sa-sun-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff6d1" stop-opacity="0.96" />
+        <stop offset="28%" stop-color="#fdba4d" stop-opacity="0.56" />
+        <stop offset="68%" stop-color="#ea6b2b" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#ea6b2b" stop-opacity="0" />
+      </radialGradient>
+
+      <radialGradient id="sa-sun-core" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fffdf0" />
+        <stop offset="72%" stop-color="#ffe082" />
+        <stop offset="100%" stop-color="#f59e0b" />
+      </radialGradient>
+
+      <linearGradient id="sa-ocean-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop id="sa-ocean-0" offset="0%" stop-color="#2a5772" />
+        <stop id="sa-ocean-1" offset="55%" stop-color="#173e57" />
+        <stop id="sa-ocean-2" offset="100%" stop-color="#0d2739" />
+      </linearGradient>
+
+      <linearGradient id="sa-sun-reflect" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffd56b" stop-opacity="0.72" />
+        <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+      </linearGradient>
+
+      <linearGradient id="sa-savanna-far" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5d4834" />
+        <stop offset="100%" stop-color="#3f3124" />
+      </linearGradient>
+
+      <linearGradient id="sa-savanna-mid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#876632" />
+        <stop offset="100%" stop-color="#4e3d21" />
+      </linearGradient>
+
+      <linearGradient id="sa-savanna-near" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a67c37" />
+        <stop offset="100%" stop-color="#543c1d" />
+      </linearGradient>
+
+      <linearGradient id="sa-bldg-lit" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#384961" />
+        <stop offset="100%" stop-color="#1c2533" />
+      </linearGradient>
+
+      <linearGradient id="sa-bldg-shadow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e2736" />
+        <stop offset="100%" stop-color="#111722" />
+      </linearGradient>
+
+      <linearGradient id="sa-glass-facade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5d7ea3" stop-opacity="0.55" />
+        <stop offset="50%" stop-color="#2b3d54" stop-opacity="0.72" />
+        <stop offset="100%" stop-color="#16202e" stop-opacity="0.88" />
+      </linearGradient>
+
+      <linearGradient id="sa-map-fill" x1="0" y1="0" x2="0.5" y2="1">
+        <stop offset="0%" stop-color="#d7c294" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#f4ca78" stop-opacity="0.34" />
+      </linearGradient>
+
+      <linearGradient id="sa-route-glow" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="50%" stop-color="#fbbf24" />
+        <stop offset="100%" stop-color="#fb923c" />
+      </linearGradient>
+
+      <filter id="sa-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3.5" result="b" />
+        <feMerge>
+          <feMergeNode in="b" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <filter id="sa-plane-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#090d16" flood-opacity="0.38" />
+      </filter>
+
+      <clipPath id="sa-above-horizon">
+        <rect x="0" y="0" width="1600" height="535" />
+      </clipPath>
+    </defs>
+
+    <!-- 1. Dynamic Sky -->
+    <rect width="1600" height="900" fill="url(#sa-sky-grad)" />
+
+    <!-- 2. Stars & Crescent Moon (visible at twilight / night) -->
+    <g id="sa-stars" opacity="0.25">
+      <circle class="sa-star" cx="120" cy="70" r="1.4" fill="#fff7dc" />
+      <circle class="sa-star sa-s2" cx="245" cy="128" r="1.1" fill="#e0f2fe" />
+      <circle class="sa-star" cx="370" cy="58" r="1.6" fill="#fff7dc" />
+      <circle class="sa-star sa-s3" cx="520" cy="108" r="1.2" fill="#ffffff" />
+      <circle class="sa-star sa-s2" cx="685" cy="48" r="1.5" fill="#fef3c7" />
+      <circle class="sa-star" cx="810" cy="78" r="1.3" fill="#ffffff" />
+      <circle class="sa-star sa-s3" cx="955" cy="42" r="1.4" fill="#e0f2fe" />
+      <circle class="sa-star" cx="1115" cy="68" r="1.2" fill="#ffffff" />
+      <circle class="sa-star sa-s2" cx="1260" cy="54" r="1.6" fill="#fef3c7" />
+      <circle class="sa-star sa-s3" cx="1415" cy="92" r="1.3" fill="#ffffff" />
+      <circle class="sa-star" cx="1520" cy="58" r="1.5" fill="#fff7dc" />
+      <circle class="sa-star sa-s2" cx="1535" cy="182" r="1.2" fill="#e0f2fe" />
+      <circle class="sa-star sa-s3" cx="145" cy="210" r="1.1" fill="#ffffff" />
+      <circle class="sa-star" cx="1295" cy="260" r="1.3" fill="#fef3c7" />
+      <g id="sa-moon" transform="translate(740, 108)">
+        <path
+          d="M16,-18 A20,20 0 1,0 16,18 A15,15 0 1,1 16,-18 Z"
+          fill="#fef3c7"
+          opacity="0.9" />
+      </g>
+    </g>
+
+    <!-- 3. Rising & Setting Sun (clipped above horizon) -->
+    <g clip-path="url(#sa-above-horizon)">
+      <g id="sa-sun-group" transform="translate(1240, 340)">
+        <circle cx="0" cy="0" r="185" fill="url(#sa-sun-halo)" />
+        <circle cx="0" cy="0" r="38" fill="url(#sa-sun-core)" />
+      </g>
+
+      <!-- Layered sunlit atmospheric clouds -->
+      <g id="sa-clouds" opacity="0.28">
+        <g class="sa-cloud-1">
+          <path d="M110,278 Q145,248 188,266 Q226,242 268,266 Q298,266 306,282 L98,282 Z" fill="#f8d8b0" />
+          <path d="M118,278 Q185,268 298,278 L306,282 L98,282 Z" fill="#d97746" opacity="0.45" />
+        </g>
+        <g class="sa-cloud-2">
+          <path d="M715,288 Q750,264 792,280 Q832,258 878,282 Q906,282 916,296 L696,296 Z" fill="#f8d8b0" />
+          <path d="M710,292 Q810,282 910,292 L916,296 L696,296 Z" fill="#d97746" opacity="0.42" />
+        </g>
+        <g class="sa-cloud-3">
+          <path d="M1300,320 Q1338,296 1385,314 Q1425,294 1465,316 Q1492,317 1502,330 L1285,330 Z" fill="#f8d8b0" />
+          <path d="M1295,326 Q1395,316 1496,326 L1502,330 L1285,330 Z" fill="#d97746" opacity="0.42" />
+        </g>
+      </g>
+
+      <!-- Gliding birds across the ocean horizon sky -->
+      <g id="sa-birds" fill="none" stroke="#2c1d18" stroke-width="2" stroke-linecap="round" opacity="0.74">
+        <g class="sa-bird-flock">
+          <path class="sa-wing" d="M1210,382 Q1218,374 1225,382 Q1232,374 1240,382" />
+          <path class="sa-wing" d="M1248,396 Q1254,389 1260,396 Q1266,389 1272,396" />
+          <path class="sa-wing" d="M1176,400 Q1182,394 1188,400 Q1194,394 1200,400" />
+          <path class="sa-wing" d="M1285,379 Q1290,374 1295,379 Q1300,374 1305,379" />
+        </g>
+      </g>
+    </g>
+
+    <!-- 4. Translucent India -> Ethiopia -> South Africa Map & Flight Route -->
+    <g id="sa-map-layer" transform="translate(88, 26)">
+      <g stroke="#f6d899" stroke-opacity="0.16" fill="none">
+        <circle cx="1110" cy="220" r="190" stroke-width="1" />
+        <circle cx="1110" cy="220" r="290" stroke-width="0.8" stroke-dasharray="4 7" />
+        <line x1="775" y1="220" x2="1520" y2="220" stroke-width="0.7" />
+        <line x1="1110" y1="25" x2="1110" y2="415" stroke-width="0.7" />
+      </g>
+
+      <g fill="url(#sa-map-fill)" stroke="#f6d899" stroke-opacity="0.44" stroke-width="1.3">
+        <!-- Africa -->
+        <path
+          d="M936,42 L1008,45 L1054,78 L1088,132 L1138,168 L1108,218 L1068,262 L1050,318 L1018,366 L966,396 L924,384 L908,334 L888,274 L870,214 L818,180 L788,138 L814,88 L872,58 Z" />
+        <!-- Madagascar -->
+        <path d="M1076,294 L1094,288 L1092,338 L1073,346 L1068,318 Z" />
+        <!-- Arabian Peninsula -->
+        <path d="M1066,64 L1124,54 L1170,92 L1154,138 L1104,146 L1076,106 Z" />
+        <!-- India & Sri Lanka -->
+        <path
+          d="M1308,44 L1428,42 L1488,78 L1450,128 L1422,174 L1395,232 L1372,230 L1350,178 L1326,120 L1296,80 Z" />
+        <path d="M1408,236 L1420,242 L1414,262 L1402,256 Z" />
+      </g>
+
+      <!-- Highlight South Africa & Ethiopia -->
+      <path
+        d="M915,328 L964,314 L1010,334 L1024,360 L966,396 L924,384 Z"
+        fill="#fbbf24"
+        fill-opacity="0.22"
+        stroke="#fde68a"
+        stroke-opacity="0.6"
+        stroke-width="1.2" />
+      <path
+        d="M1050,144 L1100,138 L1132,168 L1102,202 L1054,192 L1042,164 Z"
+        fill="#86efac"
+        fill-opacity="0.14"
+        stroke="#fde68a"
+        stroke-opacity="0.5"
+        stroke-width="1.1" />
+
+      <!-- Exact 3-Leg Flight Route Paths -->
+      <path
+        id="sa-leg-1"
+        d="M 1396,192 Q 1245,95 1084,174"
+        fill="none"
+        stroke="url(#sa-route-glow)"
+        stroke-width="2.6"
+        stroke-dasharray="9 7"
+        stroke-linecap="round"
+        class="sa-route-dash"
+        filter="url(#sa-soft-glow)" />
+      <path
+        id="sa-leg-2"
+        d="M 1084,174 Q 988,234 942,326"
+        fill="none"
+        stroke="url(#sa-route-glow)"
+        stroke-width="2.6"
+        stroke-dasharray="9 7"
+        stroke-linecap="round"
+        class="sa-route-dash"
+        filter="url(#sa-soft-glow)" />
+      <path
+        id="sa-leg-3"
+        d="M 942,326 Q 992,286 1028,348"
+        fill="none"
+        stroke="#60a5fa"
+        stroke-width="2.8"
+        stroke-dasharray="9 7"
+        stroke-linecap="round"
+        class="sa-route-dash"
+        filter="url(#sa-soft-glow)" />
+
+      <!-- Waypoint Pins & Unclipped City Labels -->
+      <g class="sa-pins">
+        <g transform="translate(1396, 192)">
+          <circle r="11" fill="#fbbf24" opacity="0.28" class="sa-pin-pulse" />
+          <circle r="4.5" fill="#fef08a" stroke="#78350f" stroke-width="1.4" />
+          <text
+            x="-11"
+            y="4"
+            text-anchor="end"
+            fill="#fef3c7"
+            font-size="13"
+            font-weight="600"
+            font-family="system-ui, -apple-system, sans-serif"
+            style="paint-order: stroke; stroke: rgba(15, 23, 42, 0.78); stroke-width: 3px;">
+            Chennai
+          </text>
+        </g>
+
+        <g transform="translate(1084, 174)">
+          <circle r="11" fill="#4ade80" opacity="0.28" class="sa-pin-pulse" />
+          <circle r="4.5" fill="#fef08a" stroke="#14532d" stroke-width="1.4" />
+          <text
+            x="11"
+            y="14"
+            text-anchor="start"
+            fill="#fef3c7"
+            font-size="13"
+            font-weight="600"
+            font-family="system-ui, -apple-system, sans-serif"
+            style="paint-order: stroke; stroke: rgba(15, 23, 42, 0.78); stroke-width: 3px;">
+            Ethiopia
+          </text>
+        </g>
+
+        <g transform="translate(942, 326)">
+          <circle r="11" fill="#fbbf24" opacity="0.28" class="sa-pin-pulse" />
+          <circle r="4.5" fill="#fef08a" stroke="#78350f" stroke-width="1.4" />
+          <text
+            x="-2"
+            y="-14"
+            text-anchor="middle"
+            fill="#fef3c7"
+            font-size="13"
+            font-weight="600"
+            font-family="system-ui, -apple-system, sans-serif"
+            style="paint-order: stroke; stroke: rgba(15, 23, 42, 0.78); stroke-width: 3px;">
+            Johannesburg
+          </text>
+        </g>
+
+        <g transform="translate(1028, 348)">
+          <circle r="11" fill="#60a5fa" opacity="0.3" class="sa-pin-pulse" />
+          <circle r="4.5" fill="#bae6fd" stroke="#1e3a8a" stroke-width="1.4" />
+          <text
+            x="11"
+            y="5"
+            fill="#e0f2fe"
+            font-size="13"
+            font-weight="600"
+            font-family="system-ui, -apple-system, sans-serif"
+            style="paint-order: stroke; stroke: rgba(15, 23, 42, 0.78); stroke-width: 3px;">
+            Durban
+          </text>
+        </g>
+      </g>
+
+      <!-- Photorealistic Moving Airliners (4x-supersampled Python sprites) -->
+      <g id="sa-plane-ethiopian" transform="translate(1240, 128)" filter="url(#sa-plane-shadow)">
+        <line x1="56" y1="0" x2="120" y2="0" stroke="#fef3c7" stroke-width="2.2" stroke-opacity="0.48" stroke-linecap="round" />
+        <image href="{{ "images/travel-diaries/plane-ethiopian.png" | relURL }}" x="-68" y="-26" width="136" height="53" />
+        <circle cx="-16" cy="8" r="1.8" fill="#ef4444" class="sa-beacon" />
+      </g>
+
+      <g id="sa-plane-saa" transform="translate(988, 310)" filter="url(#sa-plane-shadow)">
+        <line x1="-112" y1="0" x2="-52" y2="0" stroke="#bae6fd" stroke-width="2.1" stroke-opacity="0.52" stroke-linecap="round" />
+        <image href="{{ "images/travel-diaries/plane-saa.png" | relURL }}" x="-60" y="-23" width="120" height="47" />
+        <circle cx="14" cy="7" r="1.7" fill="#4ade80" class="sa-beacon" />
+      </g>
+    </g>
+
+    <!-- 5. Distant Table Mountain & Coastal Mountains (Atmospheric Depth) -->
+    <path
+      d="M0,535 L0,492 L64,482 L135,472 L245,488 L420,505 L635,492 L695,460 L820,458 L868,486 L975,505 L1120,520 L1220,535 Z"
+      fill="#3d3545"
+      opacity="0.72" />
+    <path
+      d="M680,466 L702,462 L816,460 L858,488 L765,490 L692,482 Z"
+      fill="#5e4b56"
+      opacity="0.38" />
+
+    <!-- 6. Indian Ocean & Sun Reflection & Beach Surf -->
+    <g id="sa-ocean">
+      <path d="M980,530 L1600,530 L1600,670 L980,670 Z" fill="url(#sa-ocean-grad)" />
+      <path id="sa-ocean-reflect-path" d="M1175,530 L1305,530 L1355,655 L1125,655 Z" fill="url(#sa-sun-reflect)" />
+      <!-- Golden Durban Sand Curve (extends cleanly behind savanna ridge) -->
+      <path d="M980,540 Q1220,582 1600,618 L1600,674 L980,674 Z" fill="#b88e58" opacity="0.58" />
+      <!-- Animated White Sea Surf & Wave Crests -->
+      <g stroke="#e0f2fe" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <line class="sa-wave-1" x1="1060" y1="542" x2="1195" y2="542" />
+        <line class="sa-wave-2" x1="1240" y1="554" x2="1435" y2="554" />
+        <line class="sa-wave-1" x1="1165" y1="572" x2="1375" y2="572" />
+        <line class="sa-wave-2" x1="1310" y1="588" x2="1520" y2="588" />
+        <path class="sa-surf-1" d="M1090,549 Q1245,585 1590,616" stroke="#f8fafc" stroke-width="2.4" stroke-opacity="0.45" />
+        <path class="sa-surf-2" d="M1095,556 Q1260,594 1590,625" stroke="#e0f2fe" stroke-width="1.5" stroke-opacity="0.32" />
+      </g>
+    </g>
+
+    <!-- 7. Architectural 3D-Shaded Skylines (Johannesburg + Durban + Moses Mabhida Stadium) -->
+    <g id="sa-buildings">
+      <!-- Johannesburg Skyline (3D sunlit/shaded faces & architectural details) -->
+      <g>
+        <!-- Left cluster -->
+        <rect x="756" y="492" width="14" height="52" fill="url(#sa-bldg-lit)" />
+        <rect x="770" y="492" width="8" height="52" fill="url(#sa-bldg-shadow)" />
+
+        <rect x="784" y="472" width="21" height="72" fill="url(#sa-bldg-lit)" />
+        <rect x="805" y="472" width="9" height="72" fill="url(#sa-bldg-shadow)" />
+        <rect x="790" y="467" width="12" height="5" fill="#475569" />
+
+        <rect x="820" y="486" width="14" height="58" fill="url(#sa-bldg-lit)" />
+        <rect x="834" y="486" width="6" height="58" fill="url(#sa-bldg-shadow)" />
+
+        <!-- Tall Modern Glass Skyscraper (Carlton-style stepped crown) -->
+        <rect x="846" y="454" width="24" height="90" fill="url(#sa-glass-facade)" />
+        <rect x="870" y="454" width="10" height="90" fill="url(#sa-bldg-shadow)" />
+        <rect x="852" y="446" width="18" height="8" fill="#334155" />
+        <line x1="860" y1="432" x2="860" y2="446" stroke="#94a3b8" stroke-width="1.5" />
+
+        <!-- Hillbrow Telecom Tower (Shaft + Multi-tier Observation Pod + Lattice Mast) -->
+        <rect x="892" y="448" width="5" height="96" fill="#475569" />
+        <rect x="897" y="448" width="3" height="96" fill="#1e293b" />
+        <rect x="885" y="438" width="22" height="10" rx="2" fill="#475569" />
+        <rect x="887" y="433" width="18" height="5" rx="1" fill="#64748b" />
+        <rect x="889" y="440" width="14" height="3" fill="#93c5fd" opacity="0.65" />
+        <line x1="896" y1="402" x2="896" y2="433" stroke="#94a3b8" stroke-width="2.4" />
+        <circle id="sa-beacon-jhb" cx="896" cy="400" r="3" fill="#ef4444" class="sa-beacon" />
+
+        <!-- Central Glass Tower -->
+        <rect x="914" y="468" width="20" height="76" fill="url(#sa-glass-facade)" />
+        <rect x="934" y="468" width="8" height="76" fill="url(#sa-bldg-shadow)" />
+
+        <!-- Iconic Ponte City Cylindrical Tower -->
+        <rect x="950" y="436" width="22" height="108" rx="3" fill="url(#sa-bldg-lit)" />
+        <rect x="972" y="436" width="10" height="108" rx="3" fill="url(#sa-bldg-shadow)" />
+        <rect x="954" y="428" width="24" height="8" rx="1" fill="#475569" />
+        <line x1="955" y1="431" x2="977" y2="431" stroke="#fbbf24" stroke-width="1.5" opacity="0.6" />
+
+        <rect x="990" y="470" width="17" height="74" fill="url(#sa-bldg-lit)" />
+        <rect x="1007" y="470" width="7" height="74" fill="url(#sa-bldg-shadow)" />
+        <rect x="1020" y="492" width="15" height="52" fill="url(#sa-bldg-lit)" />
+        <rect x="1035" y="492" width="7" height="52" fill="url(#sa-bldg-shadow)" />
+      </g>
+
+      <!-- Durban Beachfront Skyline -->
+      <g>
+        <rect x="1098" y="502" width="14" height="36" fill="url(#sa-bldg-lit)" />
+        <rect x="1112" y="502" width="6" height="36" fill="url(#sa-bldg-shadow)" />
+
+        <rect x="1124" y="490" width="18" height="48" fill="url(#sa-bldg-lit)" />
+        <rect x="1142" y="490" width="8" height="48" fill="url(#sa-bldg-shadow)" />
+
+        <rect x="1156" y="478" width="20" height="60" fill="url(#sa-glass-facade)" />
+        <rect x="1176" y="478" width="8" height="60" fill="url(#sa-bldg-shadow)" />
+
+        <rect x="1190" y="494" width="15" height="44" fill="url(#sa-bldg-lit)" />
+        <rect x="1205" y="494" width="7" height="44" fill="url(#sa-bldg-shadow)" />
+
+        <rect x="1218" y="472" width="21" height="66" fill="url(#sa-glass-facade)" />
+        <rect x="1239" y="472" width="9" height="66" fill="url(#sa-bldg-shadow)" />
+        <rect x="1224" y="466" width="16" height="6" fill="#475569" />
+        <circle id="sa-beacon-dbn" cx="1233" cy="462" r="2.6" fill="#ef4444" class="sa-beacon" />
+
+        <rect x="1254" y="488" width="17" height="50" fill="url(#sa-bldg-lit)" />
+        <rect x="1271" y="488" width="7" height="50" fill="url(#sa-bldg-shadow)" />
+        <rect x="1284" y="498" width="15" height="40" fill="url(#sa-bldg-lit)" />
+        <rect x="1299" y="498" width="7" height="40" fill="url(#sa-bldg-shadow)" />
+      </g>
+
+      <!-- Detailed Moses Mabhida Stadium Arch (3D Ribbed Bowl + Suspension Cables) -->
+      <g transform="translate(1345, 470)">
+        <path d="M12,62 Q82,40 152,62 L144,75 Q82,70 20,75 Z" fill="#2c3a4c" stroke="#cbd5e1" stroke-opacity="0.52" stroke-width="1.2" />
+        <!-- Ribbed stadium facade panels -->
+        <g stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1">
+          <line x1="30" y1="60" x2="32" y2="73" />
+          <line x1="48" y1="56" x2="50" y2="72" />
+          <line x1="66" y1="53" x2="67" y2="71" />
+          <line x1="84" y1="52" x2="84" y2="71" />
+          <line x1="102" y1="53" x2="101" y2="71" />
+          <line x1="120" y1="56" x2="118" y2="72" />
+          <line x1="138" y1="60" x2="136" y2="73" />
+        </g>
+        <!-- Suspension cables from arch to bowl -->
+        <g stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.8">
+          <line x1="56" y1="26" x2="46" y2="57" />
+          <line x1="70" y1="15" x2="66" y2="53" />
+          <line x1="82" y1="11" x2="82" y2="52" />
+          <line x1="94" y1="15" x2="98" y2="53" />
+          <line x1="108" y1="26" x2="118" y2="57" />
+        </g>
+        <path d="M26,64 Q82,-18 138,64" fill="none" stroke="#f1f5f9" stroke-width="4.5" stroke-opacity="0.88" />
+        <path d="M34,64 Q82,-8 130,64" fill="none" stroke="#94a3b8" stroke-width="2" stroke-opacity="0.65" />
+      </g>
+
+      <!-- Subtle glass curtain-wall mullions in daylight -->
+      <g stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="0.9">
+        <line x1="854" y1="458" x2="854" y2="538" />
+        <line x1="862" y1="458" x2="862" y2="538" />
+        <line x1="922" y1="472" x2="922" y2="538" />
+        <line x1="928" y1="472" x2="928" y2="538" />
+        <line x1="1164" y1="482" x2="1164" y2="532" />
+        <line x1="1226" y1="476" x2="1226" y2="532" />
+      </g>
+
+      <!-- Animated Building Lights & Stadium Bowl Glow (fade in at dusk/night) -->
+      <g id="sa-building-lights" fill="#fde68a" opacity="0.25">
+        <rect x="790" y="482" width="4" height="5" />
+        <rect x="798" y="482" width="4" height="5" />
+        <rect x="790" y="496" width="4" height="5" />
+        <rect x="798" y="508" width="4" height="5" />
+        <rect x="850" y="464" width="4" height="5" />
+        <rect x="858" y="464" width="4" height="5" />
+        <rect x="850" y="476" width="4" height="5" />
+        <rect x="858" y="488" width="4" height="5" />
+        <rect x="850" y="502" width="4" height="5" />
+        <rect x="920" y="478" width="4" height="5" />
+        <rect x="927" y="490" width="4" height="5" />
+        <rect x="920" y="504" width="4" height="5" />
+        <!-- Ponte Cylinder Illuminated Rings -->
+        <rect x="955" y="446" width="14" height="2.4" rx="1" />
+        <rect x="955" y="458" width="14" height="2.4" rx="1" />
+        <rect x="955" y="470" width="14" height="2.4" rx="1" />
+        <rect x="955" y="484" width="14" height="2.4" rx="1" />
+        <rect x="955" y="498" width="14" height="2.4" rx="1" />
+        <rect x="955" y="512" width="14" height="2.4" rx="1" />
+        <rect x="995" y="480" width="4" height="5" />
+        <rect x="1001" y="494" width="4" height="5" />
+        <!-- Durban Windows & Stadium Interior -->
+        <rect x="1130" y="500" width="4" height="4" />
+        <rect x="1161" y="488" width="4" height="5" />
+        <rect x="1169" y="500" width="4" height="5" />
+        <rect x="1223" y="482" width="4" height="5" />
+        <rect x="1231" y="494" width="4" height="5" />
+        <rect x="1223" y="508" width="4" height="5" />
+        <rect x="1260" y="498" width="4" height="5" />
+        <ellipse cx="1427" cy="528" rx="44" ry="4" fill="#fef08a" opacity="0.65" />
+      </g>
+    </g>
+
+    <!-- 8. Layered Savanna Plains -->
+    <path d="M0,540 Q380,518 780,548 Q990,564 1180,625 L1180,780 L0,780 Z" fill="url(#sa-savanna-far)" />
+    <path d="M0,582 Q440,562 940,618 Q1140,640 1300,680 L1600,668 L1600,790 L0,790 Z" fill="url(#sa-savanna-mid)" />
+    <path d="M0,642 Q480,625 980,672 Q1250,695 1600,660 L1600,805 L0,805 Z" fill="url(#sa-savanna-near)" />
+
+    <!-- Flat-Topped Savanna Acacia Trees (with canopy highlight) -->
+    <g>
+      <path d="M126,645 L133,645 L132,590 L152,566 L146,563 L129,582 L112,565 L107,569 L125,588 Z" fill="#261c14" />
+      <ellipse cx="130" cy="563" rx="68" ry="15" fill="#2c2415" />
+      <ellipse cx="130" cy="558" rx="60" ry="8" fill="#4f4824" opacity="0.7" />
+      <ellipse cx="105" cy="566" rx="40" ry="10" fill="#2c2415" />
+
+      <path d="M760,624 L766,624 L764,578 L782,558 L778,555 L763,572 L746,558 L742,561 L759,577 Z" fill="#261c14" />
+      <ellipse cx="762" cy="556" rx="54" ry="12" fill="#2c2415" />
+      <ellipse cx="762" cy="552" rx="46" ry="6.5" fill="#524a26" opacity="0.72" />
+    </g>
+
+    <!-- 9. Realistic 16-Frame Articulated Walking Safari Animals -->
+    <g id="sa-animals">
+      <!-- Realistic Reticulated Giraffe (240x280 frames) -->
+      <svg id="sa-giraffe" x="850" y="510" width="114" height="133" viewBox="0 0 240 280" overflow="hidden">
+        <image id="sa-gir-sheet" href="{{ "images/travel-diaries/gir-walk.png" | relURL }}" x="0" y="0" width="3840" height="280" />
+      </svg>
+
+      <!-- Realistic Volumetric African Elephant (260x200 frames) -->
+      <svg id="sa-elephant" x="760" y="566" width="132" height="102" viewBox="0 0 260 200" overflow="hidden">
+        <image id="sa-ele-sheet" href="{{ "images/travel-diaries/ele-walk.png" | relURL }}" x="0" y="0" width="4160" height="200" />
+      </svg>
+
+      <!-- Realistic Prowling Male African Lion (220x160 frames) -->
+      <svg id="sa-lion" x="945" y="616" width="104" height="76" viewBox="0 0 220 160" overflow="hidden">
+        <image id="sa-lion-sheet" href="{{ "images/travel-diaries/lion-walk.png" | relURL }}" x="0" y="0" width="3520" height="160" />
+      </svg>
+    </g>
+
+    <!-- 10. Photorealistic Oak Wooden Desk, Travel Journal, Passport & Animated Brass Compass -->
+    <g id="sa-foreground-desk">
+      <image href="{{ "images/travel-diaries/desk-wood.png" | relURL }}" x="0" y="766" width="1600" height="134" preserveAspectRatio="none" />
+      <image href="{{ "images/travel-diaries/journal-passport.png" | relURL }}" x="890" y="716" width="430" height="152" />
+
+      <!-- Photorealistic Antique Brass Pocket Compass with Animated Magnetic Needle -->
+      <g id="sa-compass" transform="translate(1352, 728)">
+        <image href="{{ "images/travel-diaries/compass-case.png" | relURL }}" x="0" y="0" width="130" height="130" />
+        <g id="sa-compass-needle" transform="translate(65, 68.9) rotate(0)">
+          <image href="{{ "images/travel-diaries/compass-needle.png" | relURL }}" x="-65" y="-65" width="130" height="130" />
+        </g>
+        <image href="{{ "images/travel-diaries/compass-glass.png" | relURL }}" x="0" y="0" width="130" height="130" />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('travel-animated-background');
+  if (!root) return;
+  document.documentElement.classList.add('sa-travel-bg');
+
+  const stop0 = document.getElementById('sa-sky-stop-0');
+  const stop1 = document.getElementById('sa-sky-stop-1');
+  const stop2 = document.getElementById('sa-sky-stop-2');
+  const stop3 = document.getElementById('sa-sky-stop-3');
+  const ocean0 = document.getElementById('sa-ocean-0');
+  const ocean1 = document.getElementById('sa-ocean-1');
+  const ocean2 = document.getElementById('sa-ocean-2');
+  const sunGroup = document.getElementById('sa-sun-group');
+  const sunReflect = document.getElementById('sa-ocean-reflect-path');
+  const stars = document.getElementById('sa-stars');
+  const lights = document.getElementById('sa-building-lights');
+  const planeEth = document.getElementById('sa-plane-ethiopian');
+  const planeSaa = document.getElementById('sa-plane-saa');
+  const leg1 = document.getElementById('sa-leg-1');
+  const leg2 = document.getElementById('sa-leg-2');
+  const leg3 = document.getElementById('sa-leg-3');
+  const elephant = document.getElementById('sa-elephant');
+  const eleSheet = document.getElementById('sa-ele-sheet');
+  const giraffe = document.getElementById('sa-giraffe');
+  const girSheet = document.getElementById('sa-gir-sheet');
+  const lion = document.getElementById('sa-lion');
+  const lionSheet = document.getElementById('sa-lion-sheet');
+  const compassNeedle = document.getElementById('sa-compass-needle');
+
+  if (!stop0 || !leg1 || !leg2 || !leg3 || !planeEth || !planeSaa) return;
+
+  const len1 = leg1.getTotalLength();
+  const len2 = leg2.getTotalLength();
+  const len3 = leg3.getTotalLength();
+
+  const keyframes = [
+    { t: 0.00, sky: ['#122645', '#4b4870', '#d16847', '#f5ad5e'], oc: ['#335d77', '#1a425b', '#0d2638'], star: 0.25, bldg: 0.35 },
+    { t: 0.24, sky: ['#0c4a6e', '#1d6f96', '#569eb8', '#b8dce8'], oc: ['#1e6e94', '#144b6d', '#0b2f47'], star: 0.00, bldg: 0.00 },
+    { t: 0.50, sky: ['#162647', '#5a3a5e', '#c95638', '#f29544'], oc: ['#3c506b', '#1b354d', '#0e2033'], star: 0.15, bldg: 0.45 },
+    { t: 0.66, sky: ['#050b1c', '#0b1936', '#142a4b', '#1d3c5c'], oc: ['#0e253d', '#091829', '#050e18'], star: 0.92, bldg: 0.95 },
+    { t: 0.88, sky: ['#09132c', '#1c284f', '#543b5c', '#98584e'], oc: ['#17314a', '#0d2033', '#07121f'], star: 0.60, bldg: 0.65 },
+    { t: 1.00, sky: ['#122645', '#4b4870', '#d16847', '#f5ad5e'], oc: ['#335d77', '#1a425b', '#0d2638'], star: 0.25, bldg: 0.35 },
+  ];
+
+  function hexToRgb(h) {
+    const n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lerpColor(a, b, f) {
+    const c1 = hexToRgb(a);
+    const c2 = hexToRgb(b);
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * f);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * f);
+    const bl = Math.round(c1[2] + (c2[2] - c1[2]) * f);
+    return `rgb(${r},${g},${bl})`;
+  }
+  function lerp(a, b, f) {
+    return a + (b - a) * f;
+  }
+
+  function placePlane(el, path, len, progress, isLeftFacing) {
+    const d = Math.max(0, Math.min(len, progress * len));
+    const pt = path.getPointAtLength(d);
+    const d2 = Math.min(len, d + 2);
+    const d1 = Math.max(0, d - 2);
+    const p2 = path.getPointAtLength(d2);
+    const p1 = path.getPointAtLength(d1);
+    let angle = (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI;
+    if (isLeftFacing) {
+      angle = angle - 180;
+    }
+    const fade = Math.min(1, progress * 10, (1 - progress) * 10);
+    el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+    el.style.opacity = fade.toFixed(2);
+  }
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = performance.now();
+
+  function frame(now) {
+    const isFocus = document.documentElement.classList.contains('focus-mode');
+    if (isFocus || reducedMotion) {
+      if (reducedMotion) return;
+      requestAnimationFrame(frame);
+      return;
+    }
+
+    const elapsed = now - start;
+
+    // 1. Sun Rise & Set + Sky/Building Lights Cycle (48s)
+    const dayT = (elapsed % 48000) / 48000;
+    let k0 = keyframes[0];
+    let k1 = keyframes[1];
+    for (let i = 0; i < keyframes.length - 1; i++) {
+      if (dayT >= keyframes[i].t && dayT <= keyframes[i + 1].t) {
+        k0 = keyframes[i];
+        k1 = keyframes[i + 1];
+        break;
+      }
+    }
+    const span = Math.max(0.0001, k1.t - k0.t);
+    const f = (dayT - k0.t) / span;
+
+    stop0.setAttribute('stop-color', lerpColor(k0.sky[0], k1.sky[0], f));
+    stop1.setAttribute('stop-color', lerpColor(k0.sky[1], k1.sky[1], f));
+    stop2.setAttribute('stop-color', lerpColor(k0.sky[2], k1.sky[2], f));
+    stop3.setAttribute('stop-color', lerpColor(k0.sky[3], k1.sky[3], f));
+    ocean0.setAttribute('stop-color', lerpColor(k0.oc[0], k1.oc[0], f));
+    ocean1.setAttribute('stop-color', lerpColor(k0.oc[1], k1.oc[1], f));
+    ocean2.setAttribute('stop-color', lerpColor(k0.oc[2], k1.oc[2], f));
+    stars.setAttribute('opacity', lerp(k0.star, k1.star, f).toFixed(2));
+    lights.setAttribute('opacity', lerp(k0.bldg, k1.bldg, f).toFixed(2));
+
+    const sunProgress = dayT <= 0.62 ? dayT / 0.62 : -1;
+    if (sunProgress >= 0) {
+      const sx = lerp(1410, 720, sunProgress);
+      const sy = 505 - 340 * Math.sin(Math.PI * sunProgress);
+      sunGroup.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      sunGroup.setAttribute('opacity', '1');
+      if (sunReflect) {
+        const rx = Math.max(1060, Math.min(1480, sx));
+        sunReflect.setAttribute(
+          'd',
+          `M${(rx - 65).toFixed(0)},530 L${(rx + 65).toFixed(0)},530 L${(rx + 125).toFixed(0)},655 L${(rx - 125).toFixed(0)},655 Z`
+        );
+        sunReflect.setAttribute('opacity', Math.max(0.15, Math.sin(Math.PI * sunProgress) * 0.85).toFixed(2));
+      }
+    } else {
+      sunGroup.setAttribute('transform', 'translate(1080, 660)');
+      sunGroup.setAttribute('opacity', '0');
+      if (sunReflect) sunReflect.setAttribute('opacity', '0.08');
+    }
+
+    // 2. Photorealistic Airliners Moving Along Route Curves
+    const ethT = (elapsed % 15000) / 15000;
+    if (ethT < 0.5) {
+      placePlane(planeEth, leg1, len1, ethT * 2, true);
+    } else {
+      placePlane(planeEth, leg2, len2, (ethT - 0.5) * 2, true);
+    }
+    const saaT = (elapsed % 8000) / 8000;
+    placePlane(planeSaa, leg3, len3, saaT, false);
+
+    // 3. Stride-Locked 16-Frame Articulated Walking Animals
+    if (elephant && eleSheet) {
+      const eleT = (elapsed % 32000) / 32000;
+      const eleX = lerp(420, 990, eleT);
+      const eleY = 558 + Math.sin(eleT * Math.PI) * 14;
+      const eleFrame = Math.floor((elapsed / 72) % 16);
+      elephant.setAttribute('x', eleX.toFixed(1));
+      elephant.setAttribute('y', eleY.toFixed(1));
+      elephant.style.opacity = Math.min(1, eleT * 12, (1 - eleT) * 12).toFixed(2);
+      eleSheet.setAttribute('x', String(-eleFrame * 260));
+    }
+
+    if (giraffe && girSheet) {
+      const girT = ((elapsed + 10000) % 28000) / 28000;
+      const girX = lerp(520, 990, girT);
+      const girY = 496 + Math.sin(girT * Math.PI) * 12;
+      const girFrame = Math.floor((elapsed / 82) % 16);
+      giraffe.setAttribute('x', girX.toFixed(1));
+      giraffe.setAttribute('y', girY.toFixed(1));
+      giraffe.style.opacity = Math.min(1, girT * 12, (1 - girT) * 12).toFixed(2);
+      girSheet.setAttribute('x', String(-girFrame * 240));
+    }
+
+    if (lion && lionSheet) {
+      const lionT = (elapsed % 26000) / 26000;
+      const lionX = lerp(1030, 480, lionT);
+      const lionY = 610 + Math.sin(lionT * Math.PI) * 10;
+      const lionFrame = Math.floor((elapsed / 56) % 16);
+      lion.setAttribute('x', lionX.toFixed(1));
+      lion.setAttribute('y', lionY.toFixed(1));
+      lion.style.opacity = Math.min(1, lionT * 12, (1 - lionT) * 12).toFixed(2);
+      lionSheet.setAttribute('x', String(-lionFrame * 220));
+    }
+
+    // 4. Compass Needle Gently Settling & Seeking Magnetic North
+    if (compassNeedle) {
+      const needleDeg =
+        Math.sin(elapsed * 0.0009) * 8.5 +
+        Math.sin(elapsed * 0.0023) * 3.2 +
+        Math.cos(elapsed * 0.0004) * 4.5;
+      compassNeedle.setAttribute('transform', `translate(65, 68.9) rotate(${needleDeg.toFixed(2)})`);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
