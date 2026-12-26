@@ -2,7 +2,7 @@
   if (window.__ECL_MODAL_INIT) return;
   window.__ECL_MODAL_INIT = true;
 
-  const V = "41";
+  const V = "42";
   const loadedScripts = new Map();
   let prevOverflow = "";
   let isOpen = false;
@@ -598,7 +598,7 @@
         const u = Math.max(0, Math.min(1, (e.clientX - rect.left - 44) / Math.max(1, rect.width - 58)));
         modalHoverIdx = Math.round(u * (modalLastSim.xs.length - 1));
         if (hoverEl) {
-          hoverEl.textContent = modalLastSim.traces.map(tr => `${tr.name}=${tr.y[modalHoverIdx].toFixed(2)}V`).join("  ");
+          hoverEl.textContent = modalLastSim.traces.map(tr => tr.kind === "digital" ? `${tr.name}=${tr.y[modalHoverIdx] > 1.5 ? "H" : "L"}(${tr.y[modalHoverIdx].toFixed(1)}V)` : `${tr.name}=${tr.y[modalHoverIdx].toFixed(2)}V`).join("  ");
         }
         if (!modalPlaying) renderModalSim();
       });

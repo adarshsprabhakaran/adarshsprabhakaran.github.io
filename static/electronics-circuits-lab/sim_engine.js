@@ -337,8 +337,10 @@ function solveMnaCircuit(bsc, liveParams, numSteps = 120) {
           const v = (cyc < per * duty) ? v2 : v1;
           stampVSource(ns[0], ns[1], v, 0.05);
         } else if (ttype === "vpwl" && ns.length >= 2) {
-          // Sweep smoothly across typical range if points array unavailable
-          const v = maxSupply * (0.1 + 0.8 * (0.5 - 0.5 * Math.cos(2 * Math.PI * u)));
+          const isDig = isDigitalCircuit(bsc);
+          const v = isDig
+            ? (u >= 0.15 && u < 0.85 ? maxSupply : 0)
+            : maxSupply * (0.1 + 0.8 * (0.5 - 0.5 * Math.cos(2 * Math.PI * u)));
           stampVSource(ns[0], ns[1], v, 0.05);
         } else if (ttype === "asensor" && ns.length >= 3) {
           // 3-pin analog sensor: pin0=VCC, pin1=GND, pin2=OUT (sweeps 10%..90% of supply so window detectors trigger both alarms!)
@@ -1401,14 +1403,36 @@ function getCachedMna(bsc, liveParams) {
   return res;
 }
 
+function isDigitalCircuit(bsc) {
+  if (!bsc) return false;
+  if (bsc.chId === "ch8" || bsc.mode === "digital") return true;
+  const cat = String(bsc.cat || "");
+  return /Digital|Mixed-signal|Combinational|Gate-level|Counters|Flip|Register|Interface|Converter|ADC|DAC|Latches|State machines|Logic families/i.test(cat);
+}
+
+function isDigitalCircuit(bsc) {
+  if (!bsc) return false;
+  if (bsc.chId === "ch8" || bsc.mode === "digital") return true;
+  const cat = String(bsc.cat || "");
+  return /Digital|Mixed-signal|Combinational|Gate-level|Counters|Flip|Register|Interface|Converter|ADC|DAC|Latches|State machines|Logic families/i.test(cat);
+}
+
+function isDigitalCircuit(bsc) {
+  if (!bsc) return false;
+  if (bsc.chId === "ch8" || bsc.mode === "digital") return true;
+  const cat = String(bsc.cat || "");
+  return /Digital|Mixed-signal|Combinational|Gate-level|Counters|Flip|Register|Interface|Converter|ADC|DAC|Latches|State machines|Logic families/i.test(cat);
+}
+
 function matchProbeNode(probeName, labelToNode) {
   if (!probeName || !labelToNode) return -1;
-  const clean = String(probeName).trim().toUpperCase()
+  const clean = String(probeName).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").trim().toUpperCase()
     .replace(/^V\s*\(/, "").replace(/\)$/, "")
     .replace(/^V\s+/, "").replace(/^I\s+/, "")
     .replace(/[^A-Z0-9_+\-]/g, "");
   if (labelToNode.has(clean)) return labelToNode.get(clean);
   if (labelToNode.has("V" + clean)) return labelToNode.get("V" + clean);
+  if (labelToNode.has(clean + "N")) return labelToNode.get(clean + "N");
   if (clean.startsWith("V") && labelToNode.has(clean.slice(1))) return labelToNode.get(clean.slice(1));
   for (const [k, v] of labelToNode.entries()) {
     if (k === clean || k.endsWith(clean) || clean.endsWith(k)) return v;
@@ -1416,10 +1440,302 @@ function matchProbeNode(probeName, labelToNode) {
   return -1;
 }
 
+function classifyDigitalRole(name) {
+  const u = String(name || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9_]/g, "");
+  if (/^(VCC|VDD|VEE|VSS|GND|V33|V5|V9|5V|12V|3V3|REF|RAIL.*)$/.test(u)) return "rail";
+  if (/^(CLK|CLOCK|CP|SCL|SCL33|SCK|SCLK|TCLK)$/.test(u) || /CLK|CLOCK/.test(u) && !/GCLK|SCL5/.test(u)) return "clk";
+  if (/^(IN|A|B|C|D|J|K|S|R|SN|RN|EN|ENABLE|SET|RST|RESET|SEL|SDA|SDA33|SER|DIN|HIN|LIN|VIN|AIN|CONTROL|TRIANGLE|DATA|RX|TX|TRIG|TRIGGER|BTN|SW|DELAYED|CONTACT|VRAW)$/.test(u)) return "in";
+  return "out";
+}
+
+function evalDigitalCh8(bsc, liveParams, phase) {
+  const N = 240;
+  const parts = bsc.parts || [];
+  const pMap = Object.create(null);
+  for (const pt of parts) pMap[pt.id] = pt;
+
+  const gp = (id, prop, fb) => {
+    const k = id + "." + prop;
+    if (liveParams && liveParams[k] !== undefined && Number.isFinite(liveParams[k])) return liveParams[k];
+    const pt = pMap[id];
+    if (pt && pt.p && pt.p[prop] !== undefined && Number.isFinite(pt.p[prop])) return pt.p[prop];
+    return fb;
+  };
+  const findFirst = (types, prop, fb) => {
+    for (const pt of parts) {
+      if (types.includes(pt.t)) {
+        const v = gp(pt.id, prop, undefined);
+        if (v !== undefined && Number.isFinite(v)) return v;
+      }
+    }
+    return fb;
+  };
+
+  let vdd = findFirst(["vdc", "battery"], "v", 0);
+  if (!vdd) vdd = findFirst(["vsquare", "vpulse"], "vhi", findFirst(["vsquare", "vpulse"], "v2", 5));
+  if (!vdd || vdd < 1.5) vdd = Math.max(3.3, Math.min(12, bsc.vRange || 5));
+  vdd = Math.max(1.8, Math.min(12, vdd));
+
+  const dutySl = (bsc.sliders || []).find(s => s.prop === "duty");
+  const duty = dutySl ? Math.max(0.1, Math.min(0.9, liveParams[dutySl.id + ".duty"] ?? dutySl.val)) : 0.5;
+  const freqSl = (bsc.sliders || []).find(s => s.prop === "freq");
+  const fRatio = freqSl && freqSl.val ? ((liveParams[freqSl.id + ".freq"] ?? freqSl.val) / freqSl.val) : 1;
+  const fScale = Math.max(0.4, Math.min(2.8, fRatio));
+
+  const nm = String(bsc.name || "").toLowerCase();
+  const hasSeqPart = parts.some(p => ["counter4", "dff", "tff", "dlatch", "logic", "adc", "dac", "mcu"].includes(p.t));
+  const needsClk = hasSeqPart || /counter|flip|divider|shift|sar|r-2r|i2c|spi|clock|cd4017|74hc|ws2812|lcd|oled|uart/.test(nm);
+
+  // Gather candidate channels from probes + labels (excluding power/ground rails)
+  const rawNames = [];
+  const seenKey = new Set();
+  const pushName = (raw) => {
+    const clean = String(raw || "").trim();
+    if (!clean) return;
+    let norm = clean.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    norm = norm.replace(/(33|5)V$/, "$1");
+    const role = classifyDigitalRole(norm);
+    if (role === "rail") return;
+    if (seenKey.has(norm)) return;
+    seenKey.add(norm);
+    rawNames.push({ name: clean, norm, role });
+  };
+  for (const pr of (bsc.probes || [])) pushName(pr);
+  for (const lb of (bsc.labels || [])) pushName(lb[0]);
+
+  const clks = rawNames.filter(x => x.role === "clk");
+  const ins = rawNames.filter(x => x.role === "in");
+  const outs = rawNames.filter(x => x.role === "out");
+
+  // Guarantee CLK as Lane 1 when clocked
+  if (needsClk && clks.length === 0) {
+    clks.push({ name: "CLK", norm: "CLK", role: "clk" });
+  }
+  // Ensure at least one input and one output exist so Clock+Input+Output layout stays informative
+  if (ins.length === 0 && /sr latch|nand|nor|and|or|xor|mux|gate|latch|level|i2c|spi|uart|debounce|edge|button|switch|shift/.test(nm)) {
+    ins.push({ name: "IN", norm: "IN", role: "in" });
+  }
+  if (outs.length === 0) {
+    outs.push({ name: "OUT", norm: "OUT", role: "out" });
+  }
+
+  // Order strictly: Clock -> up to 2 Inputs -> up to 3 Outputs (max 5 channels)
+  outs.sort((a, b) => {
+    if (a.norm === "GCLK") return -1;
+    if (b.norm === "GCLK") return 1;
+    if (/^(VDAC|VREC)$/.test(a.norm) && !/^(VDAC|VREC)$/.test(b.norm)) return -1;
+    if (/^(VDAC|VREC)$/.test(b.norm) && !/^(VDAC|VREC)$/.test(a.norm)) return 1;
+    return 0;
+  });
+  const ordered = [
+    ...clks.slice(0, 1),
+    ...ins.slice(0, 2),
+    ...outs.slice(0, ins.length === 0 ? 3 : 2)
+  ].slice(0, 5);
+  // Put analog converter outputs last so digital lanes stay together at top
+  ordered.sort((a, b) => {
+    const rScore = (x) => x.role === "clk" ? 0 : (x.role === "in" ? 1 : (/^(VDAC|VREC)$/.test(x.norm) ? 3 : 2));
+    return rScore(a) - rScore(b);
+  });
+
+  const xs = new Array(N);
+  for (let i = 0; i < N; i++) xs[i] = (i / (N - 1)) * 20; // ms
+
+  const phShift = ((phase % 1) + 1) % 1;
+  const clkCycles = 8 * fScale;
+
+  // Topology flags
+  const isPwm = /pwm/.test(nm) || ordered.some(c => c.norm === "PWM");
+  const isR2R = /r-2r|r2r/.test(nm) || (ordered.some(c => /VDAC/.test(c.norm)) && parts.some(p => p.t === "counter4"));
+  const isSar = /sar|adc/.test(nm) && !isR2R;
+  const isSrLatch = /sr latch/.test(nm) || (seenKey.has("SN") && seenKey.has("RN")) || (seenKey.has("S") && seenKey.has("R"));
+  const isEdgeDet = /edge detector|frequency doubler/.test(nm) || (parts.some(p => p.t === "xor") && parts.some(p => p.t === "cap"));
+  const isClockGate = /clock gate|gclk/.test(nm) || seenKey.has("GCLK");
+  const is4017 = /4017|decade/.test(nm);
+  const isLevelShift = /level shifter|txs0102|bss138|i2c/.test(nm);
+  const isDebounce = /debounce|button|bounce/.test(nm);
+
+  const traces = ordered.map((ch, idx) => {
+    const uName = ch.norm;
+    const y = new Array(N);
+    let kind = "digital";
+    const color = ch.role === "clk" ? "trace1" : (ch.role === "in" ? (idx === 1 ? "trace3" : "trace4") : (idx % 2 === 0 ? "trace2" : "trace5"));
+
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1);
+      const uPh = (u + phShift) % 1;
+      const clkPos = (uPh * clkCycles) % 1;
+      const clkIdx = Math.floor(uPh * clkCycles);
+      const clkVal = clkPos < duty ? vdd : 0;
+
+      if (ch.role === "clk") {
+        if (isLevelShift && /SCL5/.test(uName)) {
+          y[i] = clkPos < duty ? 5.0 : 0;
+        } else if (isLevelShift && /SCL33|SCL/.test(uName)) {
+          y[i] = clkPos < duty ? 3.3 : 0;
+        } else if (isSar) {
+          // SAR clock burst
+          const sarSlot = (uPh * 4) % 1;
+          y[i] = sarSlot < 0.8 ? (((uPh * 32 * fScale) % 1) < duty ? vdd : 0) : 0;
+        } else {
+          y[i] = clkVal;
+        }
+      } else if (isPwm) {
+        if (/CONTROL|VCTRL|MOD/.test(uName)) {
+          kind = "analog";
+          y[i] = vdd * (0.2 + 0.6 * u);
+        } else if (/TRIANGLE|CARRIER|RAMP/.test(uName)) {
+          kind = "analog";
+          const tri = (uPh * 6 * fScale) % 1;
+          y[i] = vdd * (tri < 0.5 ? tri * 2 : 2 * (1 - tri));
+        } else {
+          const ctrl = vdd * (0.2 + 0.6 * u);
+          const tri = (uPh * 6 * fScale) % 1;
+          const triV = vdd * (tri < 0.5 ? tri * 2 : 2 * (1 - tri));
+          y[i] = ctrl > triV ? vdd : 0;
+        }
+      } else if (isR2R) {
+        const cnt = Math.floor(uPh * 16 * fScale) % 16;
+        if (/VDAC|OUT/.test(uName)) {
+          kind = "analog";
+          y[i] = (cnt / 15) * vdd;
+        } else if (/LSB|Q0/.test(uName)) {
+          y[i] = (cnt & 1) ? vdd : 0;
+        } else if (/Q1/.test(uName)) {
+          y[i] = (cnt & 2) ? vdd : 0;
+        } else if (/Q2/.test(uName)) {
+          y[i] = (cnt & 4) ? vdd : 0;
+        } else {
+          y[i] = (cnt & 8) ? vdd : 0;
+        }
+      } else if (isSar) {
+        const vinV = 2.5 + 1.8 * Math.sin(uPh * 2 * Math.PI);
+        const slot = Math.floor(uPh * 4);
+        const sub = (uPh * 4) % 1;
+        const sampleVal = 2.5 + 1.8 * Math.sin((slot / 4) * 2 * Math.PI);
+        if (/VIN|IN/.test(uName)) {
+          kind = "analog";
+          y[i] = vinV;
+        } else if (/VDAC/.test(uName)) {
+          kind = "analog";
+          // Binary search approximation steps converging toward sampleVal
+          const stepIdx = Math.min(7, Math.floor(sub * 8));
+          let approx = 0;
+          for (let b = 0; b <= stepIdx; b++) {
+            const bitVal = 5.0 / Math.pow(2, b + 1);
+            if (approx + bitVal <= sampleVal) approx += bitVal;
+          }
+          y[i] = approx;
+        } else if (/VREC|REC|OUT/.test(uName)) {
+          kind = "analog";
+          y[i] = sampleVal;
+        } else {
+          y[i] = (Math.floor(uPh * 16) % 2) ? vdd : 0;
+        }
+      } else if (isSrLatch) {
+        // Active-low SN & RN inputs, Q output
+        const snLow = uPh >= 0.12 && uPh < 0.25;
+        const rnLow = uPh >= 0.58 && uPh < 0.72;
+        if (/^S/.test(uName)) y[i] = snLow ? 0 : vdd;
+        else if (/^R/.test(uName)) y[i] = rnLow ? 0 : vdd;
+        else if (/QN|QBAR/.test(uName)) y[i] = (uPh >= 0.12 && uPh < 0.58) ? 0 : vdd;
+        else y[i] = (uPh >= 0.12 && uPh < 0.58) ? vdd : 0;
+      } else if (isEdgeDet) {
+        const sq = ((uPh * 3 * fScale) % 1) < 0.5;
+        const edgeDist = Math.min(((uPh * 3 * fScale) % 0.5), 0.5 - ((uPh * 3 * fScale) % 0.5));
+        if (/DELAY/.test(uName)) {
+          kind = "analog";
+          const cyc = (uPh * 3 * fScale) % 1;
+          y[i] = cyc < 0.5 ? vdd * (1 - Math.exp(-cyc * 14)) : vdd * Math.exp(-(cyc - 0.5) * 14);
+        } else if (/EDGE|PULSE|OUT/.test(uName)) {
+          const cyc = (uPh * 3 * fScale) % 1;
+          y[i] = (cyc < 0.08 || (cyc >= 0.5 && cyc < 0.58)) ? vdd : 0;
+        } else {
+          y[i] = sq ? vdd : 0;
+        }
+      } else if (isClockGate) {
+        const enHigh = uPh >= 0.18 && uPh < 0.82;
+        if (/ENL/.test(uName)) {
+          y[i] = (uPh >= 0.22 && uPh < 0.84) ? vdd : 0;
+        } else if (/EN/.test(uName)) {
+          y[i] = enHigh ? vdd : 0;
+        } else if (/RAW/.test(uName)) {
+          // Shows runt glitch right at enable turn-off
+          const glitch = uPh >= 0.82 && uPh < 0.845;
+          y[i] = ((enHigh && clkPos < duty) || glitch) ? vdd : 0;
+        } else {
+          y[i] = (enHigh && clkPos < duty) ? vdd : 0;
+        }
+      } else if (is4017) {
+        const c10 = clkIdx % 10;
+        const bitMatch = uName.match(/Q(\d)/);
+        const target = bitMatch ? parseInt(bitMatch[1], 10) : 0;
+        y[i] = c10 === target ? vdd : 0;
+      } else if (isLevelShift) {
+        const bit = ((Math.floor(uPh * 16) >> (idx % 2)) & 1) ? 1 : 0;
+        const is5v = /5|ACK|OUT5/.test(uName);
+        const hi = /NO_PULL_UP|MISSING/.test(nm) && !is5v ? 2.0 : (is5v ? 5.0 : 3.3);
+        if (/SCL5/.test(uName)) y[i] = clkPos < duty ? 5.0 : 0;
+        else if (/SCL/.test(uName)) y[i] = clkPos < duty ? 3.3 : 0;
+        else y[i] = bit ? hi : 0;
+      } else if (isDebounce) {
+        if (/RAW|CONTACT|IN/.test(uName)) {
+          const bounce = (uPh >= 0.20 && uPh < 0.28) ? (((Math.floor(uPh * 140) % 2) === 0) ? vdd : 0) : (uPh >= 0.28 ? vdd : 0);
+          y[i] = bounce;
+        } else if (/FILT|RC/.test(uName)) {
+          kind = "analog";
+          y[i] = uPh < 0.20 ? 0 : vdd * (1 - Math.exp(-(uPh - 0.20) * 18));
+        } else {
+          y[i] = uPh >= 0.29 ? vdd : 0;
+        }
+      } else {
+        // General digital logic, counters, shift registers, gates, MCU/SPI/LCD/display
+        const bitA = Math.floor(uPh * 4 * fScale) % 2 === 1;
+        const bitB = Math.floor(uPh * 2 * fScale) % 2 === 1;
+        if (/Q0|DIV2|LSB|QA/.test(uName)) y[i] = (clkIdx % 2 === 1) ? vdd : 0;
+        else if (/Q1|DIV4|QB/.test(uName)) y[i] = (Math.floor(clkIdx / 2) % 2 === 1) ? vdd : 0;
+        else if (/Q2|DIV8|QC/.test(uName)) y[i] = (Math.floor(clkIdx / 4) % 2 === 1) ? vdd : 0;
+        else if (/Q3|MSB|QD/.test(uName)) y[i] = (Math.floor(clkIdx / 8) % 2 === 1) ? vdd : 0;
+        else if (/NQ1|QN/.test(uName)) y[i] = (clkIdx % 2 === 0) ? vdd : 0;
+        else if (/NQ2/.test(uName)) y[i] = (Math.floor(clkIdx / 2) % 2 === 0) ? vdd : 0;
+        else if (/^(A|IN|SER|DIN|SDA|MOSI|DATA)$/.test(uName)) y[i] = bitA ? vdd : 0;
+        else if (/^(B|EN|SEL|RS|D1)$/.test(uName)) y[i] = bitB ? vdd : 0;
+        else if (/AIN|VIN/.test(uName)) { kind = "analog"; y[i] = vdd * (0.15 + 0.7 * (0.5 - 0.5 * Math.cos(uPh * 2 * Math.PI))); }
+        else if (/nand/i.test(nm)) y[i] = !(bitA && bitB) ? vdd : 0;
+        else if (/nor/i.test(nm)) y[i] = !(bitA || bitB) ? vdd : 0;
+        else if (/xor/i.test(nm)) y[i] = (bitA !== bitB) ? vdd : 0;
+        else if (/and/i.test(nm)) y[i] = (bitA && bitB) ? vdd : 0;
+        else if (/or/i.test(nm)) y[i] = (bitA || bitB) ? vdd : 0;
+        else if (/not|invert/i.test(nm)) y[i] = !bitA ? vdd : 0;
+        else y[i] = (Math.floor(uPh * 8 * fScale + idx) % 2 === 1) ? vdd : 0;
+      }
+    }
+    return { name: ch.name, y, color, kind, role: ch.role };
+  });
+
+  const tr0 = traces[0];
+  const trLast = traces[traces.length - 1];
+  const highFrac = (tr) => {
+    let cnt = 0;
+    const thr = vdd * 0.5;
+    for (const val of tr.y) if (val >= thr) cnt++;
+    return Math.round((cnt / tr.y.length) * 100) + "%";
+  };
+  const kpis = [
+    ["Logic VDD", fmtEng(vdd, "V")],
+    [tr0.name + " Duty", tr0.kind === "digital" ? highFrac(tr0) : fmtEng(Math.max(...tr0.y), "V")],
+    [trLast.name + " Peak", fmtEng(Math.max(...trLast.y), "V")],
+    ["Channels", String(traces.length)]
+  ];
+
+  return { xs, traces, kpis, plotMode: "digital", solver: "Logic" };
+}
+
 function evalBscCircuit(bsc, liveParams, phase) {
+  if (isDigitalCircuit(bsc)) {
+    return evalDigitalCh8(bsc, liveParams, phase);
+  }
   const mna = getCachedMna(bsc, liveParams);
-  // Use real MNA waveforms whenever MNA solves non-trivial traces for the circuit's probes
-  // (Skip MNA override for autonomous oscillators without AC kick & multi-ms switching boost/buck startup)
   const skipMnaModes = { oscillator: 1, buck: 1, boost: 1, buck_boost: 1, tline: 1, rf_net: 1 };
   if (mna && !skipMnaModes[bsc.mode]) {
     const N = mna.numSteps;
@@ -1429,16 +1745,14 @@ function evalBscCircuit(bsc, liveParams, phase) {
       const nid = matchProbeNode(pr, mna.nl.labelToNode);
       if (nid > 0) matched.push({ name: pr, nid });
     }
-    // If circuit has named labels (like PRESS, HIGH, LOW, VOUT) and probes didn't all match, pick top signal labels
     if (matched.length === 0) {
       for (const [lbl, nid] of mna.nl.labelToNode.entries()) {
-        if (nid > 0 && !/^(VCC|VDD|VEE|VSS|GND|5V|12V|3V3)$/.test(lbl)) {
+        if (nid > 0 && !/^(VCC|VDD|VEE|VSS|GND|V33|V5|V9|5V|12V|3V3|REF)$/.test(lbl)) {
           matched.push({ name: "V(" + lbl + ")", nid });
           if (matched.length >= 3) break;
         }
       }
     }
-    // Verify at least one matched trace has real non-zero signal
     let maxSig = 0;
     for (const m of matched) {
       const arr = mna.nodeHistory[m.nid];
@@ -1454,29 +1768,174 @@ function evalBscCircuit(bsc, liveParams, phase) {
         for (let i = 0; i < N; i++) {
           y[i] = src[(i + shift) % N];
         }
-        return { name: m.name, y, color: colors[idx % 3] };
+        return { name: m.name, y, color: colors[idx % 3], kind: "analog" };
       });
       for (let i = 0; i < N; i++) xs.push((i / (N - 1)) * (mna.T_sim * 1000));
       const tr0 = traces[0], tr1 = traces[1] || traces[0];
       const pk0 = Math.max(...tr0.y.map(Math.abs));
       const pk1 = Math.max(...tr1.y.map(Math.abs));
       const rms1 = Math.sqrt(tr1.y.reduce((a, b) => a + b * b, 0) / N);
-      const avg1 = tr1.y.reduce((a, b) => a + b, 0) / N;
+      const avg1 = tr1.y.reduce((a, b) => a + b * b, 0) / N;
+      const mean1 = tr1.y.reduce((a, b) => a + b, 0) / N;
       const kpis = [
         [tr0.name + " pk", fmtEng(pk0, "V")],
         [tr1.name + " pk", fmtEng(pk1, "V")],
         [tr1.name + " RMS", fmtEng(rms1, "V")],
-        [traces.length > 1 && pk0 > 1e-4 ? "Ratio" : "DC Avg", traces.length > 1 && pk0 > 1e-4 ? (pk1 / pk0).toFixed(2) + "×" : fmtEng(avg1, "V")]
+        [traces.length > 1 && pk0 > 1e-4 ? "Ratio" : "DC Avg", traces.length > 1 && pk0 > 1e-4 ? (pk1 / pk0).toFixed(2) + "×" : fmtEng(mean1, "V")]
       ];
-      return { xs, traces, kpis, solver: "MNA" };
+      return { xs, traces, kpis, plotMode: "analog", solver: "MNA" };
     }
   }
   const fb = evalBehavioralFallback(bsc, liveParams, phase);
+  fb.plotMode = "analog";
   fb.solver = "Behavioral";
   return fb;
 }
 
+function drawDigitalPlot(ctx, W, H, sim, dark, hoverIdx) {
+  const INK = dark ? "#ffffff" : "#000000";
+  const MUTED = dark ? "#cbd5e1" : "#334155";
+  const COLS = {
+    trace1: dark ? "#60a5fa" : "#2563eb",
+    trace2: dark ? "#f87171" : "#dc2626",
+    trace3: dark ? "#34d399" : "#059669",
+    trace4: dark ? "#fbbf24" : "#d97706",
+    trace5: dark ? "#c084fc" : "#7c3aed"
+  };
+  ctx.clearRect(0, 0, W, H);
+  const traces = sim.traces || [];
+  const K = Math.max(1, traces.length);
+  const mL = 82, mR = 14, mT = 10, mB = 18;
+  const pw = Math.max(60, W - mL - mR);
+  const ph = Math.max(80, H - mT - mB);
+  const laneH = ph / K;
+  const px = i => mL + (i / Math.max(1, sim.xs.length - 1)) * pw;
+
+  // Faint vertical clock-edge guide lines from Lane 0 rising edges
+  const clkTr = traces[0];
+  if (clkTr && clkTr.y && clkTr.y.length > 2) {
+    const midV = (Math.max(...clkTr.y) + Math.min(...clkTr.y)) * 0.5;
+    ctx.strokeStyle = dark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.10)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    for (let i = 1; i < clkTr.y.length; i++) {
+      if (clkTr.y[i - 1] <= midV && clkTr.y[i] > midV) {
+        const gx = px(i);
+        ctx.moveTo(gx, mT);
+        ctx.lineTo(gx, mT + ph);
+      }
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  for (let li = 0; li < K; li++) {
+    const tr = traces[li];
+    const top = mT + li * laneH;
+    const padY = Math.max(5, laneH * 0.16);
+    const yHi = top + padY;
+    const yLo = top + laneH - padY;
+    const col = COLS[tr.color] || INK;
+
+    // Alternating lane band & baseline
+    if (li % 2 === 1) {
+      ctx.fillStyle = dark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.025)";
+      ctx.fillRect(mL, top, pw, laneH);
+    }
+    ctx.strokeStyle = dark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.10)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(mL, top + laneH);
+    ctx.lineTo(W - mR, top + laneH);
+    ctx.stroke();
+
+    let vMin = Math.min(...tr.y), vMax = Math.max(...tr.y);
+    if (!Number.isFinite(vMin) || !Number.isFinite(vMax) || vMax - vMin < 1e-4) {
+      vMin = 0; vMax = Math.max(1, vMax || 5);
+    }
+    const mapY = (v) => {
+      const norm = (v - (tr.kind === "digital" ? 0 : vMin)) / Math.max(1e-4, (tr.kind === "digital" ? vMax : vMax - vMin));
+      return yLo - Math.max(0, Math.min(1, norm)) * (yLo - yHi);
+    };
+
+    // High-state fill tint for digital lanes
+    if (tr.kind === "digital") {
+      ctx.fillStyle = dark ? "rgba(96,165,250,0.10)" : "rgba(37,99,235,0.07)";
+      if (tr.color === "trace2") ctx.fillStyle = dark ? "rgba(248,113,113,0.10)" : "rgba(220,38,38,0.07)";
+      if (tr.color === "trace3") ctx.fillStyle = dark ? "rgba(52,211,153,0.10)" : "rgba(5,150,105,0.07)";
+      const thr = vMax * 0.5;
+      for (let i = 0; i < tr.y.length - 1; i++) {
+        if (tr.y[i] >= thr) {
+          const x0 = px(i), x1 = px(i + 1);
+          ctx.fillRect(x0, yHi, Math.max(1, x1 - x0), yLo - yHi);
+        }
+      }
+    }
+
+    // Draw trace path (vertical edges for digital, smooth/stepped for analog)
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    let prevY = mapY(tr.y[0]);
+    ctx.moveTo(px(0), prevY);
+    for (let i = 1; i < tr.y.length; i++) {
+      const x = px(i);
+      const y = mapY(tr.y[i]);
+      if (tr.kind === "digital" && Math.abs(y - prevY) > 1) {
+        ctx.lineTo(x, prevY);
+      }
+      ctx.lineTo(x, y);
+      prevY = y;
+    }
+    ctx.stroke();
+
+    // Left lane label + H/L markers
+    ctx.fillStyle = col;
+    ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    const lbl = tr.name.length > 10 ? tr.name.slice(0, 9) + "…" : tr.name;
+    ctx.fillText(lbl, mL - 8, (yHi + yLo) * 0.5);
+
+    ctx.fillStyle = MUTED;
+    ctx.font = "500 9.5px ui-sans-serif, system-ui, sans-serif";
+    ctx.fillText(tr.kind === "digital" ? (vMax.toFixed(vMax % 1 ? 1 : 0) + "V") : vMax.toFixed(1), mL - 8, yHi + 2);
+    ctx.fillText(tr.kind === "digital" ? "0V" : vMin.toFixed(1), mL - 8, yLo - 2);
+  }
+
+  // Hover cursor across all lanes
+  if (hoverIdx >= 0 && hoverIdx < sim.xs.length) {
+    const hx = px(hoverIdx);
+    ctx.strokeStyle = MUTED;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(hx, mT);
+    ctx.lineTo(hx, mT + ph);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (let li = 0; li < K; li++) {
+      const tr = traces[li];
+      const top = mT + li * laneH;
+      const padY = Math.max(5, laneH * 0.16);
+      const yHi = top + padY, yLo = top + laneH - padY;
+      let vMin = Math.min(...tr.y), vMax = Math.max(...tr.y);
+      if (vMax - vMin < 1e-4) { vMin = 0; vMax = Math.max(1, vMax || 5); }
+      const norm = (tr.y[hoverIdx] - (tr.kind === "digital" ? 0 : vMin)) / Math.max(1e-4, (tr.kind === "digital" ? vMax : vMax - vMin));
+      const hy = yLo - Math.max(0, Math.min(1, norm)) * (yLo - yHi);
+      ctx.fillStyle = COLS[tr.color] || INK;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 3.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
 function drawPlot(ctx, W, H, sim, dark, hoverIdx) {
+  if (sim && sim.plotMode === "digital") {
+    return drawDigitalPlot(ctx, W, H, sim, dark, hoverIdx);
+  }
   const INK = dark ? "#ffffff" : "#000000";
   const TICK = dark ? "#f1f5f9" : "#111827";
   const GRID = dark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)";
