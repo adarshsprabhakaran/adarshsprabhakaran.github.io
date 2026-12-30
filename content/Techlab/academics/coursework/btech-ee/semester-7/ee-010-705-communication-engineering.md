@@ -203,7 +203,7 @@ Schematic.
   <text x="208" y="70" font-size="9.5" fill="#ef4444" font-weight="600" text-anchor="middle">Uplink 6 GHz</text>
   <line x1="452" y1="66" x2="534" y2="98" stroke="#10b981" stroke-width="2" marker-end="url(#arr705s)"/>
   <text x="514" y="70" font-size="9.5" fill="#10b981" font-weight="600" text-anchor="middle">Downlink 4 GHz</text>
-  <text x="360" y="182" font-size="10" fill="currentColor" text-anchor="middle">C/N<tspan dy="2" font-size="7">0</tspan> = EIRP &#8722; FSPL + (G/T) &#8722; k  (dB-Hz) &nbsp;|&nbsp; Overall (C/N)<tspan dy="2" font-size="7">tot</tspan><tspan dy="-4" font-size="7">&#8722;1</tspan> = (C/N)<tspan dy="2" font-size="7">u</tspan><tspan dy="-4" font-size="7">&#8722;1</tspan> + (C/N)<tspan dy="2" font-size="7">d</tspan><tspan dy="-4" font-size="7">&#8722;1</tspan></text>
+  <text x="360" y="182" font-size="10" fill="currentColor" text-anchor="middle">C/N<tspan dy="2" font-size="7">0</tspan> = EIRP &#8722; FSPL + (G/T) &#8722; k  (dB-Hz)  |  Overall (C/N)<tspan dy="2" font-size="7">tot</tspan><tspan dy="-4" font-size="7">&#8722;1</tspan> = (C/N)<tspan dy="2" font-size="7">u</tspan><tspan dy="-4" font-size="7">&#8722;1</tspan> + (C/N)<tspan dy="2" font-size="7">d</tspan><tspan dy="-4" font-size="7">&#8722;1</tspan></text>
 </svg><figcaption style="font-size:0.82rem;opacity:0.8;margin-top:6px;text-align:center;">Figure 3: Satellite C-band communication link architecture with earth station blocks and transponder frequency translation.</figcaption></figure>
 
 #### Worked Problem 4.1 — Satellite Downlink Budget (\(C/N_0\) and \(C/N\))

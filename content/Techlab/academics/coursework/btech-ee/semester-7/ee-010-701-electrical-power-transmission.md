@@ -295,7 +295,7 @@ Because of shunt capacitance \(C_s = m C\) between each metal pin and the ground
   <line x1="420" y1="148" x2="440" y2="148" stroke="#8b5cf6" stroke-width="2"/>
   <path d="M 430 148 L 430 205" fill="none" stroke="#8b5cf6" stroke-width="1.6"/>
   <text x="458" y="146" font-size="10.5" fill="#8b5cf6">Guard Ring C<tspan dy="2" font-size="8">g1</tspan></text>
-  <text x="310" y="232" font-size="10.5" fill="currentColor" text-anchor="middle">String Efficiency &#951; = V<tspan dy="2" font-size="8">ph</tspan> / (n &#183; V<tspan dy="2" font-size="8">n</tspan>) &nbsp;|&nbsp; Equalized when I<tspan dy="2" font-size="8">shunt</tspan> = I<tspan dy="2" font-size="8">guard</tspan></text>
+  <text x="310" y="232" font-size="10.5" fill="currentColor" text-anchor="middle">String Efficiency &#951; = V<tspan dy="2" font-size="8">ph</tspan> / (n &#183; V<tspan dy="2" font-size="8">n</tspan>)  |  Equalized when I<tspan dy="2" font-size="8">shunt</tspan> = I<tspan dy="2" font-size="8">guard</tspan></text>
 </svg><figcaption style="font-size:0.82rem;opacity:0.8;margin-top:6px;text-align:center;">Figure 2: Equivalent capacitance network of a 3-disc suspension insulator string showing shunt capacitances (mC) and guard-ring equalization.</figcaption></figure>
 
 For a 3-disc string without guard ring: \(V_2 = V_1(1+m)\), \(V_3 = V_1(1+3m+m^2)\), \(V_{\text{ph}} = V_1(3+4m+m^2)\), and **string efficiency**:

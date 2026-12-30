@@ -57,7 +57,7 @@ electrical installations.
   <line x1="275" y1="84" x2="303" y2="84" stroke="currentColor" stroke-width="1.8" marker-end="url(#arr707w)"/>
   <line x1="420" y1="84" x2="448" y2="84" stroke="currentColor" stroke-width="1.8" marker-end="url(#arr707w)"/>
   <line x1="565" y1="84" x2="593" y2="84" stroke="currentColor" stroke-width="1.8" marker-end="url(#arr707w)"/>
-  <text x="360" y="152" font-size="10" fill="currentColor" text-anchor="middle">ISO Paper Sizes: A3 (420 &#215; 297 mm) / A2 (594 &#215; 420 mm) &nbsp;|&nbsp; Include Legend, North Arrow (site), and Revision Block</text>
+  <text x="360" y="152" font-size="10" fill="currentColor" text-anchor="middle">ISO Paper Sizes: A3 (420 &#215; 297 mm) / A2 (594 &#215; 420 mm)  |  Include Legend, North Arrow (site), and Revision Block</text>
 </svg><figcaption style="font-size:0.82rem;opacity:0.8;margin-top:6px;text-align:center;">Figure 1: Standard 5-stage Electrical CAD drafting and plotting pipeline.</figcaption></figure>
 
 ---
