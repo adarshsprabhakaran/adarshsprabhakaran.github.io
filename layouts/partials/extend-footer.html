@@ -34,13 +34,28 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
+
+  // Client-side path check so Blowfish's global partialCached("extend-footer.html") works reliably per page
+  function mountDraftWatermark() {
+    const p = window.location.pathname.toLowerCase();
+    if (!p.includes('/techlab/academics/') && !p.includes('/techlab/coursework/')) return;
+    if (document.querySelector('.pf-draft-watermark')) return;
+
+    const wm = document.createElement('div');
+    wm.className = 'pf-draft-watermark';
+    wm.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(wm);
+
+    const badge = document.createElement('div');
+    badge.className = 'pf-draft-badge';
+    badge.setAttribute('role', 'note');
+    badge.textContent = 'DRAFT \u00B7 AI GENERATED CONTENT \u00B7 AUTHOR AUDIT PENDING';
+    document.body.appendChild(badge);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDraftWatermark);
+  else mountDraftWatermark();
 })();
 </script>
-{{ if strings.HasPrefix (lower .RelPermalink) "/techlab/academics/" }}
-<div class="pf-draft-watermark" aria-hidden="true"></div>
-<div class="pf-draft-badge" role="note">
-  DRAFT &middot; AI GENERATED CONTENT &middot; AUTHOR AUDIT PENDING
-</div>
 <style>
   .pf-draft-watermark {
     position: fixed;
@@ -90,4 +105,3 @@
     .pf-draft-watermark { opacity: 0.9; }
   }
 </style>
-{{ end }}
